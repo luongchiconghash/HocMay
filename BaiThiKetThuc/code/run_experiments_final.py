@@ -253,7 +253,7 @@ def measure_batch_ms(estimator, batch, repeats=7):
 def paired_ablation(cv_by_model):
     """Nghiên cứu bóc tách theo từng cặp trên cùng 5-fold CV."""
     comparisons = [
-        ("Dummy → Logistic KT2", "dummy", "baseline"),
+        ("Dummy → Logistic gốc", "dummy", "baseline"),
         ("Thêm 5 đặc trưng mới cho Logistic", "baseline", "logistic_fe"),
         ("Tuyến tính → Mạng nơ-ron MLP", "logistic_fe", "mlp"),
         ("CART → Random Forest (Bagging)", "cart", "rf"),
@@ -470,7 +470,7 @@ def run(jobs):
         candidates["baseline"], candidates["mlp"], candidates[selected], tuned_hgb, train, cv, jobs
     )
 
-    print("8. Đánh giá trên tập Test dùng chung với KT2 và KT3 (7.500 mẫu)...", flush=True)
+    print("8. Đánh giá trên tập Test (7.500 mẫu)...", flush=True)
     test_keys = list(dict.fromkeys(("dummy", "baseline", "logistic_fe", "mlp", "rf", "gbdt", selected, "stacking")))
     test_results = []
     for key in test_keys:
@@ -512,7 +512,7 @@ def run(jobs):
         joblib.dump(fitted[key], MODELS_DIR / filename)
     joblib.dump(cal_isotonic, MODELS_DIR / "hgb_calibrated_isotonic_pipeline.joblib")
 
-    # Trọng số chuẩn hóa Logistic Regression (KT2) phục vụ đối chiếu diễn giải
+    # Trọng số chuẩn hóa Logistic Regression (gốc) phục vụ đối chiếu diễn giải
     lr_prep = fitted["baseline"].named_steps["prep"]
     lr_clf = fitted["baseline"].named_steps["clf"]
     lr_names = [n.split("__", 1)[-1] for n in lr_prep.get_feature_names_out()]
@@ -575,7 +575,7 @@ def run(jobs):
     base_test = next(r for r in test_results if r["id"] == "baseline")
     print("\n=== TÓM TẮT KẾT QUẢ TẬP TEST (7.500 HỒ SƠ) ===", flush=True)
     print(
-        f"  Logistic KT2 : AUC={base_test['ROC-AUC']:.5f}, Acc={base_test['Accuracy']:.2%}, "
+        f"  Logistic gốc : AUC={base_test['ROC-AUC']:.5f}, Acc={base_test['Accuracy']:.2%}, "
         f"F1={base_test['F1-Macro']:.4f}, FP={base_test['FP']}, FN={base_test['FN']}",
         flush=True,
     )

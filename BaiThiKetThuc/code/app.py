@@ -104,12 +104,34 @@ def main():
     opt_tau = float(summary["cost_threshold_test"]["optimal_threshold"])
 
     st.info("Dữ liệu mô phỏng. Kết quả mô tả nhãn phê duyệt trong CSV, không dự báo vỡ nợ.")
-    tab_demo, tab_global, tab_fair, tab_cases = st.tabs([
+    tab_demo, tab_global, tab_fair, tab_cases, tab_source = st.tabs([
         "1. Dự đoán & Giải thích Hồ sơ (SHAP)",
         "2. So sánh 15 Mô hình & XAI Toàn cục",
         "3. Kiểm toán Công bằng (Fairness)",
         "4. Tra cứu SHAP trên Test",
+        "5. Đối chiếu Kaggle",
     ])
+
+    with tab_source:
+        from kaggle_check import describe_source, simulate, DATA_PATH
+        raw = pd.read_csv(DATA_PATH)
+        src = describe_source(raw)
+        st.subheader("Mô tả trên Kaggle có khớp dữ liệu?")
+        st.markdown(f"[Realistic Loan Approval Dataset | US & Canada]({src['source']}) · Parth Patel2130 · Dữ liệu mô phỏng")
+        st.caption("Tệp khớp phiên bản 1 của Kaggle." if src["matches"] else "Tệp khác phiên bản 1 đã đối chiếu.")
+        rows = []
+        for title, key in [("Toàn bộ", "total"), ("DTI > 50%", "dti"), ("Có tiền sử vỡ nợ", "default")]:
+            n, approved = src[key]
+            rows.append([title, n, approved, f"{approved/n:.2%}" if n else "—"])
+        st.dataframe(pd.DataFrame(rows, columns=["Nhóm", "Hồ sơ", "Được duyệt", "Tỷ lệ duyệt"]), hide_index=True)
+        st.write("Tác giả mô tả điều kiện từ chối tự động khi DTI vượt 50%. Dữ liệu có ngoại lệ. Tra CUST115083 ở thẻ 4 để xem SHAP của một hồ sơ có DTI 53,6% và nhãn duyệt.")
+        test_file = MODELS_DIR / "shap_test.csv"
+        if test_file.exists():
+            cut = st.radio("Thử áp thêm điều kiện từ chối sau khi dự đoán", [0.50, 0.85], horizontal=True, format_func=lambda v: f"{v:.2f}".replace(".",","))
+            st.dataframe(simulate(raw, pd.read_csv(test_file), cut), hide_index=True, width="stretch")
+            st.caption("Đối chứng trên tập Test, giữ nguyên xác suất HGB. Điểm phạt giả định một FP bằng năm FN. Mô phỏng chỉ dùng để học tập.")
+        else:
+            st.warning("Chạy audit.py để tạo bảng dự đoán Test.")
 
     with tab_demo:
         preset_name = st.selectbox("Chọn nhanh hồ sơ mẫu để trình diễn:", list(PRESETS.keys()))
@@ -189,7 +211,7 @@ def main():
             st.subheader("Kết quả thẩm định & Giải trình SHAP cục bộ")
             m1, m2, m3 = st.columns(3)
             m1.metric("HGB tối ưu — P(Duyệt)", f"{prob_hgb:.2%}", dec_hgb)
-            m2.metric("Logistic KT2 — P(Duyệt)", f"{prob_lr:.2%}", dec_lr)
+            m2.metric("Logistic gốc — P(Duyệt)", f"{prob_lr:.2%}", dec_lr)
             m3.metric("Ngưỡng áp dụng τ", f"{tau:.2f}", "Chặt" if tau > 0.50 else "Chuẩn")
 
             row_fe = engineer_features(row_df)
@@ -311,7 +333,7 @@ def main():
         if xai is not None:
             fa = xai["fairness"]["age"]
             c1, c2, c3 = st.columns(3)
-            c1.metric("DIR theo tuổi — Logistic KT2", f"{fa['logistic_baseline']['disparate_impact']:.3f}")
+            c1.metric("DIR theo tuổi — Logistic gốc", f"{fa['logistic_baseline']['disparate_impact']:.3f}")
             c2.metric("DIR theo tuổi — HGB đủ biến", f"{fa['hgb_full']['disparate_impact']:.3f}")
             c3.metric("DIR theo tuổi — HGB bỏ biến age", f"{fa['hgb_no_age']['disparate_impact']:.3f}")
             st.dataframe(pd.DataFrame(fa["hgb_full"]["groups"]), width="stretch")

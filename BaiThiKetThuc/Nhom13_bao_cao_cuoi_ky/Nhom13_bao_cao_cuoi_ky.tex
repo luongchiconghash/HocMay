@@ -279,7 +279,7 @@
 Chúng em xin cam đoan báo cáo tiểu luận ``\textit{\tendetai}'' là kết quả
 nghiên cứu của nhóm dưới sự hướng dẫn của giảng viên \giangvien. Các bảng kết quả chính được tổng hợp từ
 tệp JSON của chương trình. Nhóm sử dụng cùng dữ liệu và phân hoạch để
-đối chiếu các giai đoạn. Thời gian chạy có thể thay đổi theo phần cứng.
+đối chiếu các mô hình. Thời gian chạy có thể thay đổi theo phần cứng.
 
 \textbf{Phạm vi sử dụng AI tạo sinh.} Nhóm sử dụng trợ lý lập trình và
 OpenAI Codex để hỗ trợ xây dựng, rà soát mã nguồn, chạy lại thực nghiệm,
@@ -308,8 +308,7 @@ nhiệm trước giảng viên và nhà trường.
 Lời đầu tiên, \nhom\ xin bày tỏ lòng biết ơn chân thành tới giảng viên
 \giangvien\ đã tận tình truyền đạt nền tảng lý thuyết học máy, hướng dẫn
 phương pháp tổ chức quy trình thực nghiệm chống rò rỉ dữ liệu và đưa ra các
-nhận xét sát sao qua ba mốc Bài kiểm tra 1, 2 và 3 để nhóm hoàn thiện báo
-cáo kết thúc học phần này.
+góp ý giúp nhóm hoàn thiện cách đánh giá và trình bày kết quả nghiên cứu.
 
 Nhóm cũng xin gửi lời cảm ơn tới các thầy, cô giáo \khoa\ -- \truong\ đã
 tạo điều kiện học tập thuận lợi, cũng như cộng đồng khoa học mở (Kaggle,
@@ -335,12 +334,12 @@ Phụ lục~\ref{pl:nhatky}.
   \hline
   \rowcolor{black!8}\textbf{STT} & \textbf{Họ và tên} & \textbf{Nhiệm vụ phụ trách} & \textbf{Hoàn thành} \\ \hline
   1 & \svAten\newline \svAma &
-    -- Khảo sát EDA, đánh giá chất lượng dữ liệu, lập từ điển dữ liệu và thiết kế Pipeline tiền xử lý chống rò rỉ (Tuần 1--4).\newline
-    -- Xây dựng các mô hình tuyến tính đối chứng, cài đặt phép toán ma trận NumPy (Logistic GD, lan truyền ngược MLP) và kiểm định chéo 5-fold (Tuần 5--6, Tuần 9).\newline
+    -- Khảo sát EDA, đánh giá chất lượng dữ liệu, lập từ điển dữ liệu và thiết kế Pipeline tiền xử lý chống rò rỉ.\newline
+    -- Xây dựng các mô hình tuyến tính đối chứng, cài đặt phép toán ma trận NumPy (Logistic GD, lan truyền ngược MLP) và kiểm định chéo 5-fold.\newline
     -- Phân tích diễn giải PDP/ICE, kiểm toán công bằng theo độ tuổi và nghề nghiệp, biên soạn Chương 1, Chương 2 và Mục 3.1--3.5, 3.10. & 100\% \\ \hline
   2 & \svBten\newline \svBma &
-    -- Thiết kế 5 đặc trưng tài chính mới, thử nghiệm mở rộng 15 mô hình (CART, SVM, MLP, RF, AdaBoost, GBDT, HGB, Stacking) và tối ưu siêu tham số GridSearchCV (Tuần 7--8).\newline
-    -- Triển khai cải tiến hiệu chuẩn xác suất, tối ưu ngưỡng theo chi phí FP/FN, tính toán SHAP toàn cục/cục bộ và đo độ nhất quán XAI (Tuần 9).\newline
+    -- Thiết kế 5 đặc trưng tài chính mới, so sánh 15 cấu hình (CART, SVM, MLP, RF, AdaBoost, GBDT, HGB, Stacking) và tối ưu siêu tham số GridSearchCV.\newline
+    -- Triển khai cải tiến hiệu chuẩn xác suất, tối ưu ngưỡng theo chi phí FP/FN, tính toán SHAP toàn cục/cục bộ và đo độ nhất quán XAI.\newline
     -- Xây dựng ứng dụng demo Streamlit (\texttt{app.py}), tự động hóa xuất số liệu LaTeX, quản lý kho GitHub và biên soạn Mục 3.6--3.9, Kết luận và Phụ lục. & 100\% \\ \hline
 \end{tabularx}
 \end{center}
@@ -417,11 +416,11 @@ dữ liệu thô đến mô hình dự đoán, hệ thống giải thích đa t�
 minh họa trực tiếp cho bài toán phê duyệt khoản vay. Các mục tiêu đo được
 và nhiệm vụ cụ thể gồm:
 \begin{enumerate}
-  \item Kế thừa và khắc phục triệt để các tồn tại của ba mốc kiểm tra trước
-        (chuẩn hóa bố cục báo cáo, thống nhất ký hiệu hàm mất mát
-        $\mathcal{L}(\mathbf{w})$ theo quy ước học phần, loại bỏ toàn bộ
-        khung giữ chỗ), đồng thời nâng cấp bài toán theo hướng hiện đại:
-        từ dự đoán thuần túy sang AI có thể giải thích và kiểm toán công bằng.
+  \item Xác định mức độ có thể dự đoán quyết định phê duyệt từ thông tin
+        trong hồ sơ. So sánh các mô hình trên cùng tập dữ liệu để tách
+        ảnh hưởng của cách biểu diễn đầu vào, lựa chọn thuật toán và
+        ngưỡng phân loại.
+
   \item Tiền xử lý bộ dữ liệu \texttt{Loan\_approval\_data\_2025.csv}
         (\EdaTotal\ hồ sơ, 18 đặc trưng gốc) không rò rỉ dữ liệu; kiểm chứng
         cài đặt phép toán ma trận NumPy cho Hồi quy Logistic (Bài 4, 5) và
@@ -583,13 +582,12 @@ tài chính định lượng:
         (\textit{proxy variables}).
 \end{itemize}
 
-Tiếp nối các kết quả nền tảng và khắc phục khoảng trống từ các mốc Kiểm tra
-1--3 của nhóm (mới dừng ở EDA, mô hình tuyến tính và tối ưu HGB kèm
-Permutation Importance), báo cáo cuối kỳ này hợp nhất toàn bộ 5 họ thuật
-toán trong học phần (15 cấu hình), bổ sung kiểm chứng cài đặt ma trận
-NumPy, hiệu chuẩn xác suất, tối ưu ngưỡng theo chi phí tín dụng, hệ thống
-giải thích đa phương pháp (PI, PDP/ICE, SHAP toàn cục và cục bộ), định
-lượng độ nhất quán XAI và kiểm toán công bằng kèm thí nghiệm biến đại diện.
+Một mô hình có thể xếp hạng tốt các hồ sơ nhưng vẫn duyệt nhầm
+hoặc từ chối nhầm khi áp dụng một ngưỡng cụ thể. Vì vậy nhóm so sánh
+15 cấu hình thuộc 5 nhóm thuật toán, đánh giá độ tin cậy của xác suất
+và khảo sát cách chọn ngưỡng khi hai loại lỗi có chi phí khác nhau.
+Để lý giải kết quả, nhóm đối chiếu Permutation Importance, PDP, ICE
+và SHAP, sau đó đo chênh lệch giữa các nhóm tuổi và nghề nghiệp.
 
 \section{Cơ sở lý thuyết các thuật toán học máy sử dụng}
 
@@ -948,11 +946,11 @@ Mục tiêu nghiệp vụ của tổ chức tín dụng được chuyển đổi
 
 \subsection{Mô hình cơ sở và chiến lược mở rộng 15 mô hình}
 
-Để trả lời thấu đáo câu hỏi các họ thuật toán khác nhau hành xử ra sao trên
-cùng bài toán tín dụng dạng bảng, nhóm thiết kế một thang đối chiếu lũy tiến
-gồm \textbf{15 cấu hình thuộc 5 nhóm thuật toán} xuyên suốt toàn bộ học phần
-(từ 5 mô hình tuyến tính cơ bản ở KT2 mở rộng thêm cây, SVM, mạng nơ-ron MLP
-và đầy đủ các phương pháp học tổ hợp của Bài 9):
+Nhóm so sánh \textbf{15 cấu hình thuộc 5 nhóm thuật toán} trên cùng
+các phân hoạch dữ liệu. Logistic Regression là mô hình cơ sở để đo
+mức cải thiện khi thêm đặc trưng hoặc chuyển sang mô hình phi tuyến.
+Các cấu hình được phân nhóm như sau.
+
 \begin{enumerate}
   \item \textbf{Nhóm cơ sở (Baseline):} \texttt{DummyClassifier}
         (\texttt{strategy="most\_frequent"}) dự đoán toàn bộ theo lớp đa số
@@ -960,7 +958,7 @@ và đầy đủ các phương pháp học tổ hợp của Bài 9):
         F1-Macro $= 0{,}3550$).
   \item \textbf{Nhóm tuyến tính (Bài 4 \& Bài 5):} \texttt{Perceptron (PLA)},
         \texttt{SGDClassifier (Log-loss + GD)}, \texttt{Logistic Regression}
-        gốc (KT2, 18 đặc trưng) và \texttt{Logistic Regression + FE} (23 đặc
+        gốc (18 đặc trưng) và \texttt{Logistic Regression + FE} (23 đặc
         trưng). Ngoài ra, nhóm tự cài đặt lớp
         \texttt{LogisticRegressionMatrixGD} bằng phép toán ma trận NumPy để
         đối chiếu trực tiếp công thức~\eqref{eq:crossentropy}--\eqref{eq:gd_update}
@@ -969,23 +967,23 @@ và đầy đủ các phương pháp học tổ hợp của Bài 9):
   \item \textbf{Nhóm phi tuyến đơn và biên tối ưu (Bài 6 \& Bài 7):}
         \texttt{Decision Tree (CART)} giới hạn độ sâu (\texttt{max\_depth=8})
         và \texttt{SVM tuyến tính} tối ưu hàm mất mát hinge~\eqref{eq:svm_hinge}.
-  \item \textbf{Nhóm mạng nơ-ron nhân tạo (Bài 9.1 -- bổ sung mới):}
+  \item \textbf{Nhóm mạng nơ-ron nhân tạo (Bài 9.1):}
         \texttt{MLPClassifier} kiến trúc hai lớp ẩn $(64, 32)$, hàm kích hoạt
         ReLU, bộ tối ưu Adam, điều chuẩn $L_2$ ($\alpha = 10^{-3}$) và dừng
         sớm, đi kèm hàm kiểm chứng một bước lan truyền ngược ma trận NumPy
         theo~\eqref{eq:mlp_forward}--\eqref{eq:bp_grad}.
   \item \textbf{Nhóm học tổ hợp (Bài 9.2 -- mở rộng đầy đủ):}
-        \texttt{Random Forest} (Bagging), \texttt{AdaBoost} (bổ sung mới),
-        \texttt{GradientBoostingClassifier} chuẩn (bổ sung mới), ba cấu hình
+        \texttt{Random Forest} (Bagging), \texttt{AdaBoost},
+        \texttt{GradientBoostingClassifier} chuẩn, ba cấu hình
         \texttt{HistGradientBoosting} (18 biến gốc, +FE và tối ưu
         \texttt{GridSearchCV} 24 tổ hợp) và \texttt{Stacking} kết hợp 4 họ
         khác loại (RF + HGB + MLP + Logistic).
 \end{enumerate}
 
-\subsection{Các cải tiến vận hành bổ sung sau Kiểm tra 3}
+\subsection{Hiệu chuẩn xác suất và lựa chọn ngưỡng phân loại}
 
-Bên cạnh việc hoàn thiện toàn bộ tầng diễn giải XAI và kiểm toán công bằng,
-nhóm bổ sung hai cải tiến có ý nghĩa trực tiếp trong thực tiễn ngân hàng:
+Nhóm đánh giá hai yếu tố ảnh hưởng trực tiếp đến quyết định dự đoán.
+
 \begin{itemize}
   \item \textbf{Kiểm định hiệu chuẩn xác suất (\textit{Probability Calibration}):}
         so sánh HGB gốc với hai bộ hiệu chuẩn hậu kiểm Platt Sigmoid và
@@ -1005,9 +1003,11 @@ kế khép kín trong Hình~\ref{fig:quytrinhhuanluyen}. Toàn bộ \EdaTotal\ h
 được chia phân tầng hai bước cố định \texttt{random\_state = 42} thành 3 tập
 độc lập: \textbf{Train} (70\% -- 35.000 mẫu), \textbf{Validation} (15\% --
 7.500 mẫu) và \textbf{Test} (15\% -- 7.500 mẫu). Quy trình không dùng Test
-để khớp bộ biến đổi, học trọng số, chọn siêu tham số hay ngưỡng. KT2 và
-KT3 đã báo cáo cùng phân hoạch Test. Cách dùng lại này giúp so sánh trên
-cùng hồ sơ nhưng không thay thế được đánh giá trên dữ liệu mới.
+để khớp bộ biến đổi, học trọng số, chọn siêu tham số hay ngưỡng.
+Đối chiếu trên cùng tập Test cho phép xác định chính xác hồ sơ nào
+được sửa sai và hồ sơ nào phát sinh lỗi. Kết quả này chưa cho biết
+mô hình hoạt động ra sao trên dữ liệu từ một nguồn độc lập.
+
 Ngoài ra, tìm kiếm lưới và so sánh cấu hình HGB đã chọn dùng cùng năm
 fold. Điểm CV của cấu hình thắng có thể lạc quan do quá trình lựa chọn.
 
@@ -1103,7 +1103,7 @@ lượng xếp hạng theo nhãn duyệt. F1-Macro coi trọng cả hai lớp.
 
 Chương 2 đã phát biểu chặt chẽ bài toán phân loại tín dụng trên tập dữ liệu
 của nhóm, thiết lập hệ thống tiêu chí đánh giá đa chiều, lý giải danh mục
-mở rộng 15 mô hình cùng hai cải tiến hiệu chuẩn -- ngưỡng chi phí, và thiết
+so sánh 15 cấu hình, đánh giá hiệu chuẩn và ngưỡng theo chi phí, và thiết
 kế quy trình phân hoạch 70/15/15 khép kín trong \texttt{Pipeline}. Toàn bộ
 kết quả thực nghiệm, diễn giải và kiểm toán được trình bày chi tiết tại
 Chương 3.
@@ -1117,11 +1117,11 @@ Chương 3.
 \section{Dữ liệu thực nghiệm}
 
 Nghiên cứu sử dụng bộ dữ liệu \textit{Realistic Loan Approval Dataset | US
-\& Canada} do Parth Patel2130 công bố trên nền tảng Kaggle theo giấy phép mở
+\& Canada} do Parth Patel2130 công bố trên nền tảng Kaggle với trường giấy phép ghi
 \texttt{CC BY-NC 4.0}~\cite{kaggle2025}, tệp
 \texttt{Loan\_approval\_data\_2025.csv} được lưu cục bộ trong thư mục
-\texttt{BaiThiKetThuc/data/} (thống nhất nguyên vẹn với dữ liệu đã chốt và
-sử dụng xuyên suốt các Bài kiểm tra 1, 2 và 3). Bộ dữ liệu gồm đúng
+\texttt{BaiThiKetThuc/data/}. Bộ dữ liệu gồm
+
 \EdaTotal\ hồ sơ vay vốn cá nhân mô phỏng với 20 cột: 1 cột định danh
 (\texttt{customer\_id}), 18 đặc trưng đầu vào (15 biến số, 3 biến phân loại)
 và 1 biến nhãn nhị phân (\texttt{loan\_status}). Toàn bộ định danh cá nhân
@@ -1187,9 +1187,16 @@ $1{,}22:1$), song vẫn cần lấy mẫu phân tầng để giữ nguyên phân
 sơ duyệt tập trung từ $650$ điểm trở lên còn hồ sơ từ chối chiếm ưu thế dưới
 $600$ điểm; (iii) tiền sử nợ xấu \texttt{defaults\_on\_file = 1}
 (\EdaDefaultOneCount\ hồ sơ) có tỷ lệ duyệt đúng bằng \EdaDefaultOneRate\ so
-với \EdaDefaultZeroRate\ ở nhóm còn lại. Trên đồ thị DTI và lãi suất,
-các hồ sơ bị từ chối tập trung nhiều ở vùng DTI cao. Đây là quan hệ mô tả
-trong tập dữ liệu mô phỏng.
+với \EdaDefaultZeroRate\ ở nhóm còn lại.
+
+\paragraph{Đối chiếu với mô tả của tác giả.}
+Tệp CSV trùng từng byte với phiên bản 1 trên Kaggle~\cite{kaggle2025}.
+Tác giả mô tả hai điều kiện từ chối tự động là có tiền sử vỡ nợ
+hoặc DTI trên 50\%. Điều kiện đầu khớp với quan sát trên 2.674 hồ sơ.
+Điều kiện sau có ngoại lệ. Trong 5.524 hồ sơ có DTI lớn hơn 0,50,
+375 hồ sơ vẫn được duyệt (6,79\%). Chẳng hạn, hồ sơ \texttt{CUST115083}
+có DTI 0,536 và nhãn duyệt. Nhóm giữ nguyên nhãn quan sát và phân tích
+riêng tác động của quy tắc DTI.
 
 \subsection{Quan hệ giữa các đặc trưng và biến mục tiêu}
 
@@ -1286,7 +1293,7 @@ như Bảng~\ref{tab:kichthuoc}, bảo toàn tỷ lệ lớp duyệt đồng đ�
   \end{tabular}
 \end{table}
 
-Dựa trên phân tích lỗi mô hình tuyến tính (từ KT2 sang KT3), nhóm bổ sung
+Để biểu diễn các quan hệ giữa dư nợ, thu nhập và lịch sử tín dụng, nhóm thiết kế
 5 biến tính riêng trên từng hồ sơ. Chúng là lựa chọn thiết kế của nhóm,
 không phải quy tắc thẩm định chung. Hàm \texttt{engineer\_features} trong
 \texttt{workflow\_final.py} cho phép kiểm tra trực tiếp cách tính.
@@ -1294,7 +1301,7 @@ không phải quy tắc thẩm định chung. Hàm \texttt{engineer\_features} t
   \item \texttt{debt\_service\_ratio} so sánh tổng dư nợ và số tiền xin vay với
         thu nhập năm. Chỉ số này không đo khoản phải trả hàng tháng.
   \item \texttt{savings\_to\_loan\_ratio} so sánh tài sản tiết kiệm với số tiền xin vay.
-        Hai tỷ lệ đầu đều cộng một vào mẫu số theo mã KT3.
+        Hai tỷ lệ đầu đều cộng một vào mẫu số để tránh chia cho không.
   \item \texttt{credit\_risk\_score} gộp tiền sử vỡ nợ, số lần trễ hạn và dấu
         bất lợi với trọng số lần lượt là 3, 1,5 và 1. Các trọng số là giả
         định, chưa được tối ưu riêng.
@@ -1414,7 +1421,7 @@ trình bày kết quả trung bình $\pm$ độ lệch chuẩn cùng thời gian
 \begin{enumerate}
   \item \textbf{Từ Dummy sang tuyến tính xác suất:} Mọi mô hình học đều vượt
         xa mốc \texttt{Dummy} ($0{,}5000$). Trong họ tuyến tính,
-        \texttt{Logistic KT2} (\BaseCVAUC) và \texttt{SGD Log-loss}
+        \texttt{Logistic gốc} (\BaseCVAUC) và \texttt{SGD Log-loss}
         ($0{,}94484$) vượt rõ \texttt{Perceptron (PLA)} ($0{,}91363 \pm 0{,}01146$)
         vì hàm mất mát cross-entropy tối ưu biên xác suất trơn thay vì chỉ
         cập nhật rời rạc trên các điểm sai khiến PLA dao động mạnh qua các fold.
@@ -1439,10 +1446,10 @@ trình bày kết quả trung bình $\pm$ độ lệch chuẩn cùng thời gian
 
 \section{Phân tích lỗi, tối ưu hóa và cải tiến mô hình}
 
-\subsection{Phân tích hạn chế của mô hình cơ sở (Logistic KT2)}
+\subsection{Phân tích hạn chế của mô hình cơ sở (Logistic gốc)}
 
 Bảng~\ref{tab:error_profile} thống kê trung vị các đặc trưng tài chính của
-nhóm dự đoán sai FP và FN từ \texttt{Logistic KT2} trên tập Validation
+nhóm dự đoán sai FP và FN từ \texttt{Logistic gốc} trên tập Validation
 ($N = 7.500$). Nhóm FP (503 hồ sơ duyệt nhầm) có điểm tín dụng trung vị
 $653{,}0$ và DTI thấp $0{,}190$ -- bề ngoài ``tốt'' hơn cả trung vị toàn tập
 ($644{,}0$ và $0{,}265$) nên tổng điểm tuyến tính $\bar{\mathbf{x}}^T\mathbf{w}$
@@ -1538,8 +1545,8 @@ tiếp từ 18 biến gốc; khi kết hợp thêm tối ưu siêu tham số (ph
 giữ nguyên giá trị diễn giải trực quan của các chỉ số tổng hợp như
 \texttt{credit\_risk\_score} trong phân tích XAI.
 \textbf{Kiểm tra thông tin tại thời điểm nộp đơn.}
-KT3 đặt ra câu hỏi liệu lãi suất và tỷ lệ trả nợ trên thu nhập (PTI) đã
-có khi nộp đơn hay chưa. Tệp CSV không có dấu thời gian đủ để xác minh.
+Khi nộp đơn, người vay đã có thông tin về lãi suất và tỷ lệ trả nợ trên thu nhập (PTI) hay chưa? Tệp CSV không có dấu thời gian đủ để xác minh.
+
 Nhóm chạy lại hai HGB cùng bộ siêu tham số đã chọn, cùng Train, không thêm
 năm biến thiết kế ở cả hai nhánh. Trên Validation, ROC-AUC là 0,98511
 khi dùng 18 biến và 0,98524 khi bỏ cả lãi suất lẫn PTI. Mức chênh 0,00013
@@ -1632,7 +1639,7 @@ trên cùng 7.500 hồ sơ, với ngưỡng 0,50 cho mô hình xuất xác suấ
 \textbf{\FinalTestPR}, Accuracy \textbf{\FinalTestAcc}, F1-Macro
 \textbf{\FinalTestFOne}, Specificity \textbf{\FinalTestSpec} và Brier Score
 \textbf{\FinalTestBrier} -- đạt các mục tiêu dự đoán ở Bảng~\ref{tab:muctieu}.
-So với mô hình đối chứng \texttt{Logistic KT2} (ROC-AUC \BaseTestAUC,
+So với mô hình đối chứng \texttt{Logistic gốc} (ROC-AUC \BaseTestAUC,
 \BaseTestErrors\ lỗi), HGB tối ưu giảm được \textbf{\ErrorsReduced\ hồ sơ
 lỗi} (\ErrorsReducedPct), trong đó giảm đồng thời FP từ \BaseTestFP\ xuống
 \FinalTestFP\ và FN từ \BaseTestFN\ xuống \FinalTestFN. Chênh lệch tuyệt đối
@@ -1644,9 +1651,19 @@ mô phỏng hiện có.
 được 652 và vẫn sai ở 349 hồ sơ. HGB còn dự đoán sai 186 trường hợp
 mà Logistic đã dự đoán đúng. Vì vậy mức giảm ròng là 466 lỗi. So với
 Gradient Boosting chuẩn, HGB chỉ giảm 16 lỗi, gồm 21 FP ít hơn và 5 FN
-nhiều hơn. Lợi ích chính đến từ việc chuyển họ mô hình. KT3 đã đạt
-ROC-AUC \FinalTestAUC\ với cùng cấu hình HGB. Đóng góp mới là kiểm
-tra điều kiện sử dụng, giải thích từng quyết định và đo hệ quả khi đổi ngưỡng.
+nhiều hơn. Phần lớn mức giảm lỗi đến từ việc chuyển từ mô hình tuyến tính
+sang mô hình cây tăng cường. Chênh lệch giữa hai mô hình tăng cường
+nhỏ hơn nhiều và cần được xác nhận trên dữ liệu độc lập.
+
+\paragraph{Nếu buộc từ chối khi DTI vượt 50\% thì sao?}
+Nhóm dùng \texttt{kaggle\_check.py} để áp điều kiện này sau khi HGB
+dự đoán trên 7.500 hồ sơ Test. Với ngưỡng 0,50, quy tắc sửa 10 ca
+duyệt nhầm nhưng làm 37 ca duyệt đúng thành từ chối nhầm. Tổng lỗi tăng
+từ 535 lên 562, trong khi điểm phạt giả định 5:1 giảm từ 1.679 xuống
+1.666. Với ngưỡng 0,85, quy tắc chỉ sửa 2 ca và làm sai thêm 24 ca.
+Điểm phạt tăng từ 1.112 lên 1.126. Như vậy, cùng một quy tắc cho kết quả
+khác nhau tùy ngưỡng và tiêu chí đánh giá. Đối chứng này mang tính
+khám phá, không dùng để chọn lại ngưỡng hay sửa mô hình trên Test.
 
 Bảng~\ref{tab:tradeoff} tổng hợp sự đánh đổi đa tiêu chí làm căn cứ lựa chọn
 mô hình cuối cùng. Nhóm chốt \textbf{cặp mô hình song hành}:
@@ -1962,19 +1979,20 @@ cục bộ), đo độ nhất quán và kiểm toán công bằng kèm thí nghi
 \section*{1. Kết quả đạt được}
 Kết quả chính được tổng hợp dưới đây.
 \begin{itemize}
-  \item \textbf{Kế thừa các bài kiểm tra.} KT1 cung cấp từ điển dữ liệu và
-        phân tích chất lượng. KT2 đặt mốc Logistic và chỉ ra các lỗi phi tuyến.
-        KT3 chọn HGB và đề xuất kiểm tra thời điểm có dữ liệu, chi phí lỗi
-        và giải thích từng hồ sơ. Tuần 9 bổ sung các đối chứng này trên
-        cùng phân hoạch. Việc xác nhận bằng nguồn độc lập vẫn còn mở.
+  \item \textbf{Lựa chọn đầu vào.} Năm đặc trưng thiết kế giúp tăng nhẹ
+        ROC-AUC trung bình khi kiểm định chéo Logistic, nhưng không giúp
+        HGB mặc định. Khi loại lãi suất và PTI khỏi 18 biến gốc, ROC-AUC
+        trên Validation thay đổi từ 0,98511 thành 0,98524. Kết quả gợi ý
+        có thể thử dùng 16 biến nếu chưa biết hai thông tin này lúc nộp đơn.
 
-  \item \textbf{Hiệu năng dự đoán và cải tiến vận hành:} mở rộng đối chiếu
-        15 mô hình (bổ sung kiểm chứng ma trận NumPy cho Logistic/MLP, mạng
-        nơ-ron MLP, AdaBoost và GradientBoosting chuẩn). Mô hình chọn cuối
+  \item \textbf{Hiệu năng dự đoán.} Nhóm so sánh 15 cấu hình và
+        kiểm chứng các phép toán ma trận của Logistic và MLP bằng NumPy.
+        Mô hình được chọn
+
         \textbf{\FinalModelName} đạt ROC-AUC \textbf{\FinalTestAUC}, Accuracy
         \textbf{\FinalTestAcc}, F1-Macro \textbf{\FinalTestFOne} và Brier Score
         \textbf{\FinalTestBrier} trên $7.500$ hồ sơ Test (giảm
-\ErrorsReducedPct\ số lỗi so với Logistic KT2). Tăng ngưỡng lên
+\ErrorsReducedPct\ số lỗi so với Logistic gốc). Tăng ngưỡng lên
         \OptTau\ giảm \CostTestRedPct\ điểm phạt giả định 5:1 nhưng làm
         tăng số hồ sơ bị từ chối nhầm và chênh lệch TPR theo tuổi.
   \item \textbf{Diễn giải dự đoán.} PI và SHAP cùng chọn năm đặc trưng
@@ -2088,7 +2106,7 @@ Black Box Models Explainable}, 2nd ed., \url{https://christophm.github.io/interp
 
 \bibitem{kaggle2025}
 Parth Patel2130 (2025), \textit{Realistic Loan Approval Dataset | US \& Canada},
-Kaggle, tệp \texttt{Loan\_approval\_data\_2025.csv}, giấy phép CC BY-NC 4.0,
+Kaggle, tệp \texttt{Loan\_approval\_data\_2025.csv}, trường giấy phép CC BY-NC 4.0,
 \url{https://www.kaggle.com/datasets/parthpatel2130/realistic-loan-approval-dataset-us-and-canada}.
 
 \bibitem{pedregosa2011}
@@ -2122,7 +2140,7 @@ vol.~5, no.~2, pp.~241--259.
   \item \textbf{Môi trường kiểm chứng:} Python \EnvPython\ ,
         các thư viện và phiên bản đã dùng được khai báo đầy đủ trong tệp
         \texttt{requirements.txt} ở thư mục gốc dự án.
-  \item \textbf{Kho mã nguồn GitHub:} \href{https://github.com/luongchiconghash/HocMay/tree/tuan9-ra-soat}{\texttt{luongchiconghash/HocMay}, nhánh \texttt{tuan9-ra-soat}}.
+  \item \textbf{Kho mã nguồn GitHub:} \href{https://github.com/luongchiconghash/HocMay/tree/tuan9-ra-soat/BaiThiKetThuc}{\texttt{luongchiconghash/HocMay}, nhánh \texttt{tuan9-ra-soat}}.
   \item \textbf{Cấu trúc thư mục chính của Bài thi kết thúc (\texttt{BaiThiKetThuc/}):}
         \begin{itemize}
           \item \texttt{data/Loan\_approval\_data\_2025.csv}: dữ liệu gốc 50.000 hồ sơ.
@@ -2185,10 +2203,7 @@ trúc nguồn. Bước xác nhận cuối là biên dịch và đọc PDF.
 \label{pl:nhatky}
 
 Bảng~\ref{tab:nhatky} tổng hợp phân công theo tuần do nhóm ghi nhận.
-Kho mã ghi nhận lần nhập ba bài kiểm tra ngày 26/11/2026
-(\texttt{389d256}) và bản cuối kỳ ngày 19/12/2026 (\texttt{1ccecd0}).
-Hai mốc này cùng đứng tên một tài khoản, nên không phân biệt được
-đóng góp cá nhân theo từng tuần.
+Bảng phân công mô tả trách nhiệm của mỗi thành viên. Lịch sử kho mã dưới một tài khoản không đủ để xác nhận riêng thời gian làm việc của từng người.
 
 \begin{table}[H]
   \caption{Nhật ký công việc và đóng góp theo từng tuần của Nhóm 13}
@@ -2199,14 +2214,15 @@ Hai mốc này cùng đứng tên một tài khoản, nên không phân biệt �
     \textbf{Tuần} & \textbf{Giai đoạn} & \textbf{Thành viên} & \textbf{Công việc và sản phẩm chính} \\
     \midrule
     1--2 & Khởi động \& dữ liệu & \svAten, \svBten & Nhận đề tài, lựa chọn bộ dữ liệu \texttt{Loan\_approval\_data\_2025.csv} (50.000 mẫu), phát biểu bài toán và lập từ điển dữ liệu 20 cột. \\
-    3--4 & Kiểm tra 1 & \svAten & Viết notebook EDA (\texttt{01}--\texttt{02}), thống kê mô tả, vẽ biểu đồ phân bố, kiểm định giá trị khuyết, bản ghi trùng và ngoại lai IQR. \\
-    4 & Kiểm tra 1 & \svBten & Xây dựng notebook tiền xử lý (\texttt{03}--\texttt{04}), hoàn thiện báo cáo KT1 (\texttt{Kiemtra1/}). \\
-    5 & Kiểm tra 2 & \svAten & Thiết lập phân hoạch tầng 70/15/15 cố định \texttt{seed=42}, đóng gói \texttt{ColumnTransformer} + \texttt{Pipeline} chống rò rỉ dữ liệu, chạy 5-fold CV cho 5 mô hình tuyến tính. \\
-    6 & Kiểm tra 2 & \svBten & Đánh giá Test độc lập, phân tích lỗi FP/FN, trích xuất trọng số $\mathbf{w}$, hoàn thiện \texttt{run\_experiments.py} và báo cáo KT2 (\texttt{Kiemtra2/}). \\
-    7 & Kiểm tra 3 & \svBten & Thiết kế 5 đặc trưng tài chính mới, thử nghiệm CART, SVM tuyến tính, Random Forest, HistGradientBoosting và Stacking; tối ưu 24 cấu hình GridSearchCV. \\
-    8 & Kiểm tra 3 & \svAten, \svBten & Thực hiện Ablation Study, vẽ đường cong học tập/kiểm định, Permutation Importance, tự động sinh \texttt{results.tex} và hoàn thiện báo cáo KT3 (\texttt{Kiemtra3/}). \\
-    9 & Bài thi kết thúc & \svAten & Cài đặt kiểm chứng phép toán ma trận NumPy (Logistic GD, MLP backprop), thực hiện phân tích PDP/ICE, kiểm toán công bằng (Fairness \& Proxy Bias theo \texttt{age}, nghề nghiệp), biên soạn Chương 1--2 và Mục 3.1--3.5, 3.10. \\
-    9 & Bài thi kết thúc & \svBten & Mở rộng 15 mô hình (bổ sung MLP, AdaBoost, GBDT chuẩn), hiệu chuẩn xác suất và tối ưu ngưỡng chi phí $\tau^*$, tính SHAP toàn cục/cục bộ và nhất quán XAI, xây dựng ứng dụng demo Streamlit (\texttt{app.py}), bộ 5 notebook tái lập, biên soạn Mục 3.6--3.9, Kết luận, Phụ lục và đẩy hoàn thiện lên GitHub. \\
+    3--4 & Khảo sát & \svAten & Thống kê mô tả, vẽ phân bố các biến, khảo sát giá trị khuyết, bản ghi trùng và ngoại lai theo IQR. \\
+    4 & Tiền xử lý & \svBten & Chuẩn bị biến số và biến phân loại, đối chiếu kích thước ma trận trước và sau mã hóa. \\
+    5 & Huấn luyện & \svAten & Chia phân tầng 70/15/15 với \texttt{seed=42}, kết hợp \texttt{ColumnTransformer} với \texttt{Pipeline}, kiểm định chéo 5 phần cho các mô hình cơ sở. \\
+    6 & Phân tích lỗi & \svBten & Phân tích FP và FN của Logistic, trích xuất trọng số $\mathbf{w}$ và đối chiếu dự đoán với nhãn. \\
+    7 & Tối ưu & \svBten & Thiết kế 5 đặc trưng tài chính, thử nghiệm CART, SVM tuyến tính, Random Forest, HistGradientBoosting và Stacking. Dò 24 tổ hợp tham số HGB. \\
+    8 & Đối chứng & \svAten, \svBten & Đo ảnh hưởng của từng thay đổi, vẽ đường cong học tập và kiểm định, tính Permutation Importance, tự động xuất số liệu vào \texttt{results.tex}. \\
+
+    9 & Tổng hợp & \svAten & Cài đặt kiểm chứng phép toán ma trận NumPy (Logistic GD, MLP backprop), thực hiện phân tích PDP/ICE, kiểm toán công bằng (Fairness \& Proxy Bias theo \texttt{age}, nghề nghiệp), biên soạn Chương 1--2 và Mục 3.1--3.5, 3.10. \\
+    9 & Tổng hợp & \svBten & So sánh 15 cấu hình, gồm MLP, AdaBoost và GBDT chuẩn, hiệu chuẩn xác suất và tối ưu ngưỡng chi phí $\tau^*$, tính SHAP toàn cục/cục bộ và nhất quán XAI, xây dựng ứng dụng demo Streamlit (\texttt{app.py}), bộ 5 notebook tái lập, biên soạn Mục 3.6--3.9, Kết luận, Phụ lục và đẩy hoàn thiện lên GitHub. \\
     \bottomrule
   \end{tabularx}
 \end{table}

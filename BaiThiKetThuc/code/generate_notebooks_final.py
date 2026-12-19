@@ -52,6 +52,17 @@ print("Phân bố nhãn loan_status:")
 display(df["loan_status"].value_counts().rename_axis("loan_status").to_frame("Số hồ sơ").assign(Tỷ_lệ=lambda t: (t["Số hồ sơ"]/len(df)*100).round(2)))
         """),
         code("""
+from kaggle_check import describe_source
+source = describe_source(df)
+print("Nguồn Kaggle", source["source"])
+print("Khớp tệp phiên bản 1", source["matches"])
+for name, key in [("DTI > 50%", "dti"), ("Từng vỡ nợ", "default")]:
+    n, approved = source[key]
+    print(f"{name} có {approved}/{n} hồ sơ được duyệt ({approved/n:.2%})")
+display(df.groupby("product_type").loan_status.agg(["size","sum","mean"]))
+# Đây là đối chiếu mô tả. Không sử dụng nhãn làm đầu vào dự đoán.
+        """),
+        code("""
 # Thống kê mô tả các đặc trưng số chính và kiểm tra đa cộng tuyến
 num_cols = ["age", "annual_income", "credit_score", "credit_history_years",
             "debt_to_income_ratio", "interest_rate", "loan_amount",
@@ -95,7 +106,7 @@ print(f"Mất mát sau 1 bước cập nhật              : {mlp_chk['loss_befo
 # 02. So sánh 15 Mô hình (Bài 4–9), Tối ưu Siêu tham số và Ablation Study
 
 So sánh 15 cấu hình trên cùng **5-fold Stratified CV (Train, $N = 35.000$)**:
-- Cơ sở & Tuyến tính (Bài 4–5): Dummy, Perceptron (PLA), SGD Log-loss, Logistic KT2, Logistic + FE.
+- Mô hình cơ sở và tuyến tính: Dummy, Perceptron (PLA), SGD Log-loss, Logistic gốc, Logistic + FE.
 - Cây, SVM và mạng nơ-ron (Bài 6, 7, 9.1): Decision Tree (CART), Linear SVM, **MLP (ANN)**.
 - Học tổ hợp (Bài 9.2): Random Forest (Bagging), **AdaBoost**, **GradientBoosting chuẩn**, **HistGradientBoosting** (gốc / +FE / GridSearchCV), Stacking 4 họ.
         """),
@@ -266,7 +277,7 @@ fair = xai["fairness"]
 
 print("--- Kiểm toán theo nhóm tuổi (age): HGB đủ biến vs HGB bỏ biến age ---")
 for model_key, label in [
-    ("logistic_baseline", "Logistic KT2"),
+    ("logistic_baseline", "Logistic gốc"),
     ("hgb_full", "HGB tối ưu (đủ biến)"),
     ("hgb_no_age", "HGB tối ưu (bỏ biến age)"),
 ]:
@@ -301,7 +312,7 @@ sample_profile = pd.DataFrame([{
 
 p_hgb = float(hgb_pipe.predict_proba(sample_profile)[0, 1])
 p_lr = float(lr_pipe.predict_proba(sample_profile)[0, 1])
-print(f"Dự đoán hồ sơ mới -> HGB tối ưu: P(Duyệt) = {p_hgb:.2%} | Logistic KT2: P(Duyệt) = {p_lr:.2%}")
+print(f"Dự đoán hồ sơ mới -> HGB tối ưu: P(Duyệt) = {p_hgb:.2%} | Logistic gốc: P(Duyệt) = {p_lr:.2%}")
 
 row_fe = engineer_features(sample_profile)
 features_23 = list(row_fe.columns)

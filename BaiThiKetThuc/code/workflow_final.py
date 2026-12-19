@@ -59,7 +59,7 @@ MODEL_NAMES = {
     "dummy": "DummyClassifier (Baseline đa số)",
     "pla": "Perceptron (PLA)",
     "sgd_log": "SGDClassifier (Log-loss + GD)",
-    "baseline": "Logistic Regression (KT2, gốc)",
+    "baseline": "Logistic Regression (gốc)",
     "logistic_fe": "Logistic Regression + FE",
     "cart": "Decision Tree (CART)",
     "svm": "SVM tuyến tính (Hinge loss)",
@@ -77,7 +77,7 @@ MODEL_SHORT_NAMES = {
     "dummy": "Dummy (Baseline)",
     "pla": "Perceptron (PLA)",
     "sgd_log": "SGD (Log-loss)",
-    "baseline": "Logistic KT2",
+    "baseline": "Logistic gốc",
     "logistic_fe": "Logistic + FE",
     "cart": "CART",
     "svm": "SVM tuyến tính",
@@ -122,7 +122,7 @@ def load_raw_data():
 
 
 def load_splits():
-    """Chia phân tầng 70% Train / 15% Validation / 15% Test giống hệt KT2 và KT3."""
+    """Chia phân tầng 70% Train / 15% Validation / 15% Test."""
     _, X, y = load_raw_data()
     X_train, X_other, y_train, y_other = train_test_split(
         X, y, test_size=0.30, random_state=SEED, stratify=y

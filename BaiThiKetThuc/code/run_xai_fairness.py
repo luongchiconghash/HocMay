@@ -359,7 +359,7 @@ def plot_benchmark_figures(summary, test_split, fitted_models):
     fig, axes = plt.subplots(2, 2, figsize=(11.4, 7.6), layout="constrained")
     lc = summary["learning_curves"]
     for idx_m, (key, title) in enumerate([
-        ("baseline", "(a) Learning Curve: Logistic Regression (KT2)"),
+        ("baseline", "(a) Learning Curve: Logistic Regression (gốc)"),
         ("selected", "(b) Learning Curve: HistGradientBoosting tối ưu"),
     ]):
         c = lc[key]
@@ -389,7 +389,7 @@ def plot_benchmark_figures(summary, test_split, fitted_models):
     fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.2), layout="constrained")
     test_by_id = {r["id"]: r for r in summary["test_results"]}
     plot_models = [
-        ("baseline", "Logistic KT2", BLUE),
+        ("baseline", "Logistic gốc", BLUE),
         ("mlp", "MLP (ANN)", PURPLE),
         ("rf", "Random Forest", GREEN),
         (selected, "HGB tối ưu", ORANGE),
@@ -410,7 +410,7 @@ def plot_benchmark_figures(summary, test_split, fitted_models):
     axes[0, 1].legend(loc="lower left", fontsize=8.8)
 
     for ax, key, title, cmap in [
-        (axes[1, 0], "baseline", f"(c) Ma trận nhầm lẫn Logistic KT2 ({test_by_id['baseline']['FP'] + test_by_id['baseline']['FN']} lỗi)", "Blues"),
+        (axes[1, 0], "baseline", f"(c) Ma trận nhầm lẫn Logistic gốc ({test_by_id['baseline']['FP'] + test_by_id['baseline']['FN']} lỗi)", "Blues"),
         (axes[1, 1], selected, f"(d) Ma trận nhầm lẫn HGB tối ưu ({test_by_id[selected]['FP'] + test_by_id[selected]['FN']} lỗi)", "Greens"),
     ]:
         row = test_by_id[key]
@@ -430,7 +430,7 @@ def plot_benchmark_figures(summary, test_split, fitted_models):
     fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.4), layout="constrained")
 
     for label, model, color, style in [
-        ("Logistic KT2", fitted_models["baseline"], BLUE, "--"),
+        ("Logistic gốc", fitted_models["baseline"], BLUE, "--"),
         ("HGB tối ưu (gốc)", fitted_models[selected], ORANGE, "-"),
         ("HGB + Hiệu chuẩn Isotonic", cal_iso, GREEN, "-."),
     ]:
@@ -933,7 +933,7 @@ def run_xai_and_fairness():
     noage_rates = [r["selection_rate"] * 100 for r in fairness_age["hgb_no_age"]["groups"]]
 
     axes[0, 0].bar(x_a - 1.5 * w, gt_rates, width=w, color=GRAY, label="Thực tế (Nhãn gốc)")
-    axes[0, 0].bar(x_a - 0.5 * w, lr_rates, width=w, color=BLUE, label="Logistic KT2")
+    axes[0, 0].bar(x_a - 0.5 * w, lr_rates, width=w, color=BLUE, label="Logistic gốc")
     axes[0, 0].bar(x_a + 0.5 * w, hgb_rates, width=w, color=ORANGE, label="HGB tối ưu (đủ biến)")
     axes[0, 0].bar(x_a + 1.5 * w, noage_rates, width=w, color=GREEN, label="HGB bỏ biến age")
     axes[0, 0].set_xticks(x_a, age_order)
@@ -972,7 +972,7 @@ def run_xai_and_fairness():
     occ_lr = [r["selection_rate"] * 100 for r in fairness_occ["logistic_baseline"]["groups"]]
     occ_hgb = [r["selection_rate"] * 100 for r in fairness_occ["hgb_full"]["groups"]]
     axes[1, 0].bar(x_o - 0.24, occ_gt, width=0.24, color=GRAY, label="Thực tế")
-    axes[1, 0].bar(x_o, occ_lr, width=0.24, color=BLUE, label="Logistic KT2")
+    axes[1, 0].bar(x_o, occ_lr, width=0.24, color=BLUE, label="Logistic gốc")
     axes[1, 0].bar(x_o + 0.24, occ_hgb, width=0.24, color=ORANGE, label="HGB tối ưu")
     axes[1, 0].set_xticks(x_o, occ_order)
     axes[1, 0].set(
