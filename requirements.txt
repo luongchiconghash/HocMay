@@ -1,16 +1,15 @@
-# Thư viện tối thiểu để chạy lại toàn bộ thực nghiệm, sổ tay Jupyter và ứng dụng Demo (Tuần 9)
-# Đã kiểm chứng trên Python 3.13.12 (Windows)
-numpy>=2.0.0
-pandas>=2.2.0
-scipy>=1.14.0
-scikit-learn>=1.6.0
-matplotlib>=3.9.0
-seaborn>=0.13.0
-joblib>=1.4.0
-shap>=0.46.0
-streamlit>=1.40.0
-jupyterlab>=4.2.0
-ipykernel>=6.29.0
-nbclient>=0.10.0
-nbformat>=5.10.0
-threadpoolctl>=3.5.0
+ipykernel==7.4.0
+Jinja2==3.1.6
+joblib==1.6.0
+jupyterlab==4.6.6
+matplotlib==3.11.0
+nbclient==0.11.0
+nbformat==5.11.1
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.1
+scipy==1.18.0
+seaborn==0.13.2
+shap==0.54.1
+streamlit==1.68.0
+threadpoolctl==3.8.0
