@@ -94,9 +94,9 @@ print(f"Mất mát sau 1 bước cập nhật              : {mlp_chk['loss_befo
         md("""
 # 02. So sánh 15 Mô hình (Bài 4–9), Tối ưu Siêu tham số và Ablation Study
 
-So sánh đầy đủ 4 nhóm thuật toán trên cùng **5-fold Stratified CV (Train, $N = 35.000$)**:
+So sánh 15 cấu hình trên cùng **5-fold Stratified CV (Train, $N = 35.000$)**:
 - Cơ sở & Tuyến tính (Bài 4–5): Dummy, Perceptron (PLA), SGD Log-loss, Logistic KT2, Logistic + FE.
-- Phi tuyến đơn & Mạng nơ-ron (Bài 6, 7, 9.1): Decision Tree (CART), Linear SVM, **MLP (ANN)**.
+- Cây, SVM và mạng nơ-ron (Bài 6, 7, 9.1): Decision Tree (CART), Linear SVM, **MLP (ANN)**.
 - Học tổ hợp (Bài 9.2): Random Forest (Bagging), **AdaBoost**, **GradientBoosting chuẩn**, **HistGradientBoosting** (gốc / +FE / GridSearchCV), Stacking 4 họ.
         """),
         code("""
@@ -138,9 +138,9 @@ display(Image(filename=str(IMAGES_DIR / "fig05_ablation_study.png"), width=860))
         md("""
 # 03. Đánh giá Tập Test, Hiệu chuẩn Xác suất và Tối ưu Ngưỡng Chi phí Tín dụng
 
-1. So sánh hiệu năng độc lập trên tập Test ($N = 7.500$) giữa các họ mô hình tiêu biểu.
+1. So sánh hiệu năng trên cùng tập Test ($N = 7.500$) giữa các họ mô hình tiêu biểu.
 2. Kiểm tra chất lượng hiệu chuẩn xác suất (Brier Score, Log-Loss, Reliability Curve) giữa HGB gốc, Platt Sigmoid và Isotonic Regression trên Validation.
-3. Tối ưu ngưỡng phân loại $\\tau^*$ dưới hàm chi phí bất đối xứng ngân hàng ($c_{\\text{FP}} : c_{\\text{FN}} = 5:1$) trên Validation và kiểm chứng trên Test.
+3. Tối ưu ngưỡng phân loại $\\tau^*$ dưới kịch bản điểm phạt giả định ($c_{\\text{FP}} : c_{\\text{FN}} = 5:1$) trên Validation và kiểm chứng trên Test.
         """),
         code("""
 import json
@@ -165,6 +165,18 @@ display(cal_df)
 print("--- Độ nhạy ngưỡng tối ưu theo tỷ lệ chi phí c_FP : c_FN trên Validation ---")
 display(pd.DataFrame(summary["cost_sensitivity_validation"]))
 
+# Thực hành tại chỗ: thử 1, 3 hoặc 5. Chỉ tìm ngưỡng trên Validation.
+import joblib
+import numpy as np
+from workflow_final import load_splits, MODELS_DIR, cost_threshold_analysis
+fp_cost = 5
+_, val, _ = load_splits()
+hgb = joblib.load(MODELS_DIR / "best_hgb_pipeline.joblib")
+proba = hgb.predict_proba(val.X)[:, 1]
+fine = cost_threshold_analysis(val.y, proba, fp_cost=fp_cost, fn_cost=1.0,
+                               thresholds=np.arange(1,100)/100)
+display(fine.nsmallest(5, "Tổng chi phí"))
+print("Bảng Test phía dưới giữ ngưỡng đã chọn trên lưới ban đầu, bước 0,05.")
 ct = summary["cost_threshold_test"]
 print(f"\\nKiểm chứng ngưỡng tối ưu τ* = {ct['optimal_threshold']:.2f} trên Test (c_FP=5, c_FN=1):")
 print(f"  Ngưỡng 0,50 : FP={ct['default_metrics']['FP']}, FN={ct['default_metrics']['FN']}, Tổng chi phí={ct['test_cost_default']:.0f}")
@@ -184,7 +196,7 @@ display(Image(filename=str(IMAGES_DIR / "fig08_calibration_and_cost.png"), width
 
 Thực hiện trọn vẹn các yêu cầu 1, 3 và 4 của đề tài:
 - **Toàn cục:** Permutation Importance (10 lần lặp), PDP & ICE (120 hồ sơ cá nhân, so sánh Logistic vs HGB), SHAP Global (Bar & Beeswarm trên 2.000 hồ sơ).
-- **Cục bộ:** SHAP phân rã đóng góp chi tiết cho 4 hồ sơ thật trên tập Test (TP, TN, FP, FN).
+- **Cục bộ:** SHAP phân rã đóng góp chi tiết cho 4 hồ sơ mô phỏng trên tập Test (TP, TN, FP, FN).
 - **Nhất quán:** Ma trận tương quan hạng Spearman $\\rho$, Kendall $\\tau$ và tỷ lệ trùng Top-$k$ giữa 5 phương pháp XAI.
         """),
         code("""
@@ -237,7 +249,7 @@ for img in [
 # 05. Kiểm toán Công bằng (Fairness), Hiệu ứng Biến đại diện (Proxy Bias) & Thực hành Bảo vệ
 
 1. Đánh giá công bằng thuật toán trên tập Test ($N = 7.500$) theo hai thuộc tính nhạy cảm: **Độ tuổi (`age`)** và **Nghề nghiệp (`occupation_status`)**.
-2. Kiểm chứng chiến lược *"Công bằng bằng cách làm ngơ"* (Fairness Through Unawareness) bằng cách huấn luyện lại HGB bỏ biến `age` và `employment_stability` để đo mức độ rò rỉ gián tiếp qua biến đại diện (*Proxy Bias*).
+2. Kiểm chứng chiến lược *"Công bằng bằng cách làm ngơ"* (Fairness Through Unawareness) bằng cách huấn luyện lại HGB bỏ biến `age` và `employment_stability` để kiểm tra khả năng tồn tại biến đại diện (*Proxy Bias*).
 3. Ô thực hành trực tiếp phục vụ vấn đáp bảo vệ: dự đoán và giải thích SHAP cho một hồ sơ khách hàng mới bất kỳ.
         """),
         code("""

@@ -463,14 +463,14 @@ def run(jobs):
             "val_fn_default": int(default_r["FN"]),
             "val_fn_optimal": int(best_r["FN"]),
         })
-    print(f"   Ngưỡng tối ưu (c_FP:c_FN = 5:1) trên Val: tau* = {optimal_threshold:.2f}", flush=True)
+    print(f"   Ngưỡng tối ưu trên lưới ban đầu (c_FP:c_FN = 5:1) trên Val: tau* = {optimal_threshold:.2f}", flush=True)
 
     print("7. Tính đường cong học tập & kiểm định trên Train...", flush=True)
     learning, validation_curves = make_curves(
         candidates["baseline"], candidates["mlp"], candidates[selected], tuned_hgb, train, cv, jobs
     )
 
-    print("8. Đánh giá độc lập một lần duy nhất trên tập Test (7.500 mẫu)...", flush=True)
+    print("8. Đánh giá trên tập Test dùng chung với KT2 và KT3 (7.500 mẫu)...", flush=True)
     test_keys = list(dict.fromkeys(("dummy", "baseline", "logistic_fe", "mlp", "rf", "gbdt", selected, "stacking")))
     test_results = []
     for key in test_keys:

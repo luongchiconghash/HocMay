@@ -29,6 +29,10 @@ def main():
     res_clean = strip_comments(res_raw)
 
     errors = []
+    for cmd in re.findall(r"\\newcommand\{\\([^}]+)\}", res_clean):
+        if not re.fullmatch("[A-Za-z]+", cmd):
+            errors.append(f"Tên lệnh LaTeX không hợp lệ trong results.tex: {cmd}")
+
 
     # 1. Không còn \huongdan hay \khunghinh
     huongdan = re.findall(r"\\huongdan\{", clean)
@@ -116,7 +120,7 @@ def main():
             print("  [FAIL]", e)
         return 1
 
-    print("== KẾT QUẢ: PASS (0 lỗi cú pháp, tham chiếu, trích dẫn, ảnh và quy ước ký hiệu) ==")
+    print("== KẾT QUẢ: PASS kiểm tra tĩnh. Cần biên dịch PDF để xác nhận bản in. ==")
     return 0
 
 

@@ -103,10 +103,12 @@ def main():
     hgb_pipe, lr_pipe, summary, xai, explainer = load_artifacts()
     opt_tau = float(summary["cost_threshold_test"]["optimal_threshold"])
 
-    tab_demo, tab_global, tab_fair = st.tabs([
+    st.info("Dữ liệu mô phỏng. Kết quả mô tả nhãn phê duyệt trong CSV, không dự báo vỡ nợ.")
+    tab_demo, tab_global, tab_fair, tab_cases = st.tabs([
         "1. Dự đoán & Giải thích Hồ sơ (SHAP)",
         "2. So sánh 15 Mô hình & XAI Toàn cục",
         "3. Kiểm toán Công bằng (Fairness)",
+        "4. Tra cứu SHAP trên Test",
     ])
 
     with tab_demo:
@@ -125,7 +127,7 @@ def main():
             years_employed = c1.number_input("Thâm niên làm việc (năm)", 0.0, 40.0, float(p["years_employed"]), step=0.5)
             annual_income = c2.number_input("Thu nhập năm (USD)", 15000, 250000, int(p["annual_income"]), step=1000)
 
-            credit_score = c1.slider("Điểm tín dụng FICO", 350, 850, int(p["credit_score"]))
+            credit_score = c1.slider("Điểm tín dụng", 348, 850, int(p["credit_score"]))
             credit_history_years = c2.number_input("Lịch sử tín dụng (năm)", 0.0, 30.0, float(p["credit_history_years"]), step=0.5)
             savings_assets = c1.number_input("Tài sản tiết kiệm (USD)", 0, 300000, int(p["savings_assets"]), step=500)
             current_debt = c2.number_input("Dư nợ hiện tại (USD)", 0, 200000, int(p["current_debt"]), step=500)
@@ -144,11 +146,11 @@ def main():
             )
             loan_amount = c2.number_input("Số tiền vay (USD)", 500, 100000, int(p["loan_amount"]), step=500)
             interest_rate = c1.slider("Lãi suất danh nghĩa (%)", 6.0, 23.0, float(p["interest_rate"]), step=0.1)
-            dti = c2.slider("Tỷ lệ nợ/thu nhập (DTI)", 0.01, 0.80, float(p["debt_to_income_ratio"]), step=0.01)
+            dti = c2.slider("Tỷ lệ nợ/thu nhập (DTI)", 0.002, 0.80, float(p["debt_to_income_ratio"]), step=0.001, format="%.3f")
 
             threshold_mode = st.radio(
                 "Ngưỡng phê duyệt τ:",
-                [f"Mặc định (τ = 0,50)", f"Tối ưu chi phí tín dụng 5:1 (τ* = {opt_tau:.2f})"],
+                [f"Mặc định (τ = 0,50)", f"Kịch bản phạt 5:1 (τ* = {opt_tau:.2f})"],
                 horizontal=True,
             )
             tau = 0.50 if "0,50" in threshold_mode else opt_tau
@@ -156,6 +158,7 @@ def main():
         lti = round(loan_amount / max(annual_income, 1), 3)
         pti = round(lti / 3.0, 3)
 
+        col_l.caption("Trong ví dụ nhập tay, LTI được tính từ khoản vay và thu nhập, PTI xấp xỉ bằng một phần ba LTI. DTI nhập riêng. Ngưỡng 0,85 chọn cho HGB, áp dụng cho Logistic chỉ để so sánh.")
         row_df = pd.DataFrame([{
             "age": age,
             "occupation_status": occupation_status,
@@ -273,7 +276,35 @@ def main():
             if (IMAGES_DIR / right_img).exists():
                 c2.image(str(IMAGES_DIR / right_img), width="stretch")
 
+    with tab_cases:
+        st.subheader("Giải thích 7.500 hồ sơ Test")
+        path = MODELS_DIR / "shap_test.csv"
+        if path.exists():
+            data = pd.read_csv(path).set_index("customer_id")
+            ids = list(data.index)
+            cid = st.selectbox("Mã hồ sơ",ids,index=ids.index("CUST126834") if "CUST126834" in ids else 0)
+            case = data.loc[cid]
+            cols = st.columns(4)
+            cols[0].metric("Nhãn trong CSV", "Duyệt" if case.loan_status else "Từ chối")
+            cols[1].metric("Xác suất HGB", f"{case.p_hgb:.2%}")
+            for box,threshold,decision in zip(cols[2:],["0,50","0,85"],[case.pred_050,case.pred_085]):
+                box.metric("Ngưỡng "+threshold, "Duyệt" if decision else "Từ chối")
+            impacts=case.filter(regex="^shap_").astype(float)
+            impacts.index=impacts.index.str[5:]
+            impacts=impacts.sort_values(key=abs,ascending=False)
+            st.caption(f"Điểm nền {case.base_log_odds:+.4f} log-odds. Thay ngưỡng không làm đổi xác suất hay giá trị SHAP.")
+            st.dataframe(impacts.rename("SHAP (log-odds)").to_frame(),width="stretch")
+        else:
+            st.warning("Chạy python BaiThiKetThuc/code/audit.py để xuất dữ liệu SHAP.")
     with tab_fair:
+        audit_path = MODELS_DIR/"audit.json"
+        if audit_path.exists():
+            rates=json.loads(audit_path.read_text(encoding="utf8"))["by_threshold"]
+            st.subheader("Chênh lệch giữa các nhóm theo ngưỡng HGB")
+            st.dataframe(pd.DataFrame([{"Ngưỡng":t,"DIR tuổi":m["age"]["dir"],"EOD tuổi":m["age"]["eod"],
+                                       "DIR nghề":m["job"]["dir"],"EOD nghề":m["job"]["eod"]} for t,m in rates.items()]),width="stretch")
+            st.caption("Bảng và hình chi tiết dưới đây dùng ngưỡng 0,50. Chênh lệch giữa các nhóm không xác lập nguyên nhân.")
+
         st.subheader("Kiểm toán công bằng theo độ tuổi (age) và nghề nghiệp (occupation_status)")
         if (IMAGES_DIR / "fig14_fairness_audit.png").exists():
             st.image(str(IMAGES_DIR / "fig14_fairness_audit.png"), width="stretch")
