@@ -1,0 +1,1224 @@
+{
+  "permutation_importance_hgb": [
+    {
+      "feature": "credit_score",
+      "mean": 0.1281087911013396,
+      "std": 0.0022491802311544857
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "mean": 0.11016524414824527,
+      "std": 0.0018733794601341416
+    },
+    {
+      "feature": "credit_risk_score",
+      "mean": 0.03817020489969762,
+      "std": 0.0008840462094569176
+    },
+    {
+      "feature": "loan_intent",
+      "mean": 0.03779602911416811,
+      "std": 0.0008365171614276085
+    },
+    {
+      "feature": "credit_history_years",
+      "mean": 0.0262190744226952,
+      "std": 0.000656358803591705
+    },
+    {
+      "feature": "years_employed",
+      "mean": 0.007954840263846385,
+      "std": 0.0003248717493176689
+    },
+    {
+      "feature": "defaults_on_file",
+      "mean": 0.005992071620238459,
+      "std": 0.0004804700354183608
+    },
+    {
+      "feature": "loan_to_income_ratio",
+      "mean": 0.00512573624030539,
+      "std": 0.0002541670730905684
+    },
+    {
+      "feature": "loan_amount",
+      "mean": 0.004938558541328786,
+      "std": 0.00039528097310217937
+    },
+    {
+      "feature": "debt_service_ratio",
+      "mean": 0.00473143667882554,
+      "std": 0.00047062398505356284
+    },
+    {
+      "feature": "interest_rate",
+      "mean": 0.004520686645363714,
+      "std": 0.0003540035441476281
+    },
+    {
+      "feature": "payment_to_income_ratio",
+      "mean": 0.0019658076858167896,
+      "std": 0.00012412447183530483
+    },
+    {
+      "feature": "product_type",
+      "mean": 0.0008195068288284535,
+      "std": 9.289254610979347e-05
+    },
+    {
+      "feature": "employment_stability",
+      "mean": 0.0005848683430158319,
+      "std": 8.309057583089061e-05
+    },
+    {
+      "feature": "delinquencies_last_2yrs",
+      "mean": 0.0003958370438267189,
+      "std": 7.655007966668784e-05
+    },
+    {
+      "feature": "savings_to_loan_ratio",
+      "mean": 0.0003424921539905368,
+      "std": 0.00011065761494202292
+    },
+    {
+      "feature": "age",
+      "mean": 0.00029228688932046997,
+      "std": 7.595273378796317e-05
+    },
+    {
+      "feature": "annual_income",
+      "mean": 0.00023316566393845052,
+      "std": 6.27303620223414e-05
+    },
+    {
+      "feature": "occupation_status",
+      "mean": 0.00017553162942459676,
+      "std": 4.73662152820483e-05
+    },
+    {
+      "feature": "derogatory_marks",
+      "mean": 0.0001615721518552715,
+      "std": 7.661768958192387e-05
+    },
+    {
+      "feature": "dti_interest_burden",
+      "mean": 0.00010626589435239753,
+      "std": 7.116240744994868e-05
+    },
+    {
+      "feature": "savings_assets",
+      "mean": 5.062914998997803e-05,
+      "std": 8.216985545360054e-05
+    },
+    {
+      "feature": "current_debt",
+      "mean": 1.6143564641379894e-05,
+      "std": 9.126490566031492e-05
+    }
+  ],
+  "permutation_importance_lr": [
+    {
+      "feature": "interest_rate",
+      "mean": 0.13977844735692782,
+      "std": 0.0031932622886922846
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "mean": 0.11590894052450706,
+      "std": 0.0021104053893715997
+    },
+    {
+      "feature": "product_type",
+      "mean": 0.11455727082227074,
+      "std": 0.0022910707878203785
+    },
+    {
+      "feature": "defaults_on_file",
+      "mean": 0.04797876032798383,
+      "std": 0.001652326239962639
+    },
+    {
+      "feature": "credit_risk_score",
+      "mean": 0.04195519905762392,
+      "std": 0.0009271681324066708
+    },
+    {
+      "feature": "loan_intent",
+      "mean": 0.03887436463003182,
+      "std": 0.001373530050841602
+    },
+    {
+      "feature": "credit_history_years",
+      "mean": 0.02149482224081737,
+      "std": 0.0010637265808796836
+    },
+    {
+      "feature": "debt_service_ratio",
+      "mean": 0.019093123940690838,
+      "std": 0.0006488866016705039
+    },
+    {
+      "feature": "credit_score",
+      "mean": 0.018657542259749926,
+      "std": 0.0009679942591283021
+    },
+    {
+      "feature": "dti_interest_burden",
+      "mean": 0.017116338343538106,
+      "std": 0.0005520070926362924
+    },
+    {
+      "feature": "current_debt",
+      "mean": 0.007221030114609295,
+      "std": 0.0006878267820618491
+    },
+    {
+      "feature": "annual_income",
+      "mean": 0.003481161782011066,
+      "std": 0.0004981120746692782
+    },
+    {
+      "feature": "employment_stability",
+      "mean": 0.0019090429754335947,
+      "std": 0.00022839486427975837
+    },
+    {
+      "feature": "age",
+      "mean": 0.001041206035638409,
+      "std": 0.0001435345411862726
+    },
+    {
+      "feature": "derogatory_marks",
+      "mean": 0.0009631464763024567,
+      "std": 0.0002932812774690101
+    },
+    {
+      "feature": "loan_to_income_ratio",
+      "mean": 0.0006768227194484777,
+      "std": 0.00011476579020303197
+    },
+    {
+      "feature": "payment_to_income_ratio",
+      "mean": 0.0006198209206660255,
+      "std": 0.00010907296748690373
+    },
+    {
+      "feature": "years_employed",
+      "mean": 0.000598403935265146,
+      "std": 0.00014536483221315585
+    },
+    {
+      "feature": "delinquencies_last_2yrs",
+      "mean": 0.00043196787897632484,
+      "std": 0.00011394713289574438
+    },
+    {
+      "feature": "loan_amount",
+      "mean": 0.00043045913461734473,
+      "std": 7.590392463936205e-05
+    },
+    {
+      "feature": "savings_assets",
+      "mean": 0.0003288487942869511,
+      "std": 0.00010727538925028098
+    },
+    {
+      "feature": "occupation_status",
+      "mean": 7.98844215606831e-05,
+      "std": 7.361988377611937e-05
+    },
+    {
+      "feature": "savings_to_loan_ratio",
+      "mean": 5.418547597907386e-05,
+      "std": 2.8293344408041754e-05
+    }
+  ],
+  "pdp_ice": {
+    "credit_score": {
+      "grid_min": 512.0,
+      "grid_max": 773.596,
+      "hgb_pdp_min": 0.23087467418089383,
+      "hgb_pdp_max": 0.8128160507593153,
+      "hgb_pdp_range": 0.5819413765784215,
+      "lr_pdp_range": 0.28599383231325015,
+      "ice_mean_std": 0.36568947785029193
+    },
+    "debt_to_income_ratio": {
+      "grid_min": 0.041,
+      "grid_max": 0.662788,
+      "hgb_pdp_min": 0.004220871436549498,
+      "hgb_pdp_max": 0.6622170087699724,
+      "hgb_pdp_range": 0.6579961373334229,
+      "lr_pdp_range": 0.6392222261155731,
+      "ice_mean_std": 0.32833611308531047
+    },
+    "credit_risk_score": {
+      "grid_min": 0.0,
+      "grid_max": 9.5,
+      "hgb_pdp_min": 0.11670934109892864,
+      "hgb_pdp_max": 0.6205584045923427,
+      "hgb_pdp_range": 0.5038490634934141,
+      "lr_pdp_range": 0.5514188568263614,
+      "ice_mean_std": 0.2997399567925702
+    },
+    "credit_history_years": {
+      "grid_min": 0.2,
+      "grid_max": 26.9,
+      "hgb_pdp_min": 0.42380441004951075,
+      "hgb_pdp_max": 0.6453951139997164,
+      "hgb_pdp_range": 0.22159070395020564,
+      "lr_pdp_range": 0.2329623152119662,
+      "ice_mean_std": 0.4315666464598244
+    }
+  },
+  "shap_global": {
+    "sample_size": 2000,
+    "hgb_base_value_log_odds": 0.33533256249539345,
+    "hgb_mean_abs": [
+      {
+        "feature": "credit_score",
+        "mean_abs_shap": 1.8728279295520902
+      },
+      {
+        "feature": "debt_to_income_ratio",
+        "mean_abs_shap": 1.5337061231254483
+      },
+      {
+        "feature": "loan_intent",
+        "mean_abs_shap": 1.0549510020713508
+      },
+      {
+        "feature": "credit_risk_score",
+        "mean_abs_shap": 0.9492706765332294
+      },
+      {
+        "feature": "credit_history_years",
+        "mean_abs_shap": 0.918174807959906
+      },
+      {
+        "feature": "interest_rate",
+        "mean_abs_shap": 0.3900745158488457
+      },
+      {
+        "feature": "debt_service_ratio",
+        "mean_abs_shap": 0.3734395148329176
+      },
+      {
+        "feature": "loan_to_income_ratio",
+        "mean_abs_shap": 0.3400191237795111
+      },
+      {
+        "feature": "years_employed",
+        "mean_abs_shap": 0.3386150220527449
+      },
+      {
+        "feature": "defaults_on_file",
+        "mean_abs_shap": 0.3151854522223814
+      },
+      {
+        "feature": "payment_to_income_ratio",
+        "mean_abs_shap": 0.21524266220764704
+      },
+      {
+        "feature": "loan_amount",
+        "mean_abs_shap": 0.20427331860712922
+      },
+      {
+        "feature": "employment_stability",
+        "mean_abs_shap": 0.09802286152064299
+      },
+      {
+        "feature": "derogatory_marks",
+        "mean_abs_shap": 0.09545787876732248
+      },
+      {
+        "feature": "savings_to_loan_ratio",
+        "mean_abs_shap": 0.08831072082918781
+      },
+      {
+        "feature": "dti_interest_burden",
+        "mean_abs_shap": 0.08589614310315563
+      },
+      {
+        "feature": "product_type",
+        "mean_abs_shap": 0.08460816451602975
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.08036942199199225
+      },
+      {
+        "feature": "delinquencies_last_2yrs",
+        "mean_abs_shap": 0.07953074771394635
+      },
+      {
+        "feature": "savings_assets",
+        "mean_abs_shap": 0.04947971054109757
+      },
+      {
+        "feature": "annual_income",
+        "mean_abs_shap": 0.03619110390262672
+      },
+      {
+        "feature": "current_debt",
+        "mean_abs_shap": 0.03438968154688222
+      },
+      {
+        "feature": "occupation_status",
+        "mean_abs_shap": 0.019344255239026373
+      }
+    ],
+    "lr_mean_abs": [
+      {
+        "feature": "product_type",
+        "mean_abs_shap": 2.0005011532565353
+      },
+      {
+        "feature": "interest_rate",
+        "mean_abs_shap": 1.9457418896774081
+      },
+      {
+        "feature": "defaults_on_file",
+        "mean_abs_shap": 1.7788800349696985
+      },
+      {
+        "feature": "debt_to_income_ratio",
+        "mean_abs_shap": 1.5313727649848652
+      },
+      {
+        "feature": "credit_risk_score",
+        "mean_abs_shap": 0.9211546226559587
+      },
+      {
+        "feature": "loan_intent",
+        "mean_abs_shap": 0.8960956333422387
+      },
+      {
+        "feature": "dti_interest_burden",
+        "mean_abs_shap": 0.6545145058291535
+      },
+      {
+        "feature": "credit_history_years",
+        "mean_abs_shap": 0.6103249472669047
+      },
+      {
+        "feature": "debt_service_ratio",
+        "mean_abs_shap": 0.6028724249188768
+      },
+      {
+        "feature": "credit_score",
+        "mean_abs_shap": 0.599119466345262
+      },
+      {
+        "feature": "current_debt",
+        "mean_abs_shap": 0.31524268230458563
+      },
+      {
+        "feature": "annual_income",
+        "mean_abs_shap": 0.2537793649981817
+      },
+      {
+        "feature": "employment_stability",
+        "mean_abs_shap": 0.17554013587805764
+      },
+      {
+        "feature": "derogatory_marks",
+        "mean_abs_shap": 0.12240407457233973
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.12150721333941433
+      },
+      {
+        "feature": "delinquencies_last_2yrs",
+        "mean_abs_shap": 0.11959368903837175
+      },
+      {
+        "feature": "loan_to_income_ratio",
+        "mean_abs_shap": 0.11483738363675501
+      },
+      {
+        "feature": "payment_to_income_ratio",
+        "mean_abs_shap": 0.10988297573106777
+      },
+      {
+        "feature": "loan_amount",
+        "mean_abs_shap": 0.08707245667577768
+      },
+      {
+        "feature": "years_employed",
+        "mean_abs_shap": 0.0826119197105553
+      },
+      {
+        "feature": "savings_assets",
+        "mean_abs_shap": 0.041277604067359946
+      },
+      {
+        "feature": "occupation_status",
+        "mean_abs_shap": 0.02665367386627617
+      },
+      {
+        "feature": "savings_to_loan_ratio",
+        "mean_abs_shap": 0.006474824299523803
+      }
+    ]
+  },
+  "shap_local_cases": [
+    {
+      "case": "TP",
+      "customer_id": "CUST133839",
+      "true_label": 1,
+      "pred_label": 1,
+      "pred_proba": 0.957531694144015,
+      "base_value_log_odds": 0.33533256249539345,
+      "shap_sum_log_odds": 3.1156007682811557,
+      "reconstructed_proba": 0.9575316941440147,
+      "credit_score": 640,
+      "dti": 0.278,
+      "annual_income": 68640,
+      "defaults_on_file": 0,
+      "loan_intent": "Debt Consolidation",
+      "top_contributions": [
+        {
+          "feature": "loan_intent",
+          "value": "Debt Consolidation",
+          "shap": -2.499971558137652
+        },
+        {
+          "feature": "credit_history_years",
+          "value": "24.800",
+          "shap": 1.3804305848858835
+        },
+        {
+          "feature": "debt_to_income_ratio",
+          "value": "0.278",
+          "shap": 1.2634446472168626
+        },
+        {
+          "feature": "credit_risk_score",
+          "value": "0.000",
+          "shap": 0.975971982996439
+        },
+        {
+          "feature": "interest_rate",
+          "value": "20.550",
+          "shap": 0.7681517758981402
+        },
+        {
+          "feature": "years_employed",
+          "value": "12.800",
+          "shap": 0.41711943770776716
+        },
+        {
+          "feature": "credit_score",
+          "value": "640",
+          "shap": -0.34866903352390277
+        },
+        {
+          "feature": "product_type",
+          "value": "Credit Card",
+          "shap": 0.19880461788837744
+        }
+      ]
+    },
+    {
+      "case": "TN",
+      "customer_id": "CUST109265",
+      "true_label": 0,
+      "pred_label": 0,
+      "pred_proba": 0.054179254443836526,
+      "base_value_log_odds": 0.33533256249539345,
+      "shap_sum_log_odds": -2.8597549885341595,
+      "reconstructed_proba": 0.05417925444383667,
+      "credit_score": 605,
+      "dti": 0.062,
+      "annual_income": 75153,
+      "defaults_on_file": 0,
+      "loan_intent": "Medical",
+      "top_contributions": [
+        {
+          "feature": "credit_history_years",
+          "value": "0.700",
+          "shap": -1.655095858045717
+        },
+        {
+          "feature": "debt_to_income_ratio",
+          "value": "0.062",
+          "shap": 0.9239811841990646
+        },
+        {
+          "feature": "loan_to_income_ratio",
+          "value": "1.331",
+          "shap": -0.7613801506227318
+        },
+        {
+          "feature": "credit_score",
+          "value": "605",
+          "shap": -0.7469249290218202
+        },
+        {
+          "feature": "payment_to_income_ratio",
+          "value": "0.444",
+          "shap": -0.46020358900476777
+        },
+        {
+          "feature": "years_employed",
+          "value": "13.500",
+          "shap": 0.4554092191508371
+        },
+        {
+          "feature": "loan_intent",
+          "value": "Medical",
+          "shap": -0.39298800445223964
+        },
+        {
+          "feature": "debt_service_ratio",
+          "value": "1.393",
+          "shap": -0.32411082594286217
+        }
+      ]
+    },
+    {
+      "case": "FP",
+      "customer_id": "CUST126834",
+      "true_label": 0,
+      "pred_label": 1,
+      "pred_proba": 0.6233676748507254,
+      "base_value_log_odds": 0.33533256249539345,
+      "shap_sum_log_odds": 0.5038670662945735,
+      "reconstructed_proba": 0.623367674850725,
+      "credit_score": 606,
+      "dti": 0.114,
+      "annual_income": 108899,
+      "defaults_on_file": 0,
+      "loan_intent": "Education",
+      "top_contributions": [
+        {
+          "feature": "loan_intent",
+          "value": "Education",
+          "shap": 2.065263575281004
+        },
+        {
+          "feature": "credit_risk_score",
+          "value": "3.000",
+          "shap": -1.3516193259726508
+        },
+        {
+          "feature": "debt_to_income_ratio",
+          "value": "0.114",
+          "shap": 1.0159973181720632
+        },
+        {
+          "feature": "credit_history_years",
+          "value": "3.600",
+          "shap": -0.7066351154541843
+        },
+        {
+          "feature": "years_employed",
+          "value": "1.000",
+          "shap": -0.5938507548196187
+        },
+        {
+          "feature": "interest_rate",
+          "value": "14.050",
+          "shap": -0.3554615379958191
+        },
+        {
+          "feature": "credit_score",
+          "value": "606",
+          "shap": -0.3475396856328408
+        },
+        {
+          "feature": "defaults_on_file",
+          "value": "0",
+          "shap": 0.3045139567141821
+        }
+      ]
+    },
+    {
+      "case": "FN",
+      "customer_id": "CUST143012",
+      "true_label": 1,
+      "pred_label": 0,
+      "pred_proba": 0.26486469560473447,
+      "base_value_log_odds": 0.33533256249539345,
+      "shap_sum_log_odds": -1.0208354569125198,
+      "reconstructed_proba": 0.264864695604733,
+      "credit_score": 613,
+      "dti": 0.121,
+      "annual_income": 15000,
+      "defaults_on_file": 0,
+      "loan_intent": "Personal",
+      "top_contributions": [
+        {
+          "feature": "credit_risk_score",
+          "value": "3.000",
+          "shap": -1.5564557834840156
+        },
+        {
+          "feature": "credit_history_years",
+          "value": "1.100",
+          "shap": -1.360006959202484
+        },
+        {
+          "feature": "debt_to_income_ratio",
+          "value": "0.121",
+          "shap": 0.835242413479055
+        },
+        {
+          "feature": "loan_intent",
+          "value": "Personal",
+          "shap": 0.6563911276098582
+        },
+        {
+          "feature": "interest_rate",
+          "value": "13.360",
+          "shap": -0.48065403335920087
+        },
+        {
+          "feature": "debt_service_ratio",
+          "value": "0.554",
+          "shap": 0.46702250499194
+        },
+        {
+          "feature": "credit_score",
+          "value": "613",
+          "shap": -0.428245995854571
+        },
+        {
+          "feature": "years_employed",
+          "value": "0.100",
+          "shap": -0.3661560510640692
+        }
+      ]
+    }
+  ],
+  "xai_consistency": {
+    "methods": [
+      "LR |w|",
+      "LR Perm. Imp.",
+      "LR Mean |SHAP|",
+      "HGB Perm. Imp.",
+      "HGB Mean |SHAP|"
+    ],
+    "spearman_matrix": [
+      [
+        1.0,
+        0.9318181818181819,
+        0.9575098814229249,
+        0.3379446640316206,
+        0.3883399209486166
+      ],
+      [
+        0.9318181818181819,
+        1.0,
+        0.9802371541501977,
+        0.4792490118577075,
+        0.5543478260869565
+      ],
+      [
+        0.9575098814229249,
+        0.9802371541501977,
+        1.0,
+        0.39031620553359686,
+        0.45849802371541504
+      ],
+      [
+        0.3379446640316206,
+        0.4792490118577075,
+        0.39031620553359686,
+        1.0,
+        0.9061264822134387
+      ],
+      [
+        0.3883399209486166,
+        0.5543478260869565,
+        0.45849802371541504,
+        0.9061264822134387,
+        1.0
+      ]
+    ],
+    "kendall_matrix": [
+      [
+        1.0,
+        0.7944664031620553,
+        0.8814229249011858,
+        0.17786561264822134,
+        0.2490118577075099
+      ],
+      [
+        0.7944664031620553,
+        1.0,
+        0.9130434782608695,
+        0.30434782608695654,
+        0.3754940711462451
+      ],
+      [
+        0.8814229249011858,
+        0.9130434782608695,
+        1.0,
+        0.2173913043478261,
+        0.30434782608695654
+      ],
+      [
+        0.17786561264822134,
+        0.30434782608695654,
+        0.2173913043478261,
+        1.0,
+        0.7549407114624506
+      ],
+      [
+        0.2490118577075099,
+        0.3754940711462451,
+        0.30434782608695654,
+        0.7549407114624506,
+        1.0
+      ]
+    ],
+    "top5_overlap": {
+      "LR |w| vs LR Perm. Imp.": 4,
+      "LR |w| vs LR Mean |SHAP|": 4,
+      "LR |w| vs HGB Perm. Imp.": 2,
+      "LR |w| vs HGB Mean |SHAP|": 2,
+      "LR Perm. Imp. vs LR Mean |SHAP|": 5,
+      "LR Perm. Imp. vs HGB Perm. Imp.": 2,
+      "LR Perm. Imp. vs HGB Mean |SHAP|": 2,
+      "LR Mean |SHAP| vs HGB Perm. Imp.": 2,
+      "LR Mean |SHAP| vs HGB Mean |SHAP|": 2,
+      "HGB Perm. Imp. vs HGB Mean |SHAP|": 5
+    },
+    "top10_overlap": {
+      "LR |w| vs LR Perm. Imp.": 10,
+      "LR |w| vs LR Mean |SHAP|": 10,
+      "LR |w| vs HGB Perm. Imp.": 7,
+      "LR |w| vs HGB Mean |SHAP|": 8,
+      "LR Perm. Imp. vs LR Mean |SHAP|": 10,
+      "LR Perm. Imp. vs HGB Perm. Imp.": 7,
+      "LR Perm. Imp. vs HGB Mean |SHAP|": 8,
+      "LR Mean |SHAP| vs HGB Perm. Imp.": 7,
+      "LR Mean |SHAP| vs HGB Mean |SHAP|": 8,
+      "HGB Perm. Imp. vs HGB Mean |SHAP|": 9
+    },
+    "rank_table_top10": [
+      {
+        "feature": "credit_score",
+        "rank_hgb_shap": 1,
+        "rank_hgb_pi": 1,
+        "rank_lr_shap": 10,
+        "rank_lr_pi": 9,
+        "rank_lr_w": 9,
+        "val_hgb_shap": 1.8728279295520902,
+        "val_hgb_pi": 0.1281087911013396,
+        "val_lr_shap": 0.599119466345262
+      },
+      {
+        "feature": "debt_to_income_ratio",
+        "rank_hgb_shap": 2,
+        "rank_hgb_pi": 2,
+        "rank_lr_shap": 4,
+        "rank_lr_pi": 2,
+        "rank_lr_w": 5,
+        "val_hgb_shap": 1.5337061231254483,
+        "val_hgb_pi": 0.11016524414824527,
+        "val_lr_shap": 1.5313727649848652
+      },
+      {
+        "feature": "loan_intent",
+        "rank_hgb_shap": 3,
+        "rank_hgb_pi": 4,
+        "rank_lr_shap": 6,
+        "rank_lr_pi": 6,
+        "rank_lr_w": 2,
+        "val_hgb_shap": 1.0549510020713508,
+        "val_hgb_pi": 0.03779602911416811,
+        "val_lr_shap": 0.8960956333422387
+      },
+      {
+        "feature": "credit_risk_score",
+        "rank_hgb_shap": 4,
+        "rank_hgb_pi": 3,
+        "rank_lr_shap": 5,
+        "rank_lr_pi": 5,
+        "rank_lr_w": 6,
+        "val_hgb_shap": 0.9492706765332294,
+        "val_hgb_pi": 0.03817020489969762,
+        "val_lr_shap": 0.9211546226559587
+      },
+      {
+        "feature": "credit_history_years",
+        "rank_hgb_shap": 5,
+        "rank_hgb_pi": 5,
+        "rank_lr_shap": 8,
+        "rank_lr_pi": 7,
+        "rank_lr_w": 8,
+        "val_hgb_shap": 0.918174807959906,
+        "val_hgb_pi": 0.0262190744226952,
+        "val_lr_shap": 0.6103249472669047
+      },
+      {
+        "feature": "interest_rate",
+        "rank_hgb_shap": 6,
+        "rank_hgb_pi": 11,
+        "rank_lr_shap": 2,
+        "rank_lr_pi": 1,
+        "rank_lr_w": 4,
+        "val_hgb_shap": 0.3900745158488457,
+        "val_hgb_pi": 0.004520686645363714,
+        "val_lr_shap": 1.9457418896774081
+      },
+      {
+        "feature": "debt_service_ratio",
+        "rank_hgb_shap": 7,
+        "rank_hgb_pi": 10,
+        "rank_lr_shap": 9,
+        "rank_lr_pi": 8,
+        "rank_lr_w": 10,
+        "val_hgb_shap": 0.3734395148329176,
+        "val_hgb_pi": 0.00473143667882554,
+        "val_lr_shap": 0.6028724249188768
+      },
+      {
+        "feature": "loan_to_income_ratio",
+        "rank_hgb_shap": 8,
+        "rank_hgb_pi": 8,
+        "rank_lr_shap": 17,
+        "rank_lr_pi": 16,
+        "rank_lr_w": 18,
+        "val_hgb_shap": 0.3400191237795111,
+        "val_hgb_pi": 0.00512573624030539,
+        "val_lr_shap": 0.11483738363675501
+      },
+      {
+        "feature": "years_employed",
+        "rank_hgb_shap": 9,
+        "rank_hgb_pi": 6,
+        "rank_lr_shap": 20,
+        "rank_lr_pi": 18,
+        "rank_lr_w": 22,
+        "val_hgb_shap": 0.3386150220527449,
+        "val_hgb_pi": 0.007954840263846385,
+        "val_lr_shap": 0.0826119197105553
+      },
+      {
+        "feature": "defaults_on_file",
+        "rank_hgb_shap": 10,
+        "rank_hgb_pi": 7,
+        "rank_lr_shap": 3,
+        "rank_lr_pi": 4,
+        "rank_lr_w": 3,
+        "val_hgb_shap": 0.3151854522223814,
+        "val_hgb_pi": 0.005992071620238459,
+        "val_lr_shap": 1.7788800349696985
+      }
+    ]
+  },
+  "fairness": {
+    "age": {
+      "logistic_baseline": {
+        "groups": [
+          {
+            "group": "18–25",
+            "count": 1654,
+            "base_rate": 0.3234582829504232,
+            "selection_rate": 0.3313180169286578,
+            "tpr": 0.8242990654205608,
+            "fpr": 0.09562109025915996,
+            "accuracy": 0.8784764207980653,
+            "roc_auc": 0.9461769102920664
+          },
+          {
+            "group": "26–35",
+            "count": 2311,
+            "base_rate": 0.5144958892254435,
+            "selection_rate": 0.4898312418866292,
+            "tpr": 0.8410428931875525,
+            "fpr": 0.11764705882352941,
+            "accuracy": 0.8610990913024664,
+            "roc_auc": 0.9403609138433261
+          },
+          {
+            "group": "36–50",
+            "count": 2823,
+            "base_rate": 0.6595820049592632,
+            "selection_rate": 0.675522493800921,
+            "tpr": 0.9070891514500538,
+            "fpr": 0.22684703433922998,
+            "accuracy": 0.8614948636202622,
+            "roc_auc": 0.9373917922500616
+          },
+          {
+            "group": ">50",
+            "count": 712,
+            "base_rate": 0.7612359550561798,
+            "selection_rate": 0.8286516853932584,
+            "tpr": 0.9630996309963099,
+            "fpr": 0.4,
+            "accuracy": 0.8764044943820225,
+            "roc_auc": 0.927176036466247
+          }
+        ],
+        "disparate_impact": 0.3998278441579735,
+        "dp_diff": 0.4973336684646006,
+        "eo_diff": 0.13880056557574916,
+        "fpr_diff": 0.30437890974084003
+      },
+      "hgb_full": {
+        "groups": [
+          {
+            "group": "18–25",
+            "count": 1654,
+            "base_rate": 0.3234582829504232,
+            "selection_rate": 0.309552599758162,
+            "tpr": 0.8598130841121495,
+            "fpr": 0.04647006255585344,
+            "accuracy": 0.9232164449818622,
+            "roc_auc": 0.977835684397785
+          },
+          {
+            "group": "26–35",
+            "count": 2311,
+            "base_rate": 0.5144958892254435,
+            "selection_rate": 0.5192557334487234,
+            "tpr": 0.9276703111858705,
+            "fpr": 0.08645276292335116,
+            "accuracy": 0.9208135006490696,
+            "roc_auc": 0.9792857581904235
+          },
+          {
+            "group": "36–50",
+            "count": 2823,
+            "base_rate": 0.6595820049592632,
+            "selection_rate": 0.6716259298618491,
+            "tpr": 0.9591836734693877,
+            "fpr": 0.11446409989594172,
+            "accuracy": 0.9341126461211477,
+            "roc_auc": 0.9851999181840434
+          },
+          {
+            "group": ">50",
+            "count": 712,
+            "base_rate": 0.7612359550561798,
+            "selection_rate": 0.7823033707865169,
+            "tpr": 0.977859778597786,
+            "fpr": 0.1588235294117647,
+            "accuracy": 0.9452247191011236,
+            "roc_auc": 0.9855545908400261
+          }
+        ],
+        "disparate_impact": 0.395693807949392,
+        "dp_diff": 0.4727507710283549,
+        "eo_diff": 0.11804669448563643,
+        "fpr_diff": 0.11235346685591126
+      },
+      "hgb_no_age": {
+        "groups": [
+          {
+            "group": "18–25",
+            "count": 1654,
+            "base_rate": 0.3234582829504232,
+            "selection_rate": 0.30169286577992743,
+            "tpr": 0.8429906542056075,
+            "fpr": 0.04289544235924933,
+            "accuracy": 0.9201934703748489,
+            "roc_auc": 0.9776218753392966
+          },
+          {
+            "group": "26–35",
+            "count": 2311,
+            "base_rate": 0.5144958892254435,
+            "selection_rate": 0.5214192990047598,
+            "tpr": 0.928511354079058,
+            "fpr": 0.09001782531194295,
+            "accuracy": 0.9195153613154479,
+            "roc_auc": 0.979122347004403
+          },
+          {
+            "group": "36–50",
+            "count": 2823,
+            "base_rate": 0.6595820049592632,
+            "selection_rate": 0.6733970952887,
+            "tpr": 0.9618689581095596,
+            "fpr": 0.11446409989594172,
+            "accuracy": 0.9358838115479986,
+            "roc_auc": 0.9847964269228147
+          },
+          {
+            "group": ">50",
+            "count": 712,
+            "base_rate": 0.7612359550561798,
+            "selection_rate": 0.7837078651685393,
+            "tpr": 0.974169741697417,
+            "fpr": 0.17647058823529413,
+            "accuracy": 0.9382022471910112,
+            "roc_auc": 0.9856414152376818
+          }
+        ],
+        "disparate_impact": 0.3849557713894415,
+        "dp_diff": 0.48201499938861186,
+        "eo_diff": 0.1311790874918095,
+        "fpr_diff": 0.1335751458760448
+      }
+    },
+    "occupation_status": {
+      "logistic_baseline": {
+        "groups": [
+          {
+            "group": "Employed",
+            "count": 5259,
+            "base_rate": 0.5434493249667237,
+            "selection_rate": 0.5499144324015972,
+            "tpr": 0.8827851644506648,
+            "fpr": 0.153685964181591,
+            "accuracy": 0.8661342460543829,
+            "roc_auc": 0.9457161393855896
+          },
+          {
+            "group": "Self-Employed",
+            "count": 1487,
+            "base_rate": 0.5709482178883658,
+            "selection_rate": 0.5790181573638198,
+            "tpr": 0.889281507656066,
+            "fpr": 0.16614420062695925,
+            "accuracy": 0.8655010087424344,
+            "roc_auc": 0.9380499278147628
+          },
+          {
+            "group": "Student",
+            "count": 754,
+            "base_rate": 0.5583554376657824,
+            "selection_rate": 0.5623342175066313,
+            "tpr": 0.8883610451306413,
+            "fpr": 0.15015015015015015,
+            "accuracy": 0.8713527851458885,
+            "roc_auc": 0.9439629653406375
+          }
+        ],
+        "disparate_impact": 0.949736075471748,
+        "dp_diff": 0.029103724962222577,
+        "eo_diff": 0.006496343205401156,
+        "fpr_diff": 0.015994050476809102
+      },
+      "hgb_full": {
+        "groups": [
+          {
+            "group": "Employed",
+            "count": 5259,
+            "base_rate": 0.5434493249667237,
+            "selection_rate": 0.550865183494961,
+            "tpr": 0.9412176347095871,
+            "fpr": 0.08621407746772178,
+            "accuracy": 0.9286936679977182,
+            "roc_auc": 0.982793354413501
+          },
+          {
+            "group": "Self-Employed",
+            "count": 1487,
+            "base_rate": 0.5709482178883658,
+            "selection_rate": 0.5729657027572294,
+            "tpr": 0.9363957597173145,
+            "fpr": 0.08934169278996865,
+            "accuracy": 0.9253530598520511,
+            "roc_auc": 0.9836706285469535
+          },
+          {
+            "group": "Student",
+            "count": 754,
+            "base_rate": 0.5583554376657824,
+            "selection_rate": 0.5517241379310345,
+            "tpr": 0.9358669833729216,
+            "fpr": 0.06606606606606606,
+            "accuracy": 0.9350132625994695,
+            "roc_auc": 0.9878595935603062
+          }
+        ],
+        "disparate_impact": 0.9614278495974261,
+        "dp_diff": 0.022100519262268303,
+        "eo_diff": 0.005350651336665457,
+        "fpr_diff": 0.023275626723902584
+      },
+      "hgb_no_age": {
+        "groups": [
+          {
+            "group": "Employed",
+            "count": 5259,
+            "base_rate": 0.5434493249667237,
+            "selection_rate": 0.5504848830576156,
+            "tpr": 0.9394681595521344,
+            "fpr": 0.08746355685131195,
+            "accuracy": 0.9271724662483362,
+            "roc_auc": 0.9826729823618512
+          },
+          {
+            "group": "Self-Employed",
+            "count": 1487,
+            "base_rate": 0.5709482178883658,
+            "selection_rate": 0.5749831876260928,
+            "tpr": 0.9387514723203769,
+            "fpr": 0.09090909090909091,
+            "accuracy": 0.9260255548083389,
+            "roc_auc": 0.9831980090905399
+          },
+          {
+            "group": "Student",
+            "count": 754,
+            "base_rate": 0.5583554376657824,
+            "selection_rate": 0.5477453580901857,
+            "tpr": 0.9311163895486936,
+            "fpr": 0.06306306306306306,
+            "accuracy": 0.9336870026525199,
+            "roc_auc": 0.9870963600179752
+          }
+        ],
+        "disparate_impact": 0.9526284765849193,
+        "dp_diff": 0.027237829535907143,
+        "eo_diff": 0.008351770003440784,
+        "fpr_diff": 0.027846027846027854
+      }
+    },
+    "hgb_no_age_test_eval": {
+      "TN": 3083,
+      "FP": 289,
+      "FN": 254,
+      "TP": 3874,
+      "Accuracy": 0.9276,
+      "Precision": 0.9305789094403075,
+      "Recall": 0.938468992248062,
+      "Specificity": 0.91429418742586,
+      "F1-Macro": 0.9267856205124956,
+      "ROC-AUC": 0.9832060740756067,
+      "PR-AUC": 0.986438777480125,
+      "Brier": 0.051535610988458845,
+      "LogLoss": 0.16590948921606086
+    },
+    "age_proxy_correlations": [
+      {
+        "feature": "credit_history_years",
+        "corr_with_age": 0.6361364101441898
+      },
+      {
+        "feature": "years_employed",
+        "corr_with_age": 0.6268396444552338
+      },
+      {
+        "feature": "credit_score",
+        "corr_with_age": 0.36927077665439123
+      },
+      {
+        "feature": "annual_income",
+        "corr_with_age": 0.26481429874079415
+      },
+      {
+        "feature": "current_debt",
+        "corr_with_age": 0.1796842504210158
+      },
+      {
+        "feature": "savings_assets",
+        "corr_with_age": 0.17769857999623856
+      },
+      {
+        "feature": "debt_to_income_ratio",
+        "corr_with_age": -0.009043408642390978
+      }
+    ]
+  }
+}

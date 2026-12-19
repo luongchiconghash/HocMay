@@ -1,0 +1,2267 @@
+% =====================================================================
+%  BÁO CÁO TIỂU LUẬN KẾT THÚC HỌC PHẦN HỌC MÁY (TUẦN 9 - HOÀN THIỆN & BẢO VỆ)
+%  ĐỀ TÀI: DỰ ĐOÁN VÀ GIẢI THÍCH QUYẾT ĐỊNH PHÊ DUYỆT KHOẢN VAY
+%  ---------------------------------------------------------------------
+%  Chuẩn trình bày theo mẫu bộ môn KHMT - ICTU (Mau bao cao mon Hoc may.tex).
+%  Biên dịch bằng XeLaTeX (chạy 2 lần để cập nhật mục lục, danh mục và bookmark).
+%  Trên Overleaf: Menu > Compiler > XeLaTeX.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Cỡ chữ thân bài 13pt (theo quy định trình bày của bộ môn)
+\makeatletter
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{13pt}{15.6pt}%
+  \abovedisplayskip 12pt plus3pt minus7pt
+  \belowdisplayskip \abovedisplayskip
+  \abovedisplayshortskip 0pt plus3pt
+  \belowdisplayshortskip 6.5pt plus3.5pt minus3pt}
+\normalsize
+\makeatother
+
+% =====================================================================
+%  (A) THÔNG TIN BÁO CÁO
+% =====================================================================
+\newcommand{\truong}{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}
+\newcommand{\khoa}{KHOA CÔNG NGHỆ THÔNG TIN}
+\newcommand{\loaibaocao}{BÁO CÁO TIỂU LUẬN}
+\newcommand{\hocphan}{Học máy}
+\newcommand{\lophocphan}{CNTT K22H}
+\newcommand{\hocky}{Học kỳ 1, năm học 2026--2027}
+\newcommand{\tendetai}{DỰ ĐOÁN VÀ GIẢI THÍCH QUYẾT ĐỊNH PHÊ DUYỆT KHOẢN VAY}
+\newcommand{\tenbaitoan}{dự đoán và giải thích quyết định phê duyệt khoản vay}
+\newcommand{\giangvien}{Nguyễn Tuấn Anh}
+\newcommand{\nhom}{Nhóm 13}
+\newcommand{\svAten}{Kiều Việt Anh}
+\newcommand{\svAma}{DTC235200026}
+\newcommand{\svBten}{Lương Chí Công}
+\newcommand{\svBma}{DTC235200092}
+\newcommand{\diadiem}{Thái Nguyên}
+\newcommand{\thoigian}{tháng 12 năm 2026}
+
+% ---------------- Trang giấy & phông chữ ----------------
+\usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm,
+            headheight=16pt,headsep=0.8cm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\IfFontExistsTF{Liberation Serif}
+    {\setmainfont{Liberation Serif}}
+    {\setmainfont{TeX Gyre Termes}}}
+\IfFontExistsTF{Consolas}
+  {\setmonofont{Consolas}[Scale=0.88]}
+  {\IfFontExistsTF{Courier New}
+    {\setmonofont{Courier New}[Scale=0.88]}
+    {\setmonofont{DejaVu Sans Mono}[Scale=0.86]}}
+\usepackage[vietnamese]{babel}
+\usepackage{setspace}
+\setstretch{1.3}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\emergencystretch=2.5em
+\tolerance=2000
+
+% ---------------- Gói hỗ trợ ----------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}{images/}{../images/}}
+\usepackage{float}
+\usepackage{array,booktabs,tabularx,multirow}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4.5pt}
+\usepackage[table]{xcolor}
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\centering\small}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage{caption}
+\captionsetup{labelsep=period,labelfont=bf,font=normalsize,skip=6pt}
+\captionsetup[table]{position=top}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[nottoc]{tocbibind}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.6cm}
+\usepackage{listings}
+\usepackage{needspace}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage[unicode]{hyperref}
+\def\UrlBigBreaks{\do\/}
+\hypersetup{
+  hidelinks,
+  pdftitle={\tendetai},
+  pdfauthor={\svAten, \svBten},
+  pdfsubject={\loaibaocao\ học phần \hocphan},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=0,
+}
+
+% Bookmark dạng "Chương 1. Tên chương", "1.1. Tên mục", "Phụ lục A. ..."
+\newcommand{\bmchapname}{Chương}
+\makeatletter
+\newcommand*{\bm@prefix}{}
+\let\bm@orig@writebookmark\Hy@writebookmark
+\renewcommand*{\Hy@writebookmark}[5]{%
+  \ifnum#4=0 \def\bm@prefix{\bmchapname\space}\else\def\bm@prefix{}\fi
+  \bm@orig@writebookmark{#1}{#2}{#3}{#4}{#5}}
+\renewcommand*{\Hy@numberline}[1]{\bm@prefix#1. }
+\makeatother
+
+% ---------------- Màu & định dạng mã nguồn ----------------
+\definecolor{codebg}{RGB}{247,247,247}
+\definecolor{codekw}{RGB}{0,51,153}
+\definecolor{codecm}{RGB}{0,128,0}
+\definecolor{codestr}{RGB}{163,21,21}
+\definecolor{guide}{RGB}{110,110,110}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small\setstretch{1.0},
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  stringstyle=\color{codestr},
+  numbers=left, numberstyle=\tiny\color{guide}, numbersep=8pt,
+  frame=single, rulecolor=\color{black!25},
+  breaklines=true, showstringspaces=false, tabsize=4,
+  xleftmargin=1.2em, framexleftmargin=1.2em,
+  aboveskip=8pt, belowskip=8pt, columns=fullflexible, keepspaces=true,
+}
+\lstset{style=python}
+\renewcommand{\lstlistingname}{Đoạn mã}
+\renewcommand{\lstlistlistingname}{DANH MỤC ĐOẠN MÃ}
+
+% ---------------- Tên gọi tiếng Việt ----------------
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG}%
+  \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\chaptername}{Chương}%
+  \renewcommand{\appendixname}{Phụ lục}%
+}
+
+% ---------------- Đầu trang & chân trang ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Báo cáo tiểu luận học phần \hocphan}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptertitlename~\thechapter. #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------------- Định dạng tiêu đề ----------------
+\titleformat{\chapter}[display]
+  {\filcenter\bfseries\fontsize{14}{18}\selectfont}
+  {\MakeUppercase{\chaptertitlename}~\thechapter}{4pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\titleformat{\section}
+  {\bfseries\fontsize{14}{18}\selectfont}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\bfseries\fontsize{13}{17}\selectfont}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{6pt}
+
+\setcounter{secnumdepth}{3}
+\titleformat{\subsubsection}
+  {\bfseries\itshape\fontsize{13}{17}\selectfont}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+
+% ---------------- Mục lục & danh mục ----------------
+\setcounter{tocdepth}{2}
+\newcommand{\tocchapname}{Chương}
+\titlecontents{chapter}[0pt]{\addvspace{6pt}\bfseries}
+  {\tocchapname~\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{section}[1.5em]{}
+  {\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[3em]{}
+  {\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{figure}[0pt]{}
+  {\figurename~\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{table}[0pt]{}
+  {\tablename~\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+
+% ---------------- Lệnh tiện ích ----------------
+\newcommand{\unnumberedchapter}[1]{%
+  \chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}
+\newcommand{\dongcham}[1]{\par\noindent\foreach \i in {1,...,#1}{\makebox[\linewidth]{\dotfill}\\[4pt]}}
+
+% Nạp toàn bộ số liệu và bảng kết quả tự động sinh từ JSON thực nghiệm
+\input{results.tex}
+
+% =====================================================================
+\begin{document}
+
+% =====================================================================
+%  TRANG BÌA
+% =====================================================================
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=2.2pt]
+      ($(current page.north west)+(2.4cm,-1.6cm)$) rectangle
+      ($(current page.south east)+(-1.4cm,1.6cm)$);
+    \draw[line width=0.6pt]
+      ($(current page.north west)+(2.55cm,-1.75cm)$) rectangle
+      ($(current page.south east)+(-1.55cm,1.75cm)$);
+  \end{tikzpicture}\par\vspace*{-\baselineskip}
+  \centering\setstretch{1.2}
+  {\fontsize{13}{18}\selectfont\bfseries \truong\par}
+  {\fontsize{14}{18}\selectfont\bfseries \khoa\par}
+  \vspace{2pt}\rule{0.35\textwidth}{0.8pt}\par
+  \vspace{1.1cm}
+  \includegraphics[width=3.2cm]{logo.png}\par
+  \vspace{1.1cm}
+  {\fontsize{22}{28}\selectfont\bfseries \loaibaocao\par}
+  \vspace{4pt}
+  {\fontsize{16}{20}\selectfont\bfseries HỌC PHẦN: \MakeUppercase{\hocphan}\par}
+  \vspace{1.1cm}
+  {\fontsize{14}{18}\selectfont ĐỀ TÀI:\par}
+  \vspace{4pt}
+  {\fontsize{18}{26}\selectfont\bfseries \tendetai\par}
+  \vfill
+  \begin{tabular}{@{}l@{\hspace{0.6cm}}l@{}}
+    \textbf{Giảng viên hướng dẫn:} & \giangvien \\
+    \textbf{Lớp học phần:}         & \lophocphan\ (\hocky) \\
+    \textbf{Nhóm thực hiện:}       & \nhom \\
+                                   & \svAten\ -- \svAma \\
+                                   & \svBten\ -- \svBma \\
+  \end{tabular}\par
+  \vspace{1.6cm}
+  {\bfseries \diadiem, \thoigian\par}
+\end{titlepage}
+
+% =====================================================================
+%  PHẦN ĐẦU (đánh số trang La Mã)
+% =====================================================================
+\pagenumbering{roman}
+\pagestyle{plain}
+
+% ---------------- Nhận xét của giảng viên ----------------
+\chapter*{NHẬN XÉT CỦA GIẢNG VIÊN}
+\noindent\textbf{1. Về hình thức và bố cục báo cáo:}
+\dongcham{3}
+\noindent\textbf{2. Về nội dung và kết quả thực hiện:}
+\dongcham{5}
+\noindent\textbf{3. Về tinh thần, thái độ làm việc của nhóm:}
+\dongcham{3}
+\noindent\textbf{4. Điểm đánh giá:}
+\begin{center}
+  \begin{tabular}{|>{\centering\arraybackslash}p{1.2cm}|p{5.5cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
+    \hline
+    \rowcolor{black!8}\textbf{STT} & \textbf{Họ và tên sinh viên} & \textbf{Điểm số} & \textbf{Điểm chữ} \\ \hline
+    1 & \svAten & & \\ \hline
+    2 & \svBten & & \\ \hline
+  \end{tabular}
+\end{center}
+\vspace{0.5cm}
+\hfill
+\begin{minipage}{0.45\textwidth}
+  \centering
+  \textit{\diadiem, ngày \dots\ tháng \dots\ năm \dots}\\
+  \textbf{Giảng viên}\\
+  \textit{(Ký và ghi rõ họ tên)}\\[1.6cm]
+  \giangvien
+\end{minipage}
+
+% ---------------- Lời cam đoan ----------------
+\unnumberedchapter{LỜI CAM ĐOAN}
+
+Chúng em xin cam đoan báo cáo tiểu luận ``\textit{\tendetai}'' là kết quả
+làm việc nghiêm túc của \nhom\ trong suốt 9 tuần học phần \hocphan\ dưới sự
+hướng dẫn của giảng viên \giangvien. Toàn bộ số liệu, bảng biểu và hình ảnh
+trình bày trong báo cáo đều trung thực, được sinh tự động từ các tệp kết quả
+thực nghiệm (\texttt{final\_experiment\_summary.json},
+\texttt{xai\_fairness\_summary.json}) thông qua bộ mã nguồn công khai trên
+GitHub của nhóm và có thể tái lập hoàn toàn với hạt giống ngẫu nhiên cố định
+\texttt{random\_state = 42}. Mọi dữ liệu, công trình khoa học và thư viện
+tham khảo đều được trích dẫn đầy đủ trong danh mục tài liệu tham khảo.
+
+\textbf{Khai báo sử dụng công cụ AI tạo sinh.} Trong quá trình hoàn thiện
+dự án, nhóm có sử dụng công cụ AI hỗ trợ lập trình (trợ lý lập trình tích
+hợp) ở phạm vi: gợi ý cấu trúc mô-đun mã nguồn theo chuẩn \texttt{Pipeline}
+của Scikit-learn, rà soát cú pháp LaTeX, kiểm tra lỗi hiển thị biểu đồ
+Matplotlib/SHAP và biên tập diễn đạt văn phong khoa học. Mọi quyết định về
+thiết kế thực nghiệm, phân hoạch dữ liệu chống rò rỉ, công thức toán học
+đối chiếu giáo trình, thực thi mã nguồn, phân tích kết quả XAI/Fairness và
+trình diễn ứng dụng demo đều do hai thành viên trong nhóm trực tiếp kiểm
+chứng, nắm vững và chịu trách nhiệm giải trình hoàn toàn trong buổi bảo vệ.
+
+Nếu phát hiện có bất kỳ sự gian lận nào, chúng em xin hoàn toàn chịu trách
+nhiệm trước giảng viên và nhà trường.
+
+\vspace{0.5cm}
+\hfill
+\begin{minipage}{0.52\textwidth}
+  \centering
+  \textit{\diadiem, ngày \dots\ tháng \dots\ năm \dots}\\
+  \textbf{Nhóm sinh viên thực hiện}\\
+  \textit{(Ký và ghi rõ họ tên)}\\[1.8cm]
+  \begin{tabular}{@{}c@{\hspace{1.4cm}}c@{}}
+    \svAten & \svBten
+  \end{tabular}
+\end{minipage}
+
+% ---------------- Lời cảm ơn ----------------
+\unnumberedchapter{LỜI CẢM ƠN}
+
+Lời đầu tiên, \nhom\ xin bày tỏ lòng biết ơn chân thành tới giảng viên
+\giangvien\ đã tận tình truyền đạt nền tảng lý thuyết học máy, hướng dẫn
+phương pháp tổ chức quy trình thực nghiệm chống rò rỉ dữ liệu và đưa ra các
+nhận xét sát sao qua ba mốc Bài kiểm tra 1, 2 và 3 để nhóm hoàn thiện báo
+cáo kết thúc học phần này.
+
+Nhóm cũng xin gửi lời cảm ơn tới các thầy, cô giáo \khoa\ -- \truong\ đã
+tạo điều kiện học tập thuận lợi, cũng như cộng đồng khoa học mở (Kaggle,
+Scikit-learn, SHAP, Streamlit) đã cung cấp dữ liệu và công cụ phân tích
+minh bạch phục vụ nghiên cứu học thuật.
+
+Do giới hạn về thời gian và phạm vi dữ liệu mô phỏng, báo cáo khó tránh khỏi
+những thiếu sót nhất định. Nhóm rất mong nhận được ý kiến đóng góp của thầy
+để tiếp tục hoàn thiện kiến thức và kỹ năng trong các học phần tiếp theo.
+
+\vspace{0.4cm}
+\hfill\textit{Nhóm sinh viên thực hiện}
+
+% ---------------- Bảng phân công ----------------
+\unnumberedchapter{BẢNG PHÂN CÔNG NHIỆM VỤ}
+
+Bảng phân công dưới đây tổng hợp phần việc của từng thành viên xuyên suốt
+9 tuần thực hiện đề tài, khớp với nhật ký công việc và lịch sử Git tại
+Phụ lục~\ref{pl:nhatky}.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|p{3.4cm}|X|>{\centering\arraybackslash}p{2.3cm}|}
+  \hline
+  \rowcolor{black!8}\textbf{STT} & \textbf{Họ và tên} & \textbf{Nhiệm vụ phụ trách} & \textbf{Hoàn thành} \\ \hline
+  1 & \svAten\newline \svAma &
+    -- Khảo sát EDA, đánh giá chất lượng dữ liệu, lập từ điển dữ liệu và thiết kế Pipeline tiền xử lý chống rò rỉ (Tuần 1--4).\newline
+    -- Xây dựng các mô hình tuyến tính đối chứng, cài đặt phép toán ma trận NumPy (Logistic GD, lan truyền ngược MLP) và kiểm định chéo 5-fold (Tuần 5--6, Tuần 9).\newline
+    -- Phân tích diễn giải PDP/ICE, kiểm toán công bằng theo độ tuổi và nghề nghiệp, biên soạn Chương 1, Chương 2 và Mục 3.1--3.5, 3.10. & 100\% \\ \hline
+  2 & \svBten\newline \svBma &
+    -- Thiết kế 5 đặc trưng tài chính mới, thử nghiệm mở rộng 15 mô hình (CART, SVM, MLP, RF, AdaBoost, GBDT, HGB, Stacking) và tối ưu siêu tham số GridSearchCV (Tuần 7--8).\newline
+    -- Triển khai cải tiến hiệu chuẩn xác suất, tối ưu ngưỡng theo chi phí FP/FN, tính toán SHAP toàn cục/cục bộ và đo độ nhất quán XAI (Tuần 9).\newline
+    -- Xây dựng ứng dụng demo Streamlit (\texttt{app.py}), tự động hóa xuất số liệu LaTeX, quản lý kho GitHub và biên soạn Mục 3.6--3.9, Kết luận và Phụ lục. & 100\% \\ \hline
+\end{tabularx}
+\end{center}
+
+% ---------------- Mục lục, danh mục ----------------
+\begingroup\setstretch{1.1}\tableofcontents\endgroup
+\listoffigures
+\listoftables
+
+% ---------------- Danh mục từ viết tắt ----------------
+\unnumberedchapter{DANH MỤC TỪ VIẾT TẮT}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|p{2.7cm}|X|}
+  \hline
+  \rowcolor{black!8}\textbf{STT} & \textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \hline
+  1  & ANN      & Artificial Neural Network -- Mạng nơ-ron nhân tạo \\ \hline
+  2  & AP / PR  & Average Precision / Precision--Recall -- Độ chuẩn xác trung bình \\ \hline
+  3  & AUC / ROC & Area Under the ROC Curve -- Diện tích dưới đường cong ROC \\ \hline
+  4  & CART     & Classification and Regression Trees -- Cây phân loại và hồi quy \\ \hline
+  5  & CV       & Cross-Validation -- Kiểm định chéo \\ \hline
+  6  & DIR / DPD & Disparate Impact Ratio / Demographic Parity Difference -- Chỉ số chênh lệch tác động và tỷ lệ phê duyệt \\ \hline
+  7  & DTI      & Debt-to-Income Ratio -- Tỷ lệ dư nợ trên thu nhập \\ \hline
+  8  & EDA      & Exploratory Data Analysis -- Phân tích khám phá dữ liệu \\ \hline
+  9  & EOD      & Equal Opportunity Difference -- Chênh lệch cơ hội công bằng (TPR) \\ \hline
+  10 & FE       & Feature Engineering -- Thiết kế đặc trưng \\ \hline
+  11 & FP / FN  & False Positive / False Negative -- Dương tính giả / Âm tính giả \\ \hline
+  12 & GBDT / HGB & Gradient Boosted Decision Trees / Histogram-based GBDT \\ \hline
+  13 & GD / SGD & Gradient Descent / Stochastic Gradient Descent -- Hạ độ dốc \\ \hline
+  14 & ICE / PDP & Individual Conditional Expectation / Partial Dependence Plot \\ \hline
+  15 & IQR      & Interquartile Range -- Khoảng tứ phân vị \\ \hline
+  16 & LTI / PTI & Loan-to-Income / Payment-to-Income Ratio \\ \hline
+  17 & MLP      & Multilayer Perceptron -- Mạng Perceptron nhiều lớp \\ \hline
+  18 & OHE      & One-Hot Encoding -- Mã hóa nhị phân biến phân loại \\ \hline
+  19 & PLA      & Perceptron Learning Algorithm -- Thuật toán học Perceptron \\ \hline
+  20 & RF       & Random Forest -- Rừng ngẫu nhiên \\ \hline
+  21 & SHAP     & SHapley Additive exPlanations -- Giải thích cộng tính Shapley \\ \hline
+  22 & SVM      & Support Vector Machine -- Máy véc-tơ hỗ trợ \\ \hline
+  23 & XAI      & Explainable Artificial Intelligence -- Trí tuệ nhân tạo có thể giải thích \\ \hline
+\end{tabularx}
+\end{center}
+
+% =====================================================================
+%  PHẦN NỘI DUNG (đánh số trang Ả Rập)
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+% =====================================================================
+%  MỞ ĐẦU
+% =====================================================================
+\unnumberedchapter{MỞ ĐẦU}
+
+\section*{1. Lý do chọn đề tài}
+Trong lĩnh vực tài chính -- ngân hàng, thẩm định và phê duyệt hồ sơ vay vốn
+cá nhân quyết định trực tiếp đến chất lượng tài sản và khả năng kiểm soát rủi
+ro nợ xấu của tổ chức tín dụng. Việc tự động hóa quy trình chấm điểm hồ sơ
+bằng các thuật toán học máy hiện đại như mạng nơ-ron hay cây tăng cường độ
+dốc (Gradient Boosting) cho phép xử lý hàng chục nghìn hồ sơ mỗi ngày với độ
+chính xác vượt trội so với quy tắc chấm điểm tuyến tính truyền thống.
+
+Tuy nhiên, thách thức cốt lõi khi đưa các mô hình học tổ hợp vào vận hành
+tín dụng nằm ở tính chất ``hộp đen'' (\textit{black-box}). Quy định quản trị
+rủi ro tài chính và quyền được giải trình của người vay (\textit{Right to
+Explanation}) đòi hỏi hệ thống không chỉ đưa ra nhãn duyệt hay từ chối, mà
+còn phải chỉ rõ đặc trưng nào tác động mạnh nhất ở mức toàn cục, lý do cụ
+thể đối với từng hồ sơ cá nhân, mức độ nhất quán giữa các công cụ giải thích
+và liệu mô hình có tiềm ẩn thiên vị với các thuộc tính nhạy cảm như độ tuổi
+hay tình trạng nghề nghiệp hay không. Đề tài ``\textit{\tendetai}'' được
+thực hiện nhằm giải quyết đồng bộ cả hai mục tiêu: xây dựng mô hình phân
+loại có độ chính xác cao, kiểm soát chi phí sai lầm bất đối xứng và minh
+bạch hóa cơ chế ra quyết định bằng hệ sinh thái giải thích hậu kiểm (XAI)
+cùng kiểm toán công bằng thuật toán.
+
+\section*{2. Mục tiêu và nhiệm vụ}
+Mục tiêu tổng quát của đề tài là hoàn thiện quy trình học máy khép kín từ
+dữ liệu thô đến mô hình dự đoán, hệ thống giải thích đa tầng và ứng dụng
+minh họa trực tiếp cho bài toán phê duyệt khoản vay. Các mục tiêu đo được
+và nhiệm vụ cụ thể gồm:
+\begin{enumerate}
+  \item Kế thừa và khắc phục triệt để các tồn tại của ba mốc kiểm tra trước
+        (chuẩn hóa bố cục báo cáo, thống nhất ký hiệu hàm mất mát
+        $\mathcal{L}(\mathbf{w})$ theo quy ước học phần, loại bỏ toàn bộ
+        khung giữ chỗ), đồng thời nâng cấp bài toán theo hướng hiện đại:
+        từ dự đoán thuần túy sang AI có thể giải thích và kiểm toán công bằng.
+  \item Tiền xử lý bộ dữ liệu \texttt{Loan\_approval\_data\_2025.csv}
+        (\EdaTotal\ hồ sơ, 18 đặc trưng gốc) không rò rỉ dữ liệu; kiểm chứng
+        cài đặt phép toán ma trận NumPy cho Hồi quy Logistic (Bài 4, 5) và
+        lan truyền ngược MLP (Bài 9); huấn luyện và đối chiếu toàn diện 15
+        mô hình thuộc 5 nhóm thuật toán (Cơ sở, Tuyến tính, Cây/SVM, Mạng
+        nơ-ron MLP và Học tổ hợp Bagging/Boosting/Stacking) trên cùng kiểm
+        định chéo 5-fold, hướng tới ROC-AUC $\ge 0{,}90$ và F1-Macro
+        $\ge 0{,}85$ trên tập kiểm tra độc lập.
+  \item Đề xuất và kiểm chứng định lượng hai cải tiến vận hành bổ sung cho
+        mô hình tối ưu: kiểm định hiệu chuẩn xác suất (Brier Score) và tối
+        ưu hóa ngưỡng cắt $\tau^*$ dưới chi phí duyệt nhầm/từ chối nhầm bất
+        đối xứng ($c_{\text{FP}} : c_{\text{FN}} = 5:1$).
+  \item Thực hiện đầy đủ bốn phương pháp diễn giải mô hình theo yêu cầu đề
+        tài: \textbf{Permutation Importance}, \textbf{PDP}, \textbf{ICE} và
+        \textbf{SHAP} (toàn cục và cục bộ cho 4 hồ sơ điển hình TP, TN, FP,
+        FN); định lượng độ nhất quán (Spearman $\rho$, Kendall $\tau$) giữa
+        các phương pháp và giữa hai họ mô hình Logistic Regression --
+        HistGradientBoosting.
+  \item Thực hiện kiểm toán công bằng thuật toán theo thuộc tính nhạy cảm
+        (\texttt{age}, \texttt{occupation\_status}) cùng thí nghiệm loại bỏ
+        biến \texttt{age} để kiểm chứng hiệu ứng biến đại diện
+        (\textit{proxy bias}); đóng gói ứng dụng demo trực quan (Streamlit)
+        và mã nguồn tái lập 100\% trên GitHub.
+\end{enumerate}
+
+\section*{3. Đối tượng và phạm vi nghiên cứu}
+\begin{itemize}
+  \item \textbf{Đối tượng nghiên cứu:} bài toán phân loại nhị phân hồ sơ vay
+        cá nhân (\texttt{loan\_status} $\in \{0, 1\}$); các thuật toán phân
+        loại từ cơ bản đến tổ hợp trong học phần Học máy; bộ kỹ thuật giải
+        thích mô hình (Permutation Importance, PDP/ICE, SHAP) và kiểm toán
+        công bằng tín dụng.
+  \item \textbf{Phạm vi nghiên cứu:} thực nghiệm trên \EdaTotal\ hồ sơ của
+        tệp dữ liệu chuẩn \texttt{Loan\_approval\_data\_2025.csv} (phân hoạch
+        tầng 70/15/15 cố định \texttt{random\_state = 42}). Nhãn mục tiêu
+        phản ánh quyết định phê duyệt trong dữ liệu dạng bảng tại thời điểm
+        nộp đơn; đề tài không mở rộng sang mô hình hóa chuỗi thời gian vỡ nợ
+        sau giải ngân hay dữ liệu phi cấu trúc.
+\end{itemize}
+
+\section*{4. Phương pháp thực hiện}
+Đề tài áp dụng phương pháp thực nghiệm định lượng có kiểm soát trên nền
+tảng Python \EnvPython\ cùng các thư viện \texttt{NumPy}, \texttt{Pandas},
+\texttt{Scikit-learn}, \texttt{SciPy}, \texttt{Matplotlib},
+\texttt{Seaborn}, \texttt{SHAP} và \texttt{Streamlit}. Toàn bộ bước thiết kế
+đặc trưng, chuẩn hóa Z-score và mã hóa One-Hot được đóng gói trong
+\texttt{Pipeline} và \texttt{ColumnTransformer}, chỉ khớp (\texttt{fit})
+trên tập huấn luyện từng fold. Kết quả số liệu và bảng biểu trong báo cáo
+được sinh tự động từ hai tệp JSON thực nghiệm để bảo đảm tính trung thực và
+khả năng chạy lại tuyệt đối.
+
+\section*{5. Bố cục báo cáo}
+Ngoài phần Mở đầu, Kết luận, Tài liệu tham khảo và Phụ lục, báo cáo gồm
+3 chương:
+\begin{itemize}
+  \item \textbf{Chương 1. Tổng quan về học máy và bài toán \tenbaitoan:}
+        trình bày bối cảnh bài toán, các công trình nghiên cứu liên quan,
+        cơ sở lý thuyết và công thức chuẩn của các thuật toán học máy từ
+        Bài 2 đến Bài 9, cơ sở toán học của XAI (Permutation Importance,
+        PDP/ICE, SHAP), công bằng thuật toán và hệ thống chỉ số đánh giá.
+  \item \textbf{Chương 2. Mô hình hóa bài toán và phương pháp \tenbaitoan:}
+        phát biểu bài toán cụ thể trên tập dữ liệu nhóm, bảng mục tiêu --
+        chỉ số thành công, giải trình lựa chọn 15 mô hình và các cải tiến
+        mới, kiến trúc Pipeline chống rò rỉ dữ liệu và giao thức đánh giá --
+        diễn giải -- kiểm toán công bằng.
+  \item \textbf{Chương 3. Thực nghiệm, diễn giải mô hình và đánh giá:}
+        mô tả và khảo sát dữ liệu (EDA), xử lý chất lượng dữ liệu, kiểm
+        chứng phép toán ma trận NumPy, so sánh 15 mô hình, tối ưu siêu tham
+        số, nghiên cứu bóc tách (ablation), hiệu chuẩn và tối ưu ngưỡng chi
+        phí, tổng quát hóa trên tập Test, phân tích XAI toàn cục/cục bộ, độ
+        nhất quán và kiểm toán công bằng thuật toán.
+\end{itemize}
+
+% =====================================================================
+%  CHƯƠNG 1
+% =====================================================================
+\chapter{Tổng quan về học máy và bài toán \tenbaitoan}
+\label{chap:tongquan}
+
+\section{Giới thiệu bài toán}
+
+Trong hoạt động cho vay bán lẻ, tổ chức tín dụng cần đưa ra quyết định phê
+duyệt hay từ chối hồ sơ dựa trên thông tin nhân khẩu học, năng lực tài chính,
+lịch sử trả nợ và cấu trúc khoản vay đề nghị. Quyết định sai gây ra tổn thất
+bất đối xứng rõ rệt: duyệt nhầm hồ sơ rủi ro cao (\textit{False Positive} --
+FP) có thể dẫn tới mất trắng vốn gốc, trong khi từ chối nhầm khách hàng tốt
+(\textit{False Negative} -- FN) làm giảm doanh thu lãi vay và mất khách hàng.
+Bởi vậy, hệ thống học máy phục vụ thẩm định tín dụng cần đạt đồng thời ba
+yêu cầu: (i) phân tách tốt giữa hai nhóm hồ sơ, (ii) xuất xác suất tin cậy
+để tùy chỉnh ngưỡng theo khẩu vị rủi ro, và (iii) giải thích được nguyên
+nhân quyết định một cách minh bạch, công bằng cho cả chuyên viên tín dụng
+lẫn người đi vay.
+
+Quy trình thực hiện toàn diện của dự án trong suốt 9 tuần học phần được
+khái quát hóa trong Hình~\ref{fig:quytrinh}, mở rộng quy trình dự án học
+máy chuẩn \cite{course_ml} với khâu giải thích hậu kiểm (XAI), kiểm toán
+công bằng và triển khai ứng dụng trình diễn.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      node distance=0.45cm,
+      buoc/.style={draw,rounded corners=3pt,fill=black!5,minimum height=1.15cm,
+                   text width=2.15cm,align=center,font=\small},
+      mui/.style={-{Stealth[length=2.4mm]},thick}]
+    \node[buoc] (b1) {Phát biểu\\bài toán};
+    \node[buoc,right=of b1] (b2) {Khảo sát EDA\\\& tiền xử lý};
+    \node[buoc,right=of b2] (b3) {Huấn luyện\\15 mô hình};
+    \node[buoc,right=of b3] (b4) {Đánh giá CV\\\& tối ưu};
+    \node[buoc,right=of b4] (b5) {Hiệu chuẩn \&\\ngưỡng chi phí};
+    \node[buoc,below=0.95cm of b4] (b6) {Diễn giải XAI\\(PI, PDP/ICE, SHAP)};
+    \node[buoc,below=0.95cm of b3] (b7) {Kiểm toán\\công bằng};
+    \node[buoc,below=0.95cm of b2] (b8) {Triển khai\\demo Streamlit};
+    \draw[mui] (b1) -- (b2);
+    \draw[mui] (b2) -- (b3);
+    \draw[mui] (b3) -- (b4);
+    \draw[mui] (b4) -- (b5);
+    \draw[mui] (b5) |- (b6);
+    \draw[mui] (b6) -- (b7);
+    \draw[mui] (b7) -- (b8);
+    \draw[mui] (b4.south) -- ++(0,-0.45) -| (b3.south);
+  \end{tikzpicture}%
+  }
+  \caption{Quy trình thực hiện dự án học máy dự đoán và giải thích phê duyệt khoản vay}
+  \label{fig:quytrinh}
+\end{figure}
+
+\section{Các công trình nghiên cứu liên quan}
+
+Lĩnh vực chấm điểm tín dụng và học máy giải thích được xây dựng trên nhiều
+công trình nền tảng đã được kiểm chứng rộng rãi trong khoa học máy tính và
+tài chính định lượng:
+\begin{itemize}
+  \item \textbf{Mô hình tuyến tính và cây tổ hợp cho dữ liệu bảng:} Hồi quy
+        Logistic do Cox~\cite{cox1958} đặt nền móng và thuật toán Perceptron
+        của Rosenblatt~\cite{rosenblatt1958} là chuẩn đối chứng truyền thống
+        trong chấm điểm tín dụng nhờ tính tường minh của hệ số log-odds.
+        Để vượt qua ranh giới siêu phẳng, Breiman và cộng sự~\cite{breiman1984}
+        xây dựng cây CART, tiếp nối bởi Random Forest~\cite{breiman2001}
+        (Bagging kết hợp ngẫu nhiên đặc trưng), AdaBoost của Freund và
+        Schapire~\cite{freund1997}, Gradient Boosting của
+        Friedman~\cite{friedman2001} và Stacking của Wolpert~\cite{wolpert1992}.
+        Các thực nghiệm tổng quan trên dữ liệu tài chính dạng bảng đều khẳng
+        định họ cây tăng cường độ dốc (GBDT/HGB) vượt trội về ROC-AUC so
+        với mô hình tuyến tính khi tồn tại ngưỡng cắt và tương tác phi tuyến.
+  \item \textbf{Khả năng diễn giải hậu kiểm (Explainable AI -- XAI):} Khi mô
+        hình tổ hợp trở thành ``hộp đen'', Breiman~\cite{breiman2001} khởi
+        xướng kỹ thuật đo độ quan trọng bằng hoán vị (Permutation Importance),
+        Friedman~\cite{friedman2001} đề xuất biểu đồ phụ thuộc một phần (PDP),
+        Goldstein và cộng sự~\cite{goldstein2015} mở rộng sang đường kỳ vọng
+        cá nhân (ICE) nhằm phát hiện hiệu ứng tương tác bị che khuất bởi
+        phép lấy trung bình. Đột phá quan trọng nhất là khung lý thuyết
+        SHAP của Lundberg và Lee~\cite{lundberg2017} dựa trên giá trị Shapley
+        trong lý thuyết trò chơi hợp tác và thuật toán TreeSHAP chính xác
+        theo thời gian đa thức cho mô hình cây~\cite{lundberg2020}, được hệ
+        thống hóa đầy đủ bởi Molnar~\cite{molnar2022}.
+  \item \textbf{Công bằng thuật toán trong tín dụng:} Feldman và cộng
+        sự~\cite{feldman2015} chuẩn hóa việc kiểm toán tác động khác biệt
+        (Disparate Impact) theo quy tắc bốn phần năm (80\%), còn Hardt và
+        cộng sự~\cite{hardt2016} đề xuất tiêu chuẩn cơ hội công bằng
+        (Equal Opportunity) dựa trên độ nhạy (TPR) giữa các nhóm bảo vệ,
+        đồng thời cảnh báo rằng việc chỉ xóa bỏ thuộc tính nhạy cảm khỏi đầu
+        vào không đủ xóa bỏ thiên vị do sự tồn tại của các biến đại diện
+        (\textit{proxy variables}).
+\end{itemize}
+
+Tiếp nối các kết quả nền tảng và khắc phục khoảng trống từ các mốc Kiểm tra
+1--3 của nhóm (mới dừng ở EDA, mô hình tuyến tính và tối ưu HGB kèm
+Permutation Importance), báo cáo cuối kỳ này hợp nhất toàn bộ 5 họ thuật
+toán trong học phần (15 cấu hình), bổ sung kiểm chứng cài đặt ma trận
+NumPy, hiệu chuẩn xác suất, tối ưu ngưỡng theo chi phí tín dụng, hệ thống
+giải thích đa phương pháp (PI, PDP/ICE, SHAP toàn cục và cục bộ), định
+lượng độ nhất quán XAI và kiểm toán công bằng kèm thí nghiệm biến đại diện.
+
+\section{Cơ sở lý thuyết các thuật toán học máy sử dụng}
+
+Toàn bộ ký hiệu toán học trong báo cáo tuân thủ thống nhất chuẩn của học
+phần Học máy~\cite{course_ml}: tập huấn luyện gồm $N$ mẫu với $d$ đặc trưng
+được ký hiệu là
+\begin{equation}
+  \mathcal{D} = \{(\mathbf{x}_1, y_1), (\mathbf{x}_2, y_2), \dots, (\mathbf{x}_N, y_N)\},
+  \qquad \mathbf{x}_i \in \mathbb{R}^d,\quad y_i \in \{0, 1\},
+  \label{eq:dataset}
+\end{equation}
+trong đó ghép $N$ vector hàng thành ma trận dữ liệu
+$\mathbf{X} \in \mathbb{R}^{N \times d}$ và vector nhãn
+$\mathbf{y} \in \{0, 1\}^N$. Hàm mất mát trên toàn tập ký hiệu thống nhất
+là $\mathcal{L}(\mathbf{w})$ (hoặc $\mathcal{L}(\boldsymbol{\theta})$), còn
+mất mát trên một mẫu ký hiệu là $\ell_i$.
+
+\subsection{Chuẩn hóa đặc trưng và phép toán ma trận}
+
+Theo Bài 1 và Bài 2 của học phần~\cite{course_ml}, để các thuật toán tối ưu
+bằng đạo hàm và các mô hình nhạy với khoảng cách/điều chuẩn hội tụ ổn định,
+mỗi đặc trưng số $x$ được đưa về cùng thang đo bằng chuẩn hóa z-score
+(\texttt{StandardScaler}), tính trung bình $\bar{x}$ và độ lệch chuẩn
+$\sigma$ duy nhất trên tập huấn luyện:
+\begin{equation}
+  x' = \frac{x - \bar{x}}{\sigma}, \qquad
+  \|\mathbf{x}\|_2 = \sqrt{\sum_{j=1}^{d} x_j^2}.
+  \label{eq:zscore}
+\end{equation}
+Các đặc trưng phân loại có $K$ hạng mục được chuyển thành biến giả nhị phân
+bằng mã hóa One-Hot (bỏ cột chuẩn đầu tiên để tránh đa cộng tuyến hoàn hảo
+ở mô hình tuyến tính). Với vector đặc trưng mở rộng
+$\bar{\mathbf{x}}_i = [1, x_{i1}, \dots, x_{id}]^T$ và vector trọng số
+$\mathbf{w} = [w_0, w_1, \dots, w_d]^T$, tổ hợp tuyến tính của toàn bộ $N$
+mẫu được tính gọn bằng phép nhân ma trận -- vector $\mathbf{z} = \bar{\mathbf{X}}\mathbf{w}$.
+
+\subsection{Hồi quy Logistic, thuật toán PLA và tối ưu Gradient Descent}
+
+\textbf{Hồi quy Logistic (Bài 4).} Mô hình ánh xạ điểm số tuyến tính
+$s = \bar{\mathbf{x}}^T\mathbf{w}$ sang xác suất hậu nghiệm thuộc lớp 1
+thông qua hàm sigmoid~\cite{cox1958,course_ml}:
+\begin{equation}
+  a_i = P(y_i = 1 \mid \mathbf{x}_i; \mathbf{w}) = \sigma(\bar{\mathbf{x}}_i^T\mathbf{w})
+  = \frac{1}{1 + e^{-\bar{\mathbf{x}}_i^T\mathbf{w}}},
+  \qquad \sigma'(s) = \sigma(s)\big(1 - \sigma(s)\big).
+  \label{eq:sigmoid}
+\end{equation}
+Từ~\eqref{eq:sigmoid}, mô hình tương đương quan hệ tuyến tính của tỷ lệ cược
+logarit (log-odds):
+\begin{equation}
+  \ln\frac{a_i}{1 - a_i} = w_0 + w_1 x_{i1} + \dots + w_d x_{id} = \bar{\mathbf{x}}_i^T\mathbf{w},
+  \label{eq:logodds}
+\end{equation}
+cho phép đọc trực tiếp chiều hướng tác động ($w_j > 0$ tăng xác suất duyệt,
+$w_j < 0$ tăng nguy cơ từ chối) và hệ số nhân tỷ lệ cược $e^{w_j}$ khi $x_j$
+tăng thêm 1 độ lệch chuẩn.
+
+Từ ước lượng hợp lý cực đại (MLE) kết hợp điều chuẩn $L_2$ với hệ số
+$\lambda = 1/C$ (chống phình trọng số khi dữ liệu có đa cộng tuyến), hàm
+mất mát cross-entropy cần cực tiểu hóa là:
+\begin{equation}
+  \mathcal{L}(\mathbf{w}) = -\frac{1}{N}\sum_{i=1}^{N}\Big[y_i \ln a_i + (1 - y_i)\ln(1 - a_i)\Big]
+  + \frac{\lambda}{2N}\sum_{j=1}^{d} w_j^2.
+  \label{eq:crossentropy}
+\end{equation}
+Nhờ tính chất triệt tiêu mẫu số của đạo hàm sigmoid, vector gradient trên
+toàn tập huấn luyện được biểu diễn dưới dạng phép nhân chuyển vị ma trận
+(Bài 4 và Bài 5~\cite{course_ml}):
+\begin{equation}
+  \nabla_{\mathbf{w}}\mathcal{L}(\mathbf{w}) = \frac{1}{N}\bar{\mathbf{X}}^T\big(\sigma(\bar{\mathbf{X}}\mathbf{w}) - \mathbf{y}\big)
+  + \frac{\lambda}{N}\tilde{\mathbf{w}},
+  \label{eq:logreg_grad}
+\end{equation}
+trong đó $\tilde{\mathbf{w}} = [0, w_1, \dots, w_d]^T$ không phạt hệ số tự
+do $w_0$. Thuật toán hạ độ dốc (Batch Gradient Descent -- Bài 5) cập nhật
+lặp với tốc độ học $\eta > 0$:
+\begin{equation}
+  \mathbf{w}_{t+1} = \mathbf{w}_t - \eta\,\nabla_{\mathbf{w}}\mathcal{L}(\mathbf{w}_t).
+  \label{eq:gd_update}
+\end{equation}
+Khi cập nhật theo từng mẫu ngẫu nhiên $(\bar{\mathbf{x}}_i, y_i)$ ta thu
+được Hạ độ dốc ngẫu nhiên (SGD, cài đặt qua \texttt{SGDClassifier} với
+\texttt{loss="log\_loss"}). Ngoài ra, theo Bài 5, gradient giải tích luôn
+được kiểm chứng bằng xấp xỉ sai phân trung tâm
+$\frac{\mathcal{L}(\mathbf{w}+\varepsilon\mathbf{e}_j)-\mathcal{L}(\mathbf{w}-\varepsilon\mathbf{e}_j)}{2\varepsilon}$
+với $\varepsilon = 10^{-6}$.
+
+\textbf{Thuật toán học Perceptron (PLA -- Bài 4).} Sử dụng mã hóa nhãn
+$y_i \in \{-1, +1\}$ và hàm dấu $\hat{y}_i = \operatorname{sgn}(\bar{\mathbf{x}}_i^T\mathbf{w})$,
+PLA cực tiểu hóa hàm mất mát trên tập các điểm bị phân loại sai $\mathcal{M}$
+và cập nhật trọng số mỗi khi gặp điểm sai~\cite{rosenblatt1958,course_ml}:
+\begin{equation}
+  \mathcal{L}_{\text{PLA}}(\mathbf{w}) = \sum_{\mathbf{x}_i \in \mathcal{M}}\big(-y_i\,\bar{\mathbf{x}}_i^T\mathbf{w}\big),
+  \qquad \mathbf{w}_{t+1} = \mathbf{w}_t + y_i\,\bar{\mathbf{x}}_i.
+  \label{eq:pla}
+\end{equation}
+Do không sinh xác suất và dao động khi hai lớp chồng lấn, PLA đóng vai trò
+mốc so sánh để thấy rõ lợi ích của hàm mất mát xác suất trơn trong Hồi quy
+Logistic.
+
+\subsection{Cây quyết định (CART) và Máy véc-tơ hỗ trợ (SVM)}
+
+\textbf{Cây quyết định CART (Bài 6).} Khác với ranh giới siêu phẳng đơn lẻ,
+cây quyết định chia đệ quy không gian đặc trưng thành các hình hộp chữ nhật
+song song trục tọa độ theo ngưỡng $x_j \le t$~\cite{breiman1984,course_ml}.
+Độ vẩn đục của nút $S$ có $K$ lớp (tỷ lệ $p_k$) được đo bằng Entropy (ID3/C4.5)
+hoặc chỉ số Gini (mặc định của CART trong Scikit-learn):
+\begin{equation}
+  H(S) = -\sum_{k=1}^{K} p_k \log_2 p_k, \qquad
+  \operatorname{Gini}(S) = 1 - \sum_{k=1}^{K} p_k^2.
+  \label{eq:gini_entropy}
+\end{equation}
+Tại mỗi nút, CART chọn phép chia nhị phân thành $(S_L, S_R)$ làm cực đại độ
+giảm Gini:
+\begin{equation}
+  \Delta\operatorname{Gini} = \operatorname{Gini}(S) - \frac{|S_L|}{|S|}\operatorname{Gini}(S_L)
+  - \frac{|S_R|}{|S|}\operatorname{Gini}(S_R).
+  \label{eq:delta_gini}
+\end{equation}
+Cây sâu không giới hạn có thiên lệch thấp nhưng phương sai cao (dễ quá khớp),
+nên cần cắt tỉa trước qua các siêu tham số \texttt{max\_depth},
+\texttt{min\_samples\_split} và \texttt{min\_samples\_leaf}.
+
+\textbf{Máy véc-tơ hỗ trợ lề mềm (SVM -- Bài 7).} SVM tìm siêu phẳng
+$\mathbf{w}^T\mathbf{x} + b = 0$ cực đại hóa độ rộng lề $\frac{2}{\|\mathbf{w}\|_2}$
+giữa hai lớp $y_i \in \{-1, +1\}$~\cite{course_ml}. Với dữ liệu thực tế
+không tách biệt tuyến tính hoàn toàn, SVM lề mềm cho phép biến bù
+$\xi_i \ge 0$ và được viết gọn dưới dạng tối ưu không ràng buộc với hàm mất
+mát hinge:
+\begin{equation}
+  \mathcal{L}_{\text{SVM}}(\mathbf{w}, b) = \frac{1}{2}\|\mathbf{w}\|_2^2
+  + C\sum_{i=1}^{N}\max\Big(0,\ 1 - y_i(\mathbf{w}^T\mathbf{x}_i + b)\Big).
+  \label{eq:svm_hinge}
+\end{equation}
+Với $N = 35.000$ mẫu huấn luyện, giải SVM tuyến tính bằng
+\texttt{SGDClassifier(loss="hinge")} có độ phức tạp tuyến tính theo $N$ thay
+vì $O(N^2)$--$O(N^3)$ của ma trận kernel đầy đủ.
+
+\subsection{Mạng nơ-ron nhân tạo (MLP) với phép nhân ma trận}
+
+Theo Bài 9 của học phần~\cite{course_ml}, mạng Perceptron nhiều lớp (MLP)
+gồm $L$ lớp với tập tham số $\boldsymbol{\theta} = \{\mathbf{W}^{(l)}, \mathbf{b}^{(l)}\}_{l=1}^{L}$
+tự học các biểu diễn phi tuyến trung gian. Đặt ma trận đầu vào
+$\mathbf{A}^{(0)} = \mathbf{X} \in \mathbb{R}^{N \times d}$, phép
+\textbf{lan truyền xuôi} cho từng lớp $l = 1, \dots, L$ thực hiện hoàn toàn
+bằng phép nhân và cộng ma trận:
+\begin{equation}
+  \mathbf{Z}^{(l)} = \mathbf{A}^{(l-1)}\big(\mathbf{W}^{(l)}\big)^T + \mathbf{b}^{(l)},
+  \qquad \mathbf{A}^{(l)} = f^{(l)}\big(\mathbf{Z}^{(l)}\big),
+  \label{eq:mlp_forward}
+\end{equation}
+trong đó các lớp ẩn dùng hàm kích hoạt $\operatorname{ReLU}(z) = \max(0, z)$
+(tránh tiêu biến gradient) và lớp ra dùng hàm sigmoid $\sigma(\cdot)$ cho
+phân loại nhị phân.
+
+Để cập nhật hàng nghìn tham số theo hàm mất mát cross-entropy
+$\mathcal{L}(\boldsymbol{\theta})$, thuật toán \textbf{lan truyền ngược}
+(backpropagation) áp dụng quy tắc đạo hàm hàm hợp từ lớp ra $L$ ngược về
+lớp 1~\cite{course_ml}:
+\begin{align}
+  \boldsymbol{\delta}^{(L)} &= \mathbf{a}^{(L)} - \mathbf{y} = \hat{\mathbf{y}} - \mathbf{y}, \label{eq:bp_out} \\
+  \boldsymbol{\delta}^{(l)} &= \big(\mathbf{W}^{(l+1)}\big)^T\boldsymbol{\delta}^{(l+1)} \odot (f^{(l)})'(\mathbf{z}^{(l)}),
+  \qquad l = L-1, \dots, 1, \label{eq:bp_hidden} \\
+  \frac{\partial \ell}{\partial \mathbf{W}^{(l)}} &= \boldsymbol{\delta}^{(l)}\big(\mathbf{a}^{(l-1)}\big)^T,
+  \qquad \frac{\partial \ell}{\partial \mathbf{b}^{(l)}} = \boldsymbol{\delta}^{(l)}, \label{eq:bp_grad}
+\end{align}
+với $\odot$ là phép nhân từng phần tử (Hadamard). Các siêu tham số chính
+gồm số lớp ẩn và số nơ-ron mỗi lớp (\texttt{hidden\_layer\_sizes}), hệ số
+điều chuẩn $L_2$ (\texttt{alpha}), tốc độ học và cơ chế dừng sớm
+(\texttt{early\_stopping}).
+
+\subsection{Học tổ hợp: Bagging, Boosting và Stacking}
+
+Theo Bài 9.2~\cite{course_ml}, học tổ hợp kết hợp nhiều mô hình cơ sở đa
+dạng để giảm phương sai, giảm thiên lệch hoặc cả hai theo ba chiến lược:
+\begin{itemize}
+  \item \textbf{Bagging và Random Forest~\cite{breiman2001}:} tạo $T$ mẫu
+        bootstrap (mỗi mẫu chứa trung bình $1 - e^{-1} \approx 63{,}2\%$ mẫu
+        khác nhau) và huấn luyện song song $T$ cây quyết định; tại mỗi nút
+        chia chỉ xét tập con ngẫu nhiên $\sqrt{d}$ đặc trưng nhằm giảm tương
+        quan giữa các cây, từ đó giảm mạnh phương sai.
+  \item \textbf{AdaBoost~\cite{freund1997}:} huấn luyện tuần tự $T$ mô hình
+        yếu $h_t$ trên phân bố trọng số mẫu $w_i$ (khởi tạo $1/N$). Tại bước
+        $t$, tính sai số có trọng số
+        $\varepsilon_t = \sum_{h_t(\mathbf{x}_i)\ne y_i} w_i$, trọng số mô
+        hình $\alpha_t = \frac{1}{2}\ln\frac{1 - \varepsilon_t}{\varepsilon_t}$,
+        rồi tăng trọng số các mẫu bị phân loại sai theo quy tắc
+        $w_i \leftarrow w_i e^{-\alpha_t y_i h_t(\mathbf{x}_i)}$ trước khi
+        chuẩn hóa.
+  \item \textbf{Gradient Boosting và HistGradientBoosting~\cite{friedman2001}:}
+        tổng quát hóa Boosting thành hạ độ dốc trong không gian hàm cho hàm
+        mất mát khả vi bất kỳ (ở đây là cross-entropy nhị phân). Bắt đầu từ
+        dự đoán hằng $F_0(\mathbf{x})$, ở mỗi vòng lặp $t$, một cây hồi quy
+        nông $h_t(\mathbf{x})$ được khớp vào phần dư giả (hướng ngược
+        gradient của $\mathcal{L}$ theo $F_{t-1}$) và cập nhật cộng tính:
+        \begin{equation}
+          F_t(\mathbf{x}) = F_{t-1}(\mathbf{x}) + \nu\,h_t(\mathbf{x}),
+          \qquad \nu \in (0, 1].
+          \label{eq:gbdt}
+        \end{equation}
+        Biến thể \texttt{HistGradientBoostingClassifier} (HGB) rời rạc hóa
+        các đặc trưng liên tục thành tối đa 255 giỏ histogram trước khi tìm
+        điểm chia, giúp tăng tốc huấn luyện gấp nhiều lần so với
+        \texttt{GradientBoostingClassifier} truyền thống và tích hợp trực
+        tiếp điều chuẩn $L_2$ trên trọng số lá (\texttt{l2\_regularization}).
+  \item \textbf{Stacking~\cite{wolpert1992}:} huấn luyện nhiều mô hình tầng
+        một khác họ (RF, HGB, MLP, Logistic) rồi dùng dự đoán ngoài fold
+        (Out-of-Fold -- OOF) làm đầu vào cho mô hình meta (Logistic
+        Regression) nhằm tránh quá khớp khi học trọng số kết hợp.
+\end{itemize}
+
+\section{Cơ sở lý thuyết diễn giải mô hình (XAI) và công bằng thuật toán}
+
+Để đáp ứng đầy đủ nhiệm vụ 1, 3 và 4 của đề tài, nhóm hệ thống hóa cơ sở
+toán học của bốn phương pháp giải thích hậu kiểm (\textit{post-hoc}) và các
+thước đo công bằng thuật toán theo chuẩn tài liệu nghiên cứu~\cite{molnar2022}:
+
+\subsection{Khả năng diễn giải mô hình và Độ quan trọng hoán vị}
+
+Khả năng diễn giải (\textit{interpretability}) phản ánh mức độ con người
+hiểu được nguyên nhân dẫn tới dự đoán của mô hình, phân chia theo hai trục:
+\textit{nội tại} (như trọng số $\mathbf{w}$ của Logistic Regression) so với
+\textit{hậu kiểm} (áp dụng sau huấn luyện cho mô hình bất kỳ), và
+\textit{toàn cục} (quy luật chung trên toàn bộ tập dữ liệu) so với
+\textit{cục bộ} (giải trình cho từng hồ sơ khách hàng đơn lẻ).
+
+\textbf{Độ quan trọng hoán vị (Permutation Importance -- PI)~\cite{breiman2001}.}
+Cho mô hình $f$ đã huấn luyện và thước đo hiệu năng $S$ (ROC-AUC) trên tập
+kiểm định $\mathcal{D}_{\text{val}}$, tầm quan trọng của đặc trưng $j$ được
+định nghĩa là mức sụt giảm trung bình của $S$ khi xáo trộn ngẫu nhiên cột
+$j$ qua $R$ lần lặp độc lập (phá vỡ mối liên kết giữa $x_j$ và nhãn $y$):
+\begin{equation}
+  \operatorname{PI}_j = S(f, \mathbf{X}_{\text{val}}, \mathbf{y}_{\text{val}})
+  - \frac{1}{R}\sum_{r=1}^{R} S\big(f, \mathbf{X}_{\text{val}}^{(j, r)}, \mathbf{y}_{\text{val}}\big).
+  \label{eq:perm_imp}
+\end{equation}
+Ưu điểm của PI là không phụ thuộc kiến trúc mô hình và đo trực tiếp tác
+động lên khả năng tổng quát hóa; hạn chế là khi hai đặc trưng tương quan
+mạnh (đa cộng tuyến), hoán vị từng cột riêng lẻ có thể phân tán độ quan
+trọng giữa chúng.
+
+\subsection{Biểu đồ phụ thuộc một phần (PDP) và Kỳ vọng cá nhân (ICE)}
+
+\textbf{PDP~\cite{friedman2001}} ước lượng tác động biên trung bình của tập
+đặc trưng quan tâm $S$ lên dự đoán xác suất bằng cách tích phân hóa (lấy
+trung bình Monte Carlo trên $N_{\text{sub}}$ mẫu) theo các đặc trưng còn lại
+$C = \{1,\dots,d\}\setminus S$:
+\begin{equation}
+  \widehat{f}_S(\mathbf{x}_S) = \frac{1}{N_{\text{sub}}}\sum_{i=1}^{N_{\text{sub}}}
+  f\big(\mathbf{x}_S, \mathbf{x}_C^{(i)}\big).
+  \label{eq:pdp}
+\end{equation}
+\textbf{ICE~\cite{goldstein2015}} giữ lại riêng từng đường cong cá nhân
+$\widehat{f}_S^{(i)}(\mathbf{x}_S) = f(\mathbf{x}_S, \mathbf{x}_C^{(i)})$
+cho mỗi hồ sơ $i$ thay vì chỉ lấy trung bình. Nếu các đường ICE chạy song
+song, tác động của $\mathbf{x}_S$ gần như cộng tính; ngược lại, nếu các
+đường ICE phân kỳ hoặc cắt nhau mạnh, điều đó chứng tỏ tồn tại tương tác
+phi tuyến đáng kể giữa $\mathbf{x}_S$ và các đặc trưng khác trong mô hình.
+
+\subsection{Giải thích cộng tính Shapley (SHAP)}
+
+Dựa trên lý thuyết trò chơi hợp tác, \textbf{SHAP}~\cite{lundberg2017} biểu
+diễn đầu ra $f(\mathbf{x})$ (theo không gian log-odds của mô hình phân loại)
+thành tổng cộng tính chính xác của giá trị cơ sở $\phi_0 = \mathbb{E}[f(\mathbf{X})]$
+và các giá trị đóng góp $\phi_j$ của từng đặc trưng $j$:
+\begin{equation}
+  f(\mathbf{x}) = \phi_0 + \sum_{j=1}^{d} \phi_j(\mathbf{x}),
+  \label{eq:shap_add}
+\end{equation}
+trong đó giá trị Shapley $\phi_j$ là trung bình có trọng số của đóng góp
+biên khi thêm đặc trưng $j$ vào mọi tập con $S \subseteq \{1,\dots,d\}\setminus\{j\}$:
+\begin{equation}
+  \phi_j(\mathbf{x}) = \sum_{S \subseteq \{1,\dots,d\}\setminus\{j\}}
+  \frac{|S|!\,(d - |S| - 1)!}{d!}\Big[f_{S\cup\{j\}}(\mathbf{x}_{S\cup\{j\}}) - f_S(\mathbf{x}_S)\Big].
+  \label{eq:shapley}
+\end{equation}
+SHAP là phương pháp duy nhất thỏa mãn đồng thời ba tiên đề: \textit{chính
+xác cục bộ} (tổng đóng góp khớp đúng $f(\mathbf{x})$), \textit{tính thiếu
+vắng} và \textit{tính nhất quán}. Với mô hình cây (HGB), thuật toán
+\texttt{TreeSHAP}~\cite{lundberg2020} tính chính xác~\eqref{eq:shapley} theo
+thời gian đa thức; với Logistic Regression, \texttt{LinearSHAP} tính trực
+tiếp từ trọng số tuyến tính. Nhờ tính cộng tính~\eqref{eq:shap_add}, đóng
+góp của một đặc trưng phân loại sau mã hóa One-Hot bằng chính tổng giá trị
+SHAP của các cột giả thuộc đặc trưng đó. Tầm quan trọng toàn cục của đặc
+trưng $j$ được tổng hợp bằng $\operatorname{Mean}|\text{SHAP}|_j = \frac{1}{M}\sum_{i=1}^{M}|\phi_j(\mathbf{x}_i)|$.
+
+\subsection{Độ nhất quán XAI và các thước đo công bằng thuật toán}
+
+Để định lượng mức độ đồng thuận xếp hạng đặc trưng giữa hai phương pháp diễn
+giải (ví dụ Permutation Importance và Mean $|\text{SHAP}|$), nhóm sử dụng
+hệ số tương quan hạng \textbf{Spearman} $\rho$ và \textbf{Kendall} $\tau$
+cùng tỷ lệ giao nhau Top-$k$ (Top-5, Top-10):
+\begin{equation}
+  \rho = 1 - \frac{6\sum_{j=1}^{d} \Delta r_j^2}{d(d^2 - 1)},
+  \label{eq:spearman}
+\end{equation}
+với $\Delta r_j$ là hiệu thứ hạng của đặc trưng $j$ giữa hai phương pháp.
+
+Đối với thuộc tính nhạy cảm $A$ (như nhóm độ tuổi hoặc tình trạng nghề
+nghiệp), nhóm kiểm toán ba thước đo công bằng phổ biến trong tín
+dụng~\cite{feldman2015,hardt2016}:
+\begin{align}
+  \operatorname{DIR} &= \frac{\min_a P(\hat{y}=1 \mid A=a)}{\max_a P(\hat{y}=1 \mid A=a)}, \label{eq:dir} \\
+  \operatorname{DPD} &= \max_a P(\hat{y}=1 \mid A=a) - \min_a P(\hat{y}=1 \mid A=a), \label{eq:dpd} \\
+  \operatorname{EOD} &= \max_a P(\hat{y}=1 \mid y=1, A=a) - \min_a P(\hat{y}=1 \mid y=1, A=a). \label{eq:eod}
+\end{align}
+Theo quy tắc bốn phần năm (\textit{80\% rule}) trong kiểm toán tín dụng,
+$\operatorname{DIR} < 0{,}80$ là dấu hiệu cảnh báo tác động khác biệt đáng
+kể về tỷ lệ phê duyệt giữa các nhóm, cần phân tích sâu nguyên nhân từ chênh
+lệch phân bố gốc (\textit{base rate}) hay từ thiên vị thuật toán và biến
+đại diện (\textit{proxy bias}).
+
+\section{Các chỉ số đánh giá mô hình phân loại}
+
+Từ ma trận nhầm lẫn gồm $TP, TN, FP, FN$ (Bài 4~\cite{course_ml}), nhóm sử
+dụng hệ thống thước đo chuẩn mực sau:
+\begin{align}
+  \operatorname{Accuracy} &= \frac{TP + TN}{TP + TN + FP + FN}, \qquad
+  \operatorname{Specificity} = \frac{TN}{TN + FP}, \label{eq:acc_spec} \\
+  \operatorname{Precision} &= \frac{TP}{TP + FP}, \qquad
+  \operatorname{Recall} = \frac{TP}{TP + FN}, \label{eq:prec_rec} \\
+  F_{1\text{-Macro}} &= \frac{1}{2}\big(F_{1,\text{lớp }0} + F_{1,\text{lớp }1}\big),
+  \quad F_{1,c} = \frac{2\cdot\operatorname{Precision}_c\cdot\operatorname{Recall}_c}{\operatorname{Precision}_c + \operatorname{Recall}_c}. \label{eq:f1_macro}
+\end{align}
+Bên cạnh các chỉ số ở ngưỡng cố định, nhóm dùng \textbf{ROC-AUC} (đánh giá
+khả năng xếp hạng độc lập ngưỡng) và \textbf{PR-AUC} (Average Precision).
+Để đánh giá chất lượng hiệu chuẩn xác suất và bài toán chi phí ngân hàng ở
+giai đoạn hoàn thiện Tuần 9, nhóm bổ sung \textbf{Brier Score} (sai số bình
+phương trung bình của xác suất dự đoán, càng nhỏ càng tốt) và hàm tổng chi
+phí sai lầm bất đối xứng theo ngưỡng cắt $\tau$:
+\begin{equation}
+  \operatorname{Brier} = \frac{1}{N}\sum_{i=1}^{N}\big(\hat{p}_i - y_i\big)^2, \qquad
+  C(\tau) = c_{\text{FP}}\cdot\operatorname{FP}(\tau) + c_{\text{FN}}\cdot\operatorname{FN}(\tau).
+  \label{eq:brier_cost}
+\end{equation}
+Theo lý thuyết quyết định Bayes, khi xác suất $\hat{p}$ được hiệu chuẩn tốt,
+ngưỡng cắt tối ưu cực tiểu hóa kỳ vọng tổn thất $C(\tau)$ xấp xỉ
+$\tau^*_{\text{Bayes}} = \frac{c_{\text{FP}}}{c_{\text{FP}} + c_{\text{FN}}}$
+(với tỷ lệ $5:1$, $\tau^*_{\text{Bayes}} \approx 0{,}833$).
+
+\section{Kết luận chương 1}
+
+Chương 1 đã hệ thống hóa đầy đủ bối cảnh nghiệp vụ tín dụng, các công trình
+nghiên cứu liên quan, công thức toán học chuẩn hóa theo giáo trình học phần
+của toàn bộ năm họ mô hình (tuyến tính, cây quyết định, SVM, mạng nơ-ron
+MLP và học tổ hợp), cùng cơ sở lý thuyết về XAI (PI, PDP/ICE, SHAP), đo độ
+nhất quán và kiểm toán công bằng. Đây là nền tảng trực tiếp để mô hình hóa
+bài toán và thiết kế quy trình thực nghiệm ở Chương 2.
+
+% =====================================================================
+%  CHƯƠNG 2
+% =====================================================================
+\chapter{Mô hình hóa bài toán và phương pháp \tenbaitoan}
+\label{chap:phuongphap}
+
+\section{Phát biểu bài toán học máy}
+
+Trên bộ dữ liệu thực nghiệm \texttt{Loan\_approval\_data\_2025.csv}, bài
+toán được phát biểu cụ thể như sau:
+\begin{itemize}
+  \item \textbf{Loại bài toán:} Học có giám sát -- Phân loại nhị phân
+        (\textit{Binary Classification}) có ước lượng xác suất hậu nghiệm
+        và giải thích quyết định hậu kiểm (XAI).
+  \item \textbf{Đơn vị mẫu:} Mỗi dòng tương ứng với một hồ sơ đăng ký vay
+        vốn cá nhân độc lập, định danh bằng mã \texttt{customer\_id} (loại
+        bỏ trước khi huấn luyện để tránh học vẹt theo mã). Tổng số mẫu là
+        $N = \EdaTotal$ hồ sơ.
+  \item \textbf{Đầu vào:} Vector đặc trưng $\mathbf{x}_i$ gồm $d = 18$ thuộc
+        tính gốc (15 biến số và 3 biến phân loại: \texttt{occupation\_status},
+        \texttt{product\_type}, \texttt{loan\_intent}), được mở rộng lên
+        23 đặc trưng sau bước thiết kế 5 chỉ số tài chính tương tác ở Chương 3.
+  \item \textbf{Đầu ra:} Nhãn nhị phân $y_i = \texttt{loan\_status} \in \{0, 1\}$
+        ($1$: Phê duyệt; $0$: Từ chối), xác suất dự đoán
+        $\hat{p}_i = P(y_i = 1 \mid \mathbf{x}_i)$, quyết định theo ngưỡng
+        $\hat{y}_i = \mathbb{I}(\hat{p}_i \ge \tau)$ và vector đóng góp giải
+        thích cục bộ $\boldsymbol{\phi}(\mathbf{x}_i) \in \mathbb{R}^{23}$.
+\end{itemize}
+
+\section{Mục tiêu và tiêu chí thành công}
+
+Mục tiêu nghiệp vụ của tổ chức tín dụng được chuyển đổi thành các tiêu chí
+định lượng cụ thể trong Bảng~\ref{tab:muctieu}, bao quát cả bốn trụ cột:
+độ chính xác, hiệu chuẩn chi phí, minh bạch giải thích và công bằng.
+
+\begin{table}[H]
+  \caption{Chuyển đổi mục tiêu thực tế sang mục tiêu học máy và tiêu chí thành công}
+  \label{tab:muctieu}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.3cm} >{\centering\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Mục tiêu thực tế} & \textbf{Mục tiêu học máy} & \textbf{Chỉ số chính} & \textbf{Mức mong muốn} \\
+    \midrule
+    Xếp hạng chính xác hồ sơ tốt so với hồ sơ rủi ro & Phân loại nhị phân độc lập ngưỡng & ROC-AUC (Test) & $\ge 0{,}900$ (vượt xa Dummy $0{,}500$ và Logistic đối chứng) \\
+    Cân bằng lỗi hai lớp duyệt và từ chối & Tối ưu phân lớp đồng đều & F1-Macro, Specificity & F1-Macro $\ge 0{,}850$; Specificity $\ge 0{,}880$ \\
+    Hạn chế tổn thất duyệt nhầm nợ xấu (FP) & Hiệu chuẩn xác suất \& ngưỡng chi phí & Brier Score, giảm $C(\tau^*)$ & Brier $< 0{,}060$; giảm chi phí $\ge 20\%$ tại tỷ lệ $5:1$ \\
+    Giải trình minh bạch từng quyết định vay & Diễn giải toàn cục \& cục bộ (XAI) & PI, PDP/ICE, SHAP, $\rho$ & Giải thích 100\% hồ sơ cục bộ; kiểm định nhất quán Spearman $\rho$ \\
+    Phát hiện rủi ro thiên vị theo nhóm bảo vệ & Kiểm toán công bằng \& proxy bias & DIR, EOD theo \texttt{age}, nghề & Định lượng đầy đủ DIR/EOD trước và sau khi bỏ \texttt{age} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Lựa chọn thuật toán, mô hình cơ sở và hướng cải tiến}
+
+\subsection{Mô hình cơ sở và chiến lược mở rộng 15 mô hình}
+
+Để trả lời thấu đáo câu hỏi các họ thuật toán khác nhau hành xử ra sao trên
+cùng bài toán tín dụng dạng bảng, nhóm thiết kế một thang đối chiếu lũy tiến
+gồm \textbf{15 cấu hình thuộc 5 nhóm thuật toán} xuyên suốt toàn bộ học phần
+(từ 5 mô hình tuyến tính cơ bản ở KT2 mở rộng thêm cây, SVM, mạng nơ-ron MLP
+và đầy đủ các phương pháp học tổ hợp của Bài 9):
+\begin{enumerate}
+  \item \textbf{Nhóm cơ sở (Baseline):} \texttt{DummyClassifier}
+        (\texttt{strategy="most\_frequent"}) dự đoán toàn bộ theo lớp đa số
+        (55,05\%), đóng vai trò mốc tham chiếu thấp nhất (ROC-AUC $= 0{,}5000$,
+        F1-Macro $= 0{,}3550$).
+  \item \textbf{Nhóm tuyến tính (Bài 4 \& Bài 5):} \texttt{Perceptron (PLA)},
+        \texttt{SGDClassifier (Log-loss + GD)}, \texttt{Logistic Regression}
+        gốc (KT2, 18 đặc trưng) và \texttt{Logistic Regression + FE} (23 đặc
+        trưng). Ngoài ra, nhóm tự cài đặt lớp
+        \texttt{LogisticRegressionMatrixGD} bằng phép toán ma trận NumPy để
+        đối chiếu trực tiếp công thức~\eqref{eq:crossentropy}--\eqref{eq:gd_update}
+        với bộ giải L-BFGS của Scikit-learn. Logistic Regression cũng là mô
+        hình đối chứng chính bắt buộc của đề tài nhờ tính diễn giải nội tại.
+  \item \textbf{Nhóm phi tuyến đơn và biên tối ưu (Bài 6 \& Bài 7):}
+        \texttt{Decision Tree (CART)} giới hạn độ sâu (\texttt{max\_depth=8})
+        và \texttt{SVM tuyến tính} tối ưu hàm mất mát hinge~\eqref{eq:svm_hinge}.
+  \item \textbf{Nhóm mạng nơ-ron nhân tạo (Bài 9.1 -- bổ sung mới):}
+        \texttt{MLPClassifier} kiến trúc hai lớp ẩn $(64, 32)$, hàm kích hoạt
+        ReLU, bộ tối ưu Adam, điều chuẩn $L_2$ ($\alpha = 10^{-3}$) và dừng
+        sớm, đi kèm hàm kiểm chứng một bước lan truyền ngược ma trận NumPy
+        theo~\eqref{eq:mlp_forward}--\eqref{eq:bp_grad}.
+  \item \textbf{Nhóm học tổ hợp (Bài 9.2 -- mở rộng đầy đủ):}
+        \texttt{Random Forest} (Bagging), \texttt{AdaBoost} (bổ sung mới),
+        \texttt{GradientBoostingClassifier} chuẩn (bổ sung mới), ba cấu hình
+        \texttt{HistGradientBoosting} (18 biến gốc, +FE và tối ưu
+        \texttt{GridSearchCV} 24 tổ hợp) và \texttt{Stacking} kết hợp 4 họ
+        khác loại (RF + HGB + MLP + Logistic).
+\end{enumerate}
+
+\subsection{Các cải tiến vận hành bổ sung sau Kiểm tra 3}
+
+Bên cạnh việc hoàn thiện toàn bộ tầng diễn giải XAI và kiểm toán công bằng,
+nhóm bổ sung hai cải tiến có ý nghĩa trực tiếp trong thực tiễn ngân hàng:
+\begin{itemize}
+  \item \textbf{Kiểm định hiệu chuẩn xác suất (\textit{Probability Calibration}):}
+        so sánh HGB gốc với hai bộ hiệu chuẩn hậu kiểm Platt Sigmoid và
+        Isotonic Regression (khớp bằng 5-fold CV nội bộ trên tập Train) theo
+        Brier Score và Log-Loss trên tập Validation.
+  \item \textbf{Tối ưu ngưỡng cắt theo chi phí bất đối xứng:} thay vì giữ
+        cứng ngưỡng $\tau = 0{,}50$ (ngầm coi chi phí FP bằng FN), nhóm quét
+        ngưỡng $\tau \in [0{,}30; 0{,}85]$ trên Validation theo hàm tổn
+        thất~\eqref{eq:brier_cost} với tỷ lệ chi phí $c_{\text{FP}} : c_{\text{FN}} \in \{1:1,\ 3:1,\ 5:1\}$,
+        chốt ngưỡng tối ưu $\tau^*$ trên Validation rồi mới kiểm chứng độc
+        lập trên tập Test.
+\end{itemize}
+
+\section{Quy trình huấn luyện và kiến trúc chống rò rỉ dữ liệu}
+
+Quy trình huấn luyện, lựa chọn mô hình, giải thích và kiểm toán được thiết
+kế khép kín trong Hình~\ref{fig:quytrinhhuanluyen}. Toàn bộ \EdaTotal\ hồ sơ
+được chia phân tầng hai bước cố định \texttt{random\_state = 42} thành 3 tập
+độc lập: \textbf{Train} (70\% -- 35.000 mẫu), \textbf{Validation} (15\% --
+7.500 mẫu) và \textbf{Test} (15\% -- 7.500 mẫu). Tập Test được niêm phong
+hoàn toàn trong suốt quá trình chuẩn hóa, chọn mô hình, tìm siêu tham số và
+chọn ngưỡng chi phí; chỉ mở ra một lần duy nhất ở bước đánh giá tổng quát
+hóa, giải thích cục bộ và kiểm toán công bằng cuối cùng.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\small,
+      buoc/.style={draw,rounded corners=3pt,fill=black!5,align=center,
+                   minimum height=0.95cm,text width=3.3cm},
+      buocrong/.style={buoc,text width=5.4cm},
+      dulieu/.style={draw,fill=black!12,align=center,minimum height=0.85cm,
+                     text width=3.3cm},
+      mui/.style={-{Stealth[length=2.4mm]},thick},
+      muinet/.style={-{Stealth[length=2.4mm]},thick,dashed}]
+    \node[dulieu] (dl) at (0,0) {Dữ liệu gốc (\EdaTotal\ hồ sơ)};
+    \node[buoc,text width=5.6cm] (chia) at (0,-1.5) {Chia phân tầng 70 / 15 / 15 (\texttt{random\_state = 42})};
+    \node[dulieu] (train) at (-3.5,-3.1) {Train (35.000)};
+    \node[dulieu] (val) at (1.5,-3.1) {Validation (7.500)};
+    \node[dulieu,text width=2.7cm] (test) at (6.5,-3.1) {Test (7.500)\\(niêm phong)};
+
+    \node[buoc] (p1) at (-5.3,-5.1) {Thiết kế 5 biến\\+ Z-score / OHE};
+    \node[buoc] (p2) at (-1.5,-5.1) {Huấn luyện 15 mô hình\\\& GridSearchCV (24)};
+    \node[buocrong,text width=7.0cm] (cvbox_in) at (-3.4,-6.6) {Khóa mô hình tốt nhất theo ROC-AUC 5-fold CV};
+    \begin{scope}[on background layer]
+      \node[draw,dashed,rounded corners=4pt,fill=black!2,inner sep=7pt,
+            fit=(p1)(p2)(cvbox_in),label={[font=\small\itshape,anchor=south west]north west:%
+            Kiểm định chéo 5-fold phân tầng (Pipeline)}] (cv) {};
+    \end{scope}
+
+    \node[buoc,text width=3.6cm] (valop) at (1.5,-8.8) {Hiệu chuẩn, chọn $\tau^*$,\\XAI toàn cục (PI/PDP/SHAP)};
+    \node[buocrong,text width=5.6cm] (eval) at (1.5,-10.7) {Đánh giá cuối trên Test, SHAP cục bộ\\\& Kiểm toán công bằng (Fairness)};
+    \node[dulieu,text width=5.6cm] (final) at (1.5,-12.2) {Mô hình chốt (\texttt{.joblib}) \& Demo Streamlit};
+
+    \draw[mui] (dl) -- (chia);
+    \draw[mui] (chia.south) -- ++(0,-0.28) -| (train.north);
+    \draw[mui] (chia.south) -- ++(0,-0.28) -| (val.north);
+    \draw[mui] (chia.south) -- ++(0,-0.28) -| (test.north);
+    \draw[mui] (train) -- (cv.north -| train);
+    \draw[mui] (p1) -- (p2);
+    \draw[mui] (p2.south) -- ++(0,-0.22) -| (cvbox_in.north);
+    \draw[mui] (cv.south) |- (valop.west);
+    \draw[mui] (val.south) -- (valop.north);
+    \draw[mui] (valop) -- (eval);
+    \draw[mui] (eval) -- (final);
+    \draw[muinet] (test.south) |- node[pos=0.28,right,font=\footnotesize\itshape,align=left]
+      {chỉ dùng\\một lần} (eval.east);
+  \end{tikzpicture}%
+  }
+  \caption{Quy trình phân hoạch 70/15/15, huấn luyện Pipeline chống rò rỉ và đánh giá XAI/Fairness}
+  \label{fig:quytrinhhuanluyen}
+\end{figure}
+
+Đoạn mã~\ref{lst:pipeline} minh họa cách nhóm tổ chức quy trình tiền xử lý
+và hàm thiết kế 5 đặc trưng tài chính thành một \texttt{Pipeline} duy nhất
+của thư viện Scikit-learn~\cite{pedregosa2011} trong tệp dùng chung
+\texttt{workflow\_final.py}, bảo đảm mọi tham số thống kê $(\bar{x}, \sigma)$
+chỉ được học trên phần huấn luyện của từng fold.
+
+\needspace{10\baselineskip}
+\begin{lstlisting}[caption={Đóng gói thiết kế đặc trưng, chuẩn hóa và mô hình trong Pipeline chống rò rỉ},label={lst:pipeline}]
+def make_pipeline(classifier, columns, *, add_features=True):
+    numeric = [c for c in columns if c not in CAT_COLUMNS]
+    steps = []
+    if add_features:
+        numeric.extend(NEW_COLUMNS)
+        steps.append(("features", FunctionTransformer(engineer_features)))
+    preprocessor = ColumnTransformer([
+        ("num", StandardScaler(), numeric),
+        ("cat", OneHotEncoder(drop="first", sparse_output=False,
+                              handle_unknown="ignore"), list(CAT_COLUMNS)),
+    ])
+    steps.extend([("prep", preprocessor), ("clf", classifier)])
+    return Pipeline(steps)
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_validate(
+    model, train.X, train.y, cv=cv,
+    scoring={"roc_auc": "roc_auc", "accuracy": "accuracy", "f1_macro": "f1_macro"},
+    return_train_score=True,
+)
+\end{lstlisting}
+
+\section{Phương pháp đánh giá, diễn giải và kiểm toán công bằng}
+
+\begin{itemize}
+  \item \textbf{Lý do chọn chiến lược chia tập và kiểm định chéo:} Dữ liệu
+        gồm \EdaTotal\ hồ sơ độc lập không có trục thời gian hay nhóm lặp
+        theo khách hàng; tỷ lệ nhãn là \EdaApprovedPct\ duyệt và
+        \EdaRejectedPct\ từ chối. Do đó, phân hoạch tầng 70/15/15 kết hợp
+        \texttt{StratifiedKFold(5)} trên tập Train vừa bảo toàn đúng tỷ lệ
+        hai lớp ở mọi fold, vừa tách bạch hoàn toàn tập chọn cấu hình
+        (Train CV), tập tinh chỉnh ngưỡng và phân tích XAI toàn cục
+        (Validation) và tập kiểm chứng độc lập (Test).
+  \item \textbf{Lý do chọn bộ chỉ số đánh giá:} ROC-AUC là chỉ số chọn mô
+        hình chính vì không phụ thuộc ngưỡng và phản ánh trực tiếp chất
+        lượng xếp hạng rủi ro. F1-Macro và Specificity đánh giá tính cân
+        bằng hai lớp và khả năng chặn nợ xấu ở ngưỡng vận hành. Brier Score
+        và chi phí $C(\tau)$ phản ánh độ tin cậy xác suất và tác động kinh
+        tế thực tế của sai lầm loại I (FP) so với loại II (FN).
+  \item \textbf{Giao thức diễn giải và kiểm toán công bằng:} Permutation
+        Importance (10 lần lặp), PDP/ICE (1.000 mẫu nền, 120 đường ICE cá
+        nhân) và SHAP toàn cục (2.000 mẫu) được tính trên tập Validation
+        nhằm tránh tác động vào tập Test; giải thích cục bộ 4 hồ sơ đại diện
+        (TP, TN, FP, FN) và kiểm toán công bằng (theo nhóm \texttt{age},
+        \texttt{occupation\_status} và mô hình đối chứng bỏ \texttt{age})
+        được thực thi trên tập Test độc lập để phản ánh đúng hành vi triển
+        khai thực tế.
+\end{itemize}
+
+\section{Kết luận chương 2}
+
+Chương 2 đã phát biểu chặt chẽ bài toán phân loại tín dụng trên tập dữ liệu
+của nhóm, thiết lập hệ thống tiêu chí thành công đa chiều, lý giải danh mục
+mở rộng 15 mô hình cùng hai cải tiến hiệu chuẩn -- ngưỡng chi phí, và thiết
+kế quy trình phân hoạch 70/15/15 khép kín trong \texttt{Pipeline}. Toàn bộ
+kết quả thực nghiệm, diễn giải và kiểm toán được trình bày chi tiết tại
+Chương 3.
+
+% =====================================================================
+%  CHƯƠNG 3
+% =====================================================================
+\chapter{Thực nghiệm, diễn giải mô hình và đánh giá}
+\label{chap:thucnghiem}
+
+\section{Dữ liệu thực nghiệm}
+
+Nghiên cứu sử dụng bộ dữ liệu \textit{Realistic Loan Approval Dataset | US
+\& Canada} do Parth Patel2130 công bố trên nền tảng Kaggle theo giấy phép mở
+\texttt{CC BY-NC 4.0}~\cite{kaggle2025}, tệp
+\texttt{Loan\_approval\_data\_2025.csv} được lưu cục bộ trong thư mục
+\texttt{BaiThiKetThuc/data/} (thống nhất nguyên vẹn với dữ liệu đã chốt và
+sử dụng xuyên suốt các Bài kiểm tra 1, 2 và 3). Bộ dữ liệu gồm đúng
+\EdaTotal\ hồ sơ vay vốn cá nhân độc lập với 20 cột: 1 cột định danh
+(\texttt{customer\_id}), 18 đặc trưng đầu vào (15 biến số, 3 biến phân loại)
+và 1 biến nhãn nhị phân (\texttt{loan\_status}). Toàn bộ định danh cá nhân
+đã được ẩn danh hóa dạng \texttt{CUST100000}--\texttt{CUST149999}. Từ điển
+dữ liệu chi tiết của toàn bộ 20 cột được lập tại Bảng~\ref{tab:tudien}.
+
+\begin{table}[H]
+  \caption{Từ điển dữ liệu bộ hồ sơ phê duyệt khoản vay \texttt{Loan\_approval\_data\_2025.csv}}
+  \label{tab:tudien}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.7cm} l c c X}
+    \toprule
+    \textbf{STT} & \textbf{Tên đặc trưng} & \textbf{Kiểu} & \textbf{Vai trò} & \textbf{Miền giá trị và ý nghĩa nghiệp vụ} \\
+    \midrule
+    1  & \texttt{customer\_id}            & Chuỗi    & Định danh & \texttt{CUST100000}--\texttt{CUST149999}; loại bỏ khi mô hình hóa \\
+    2  & \texttt{age}                     & Số nguyên & Đầu vào   & 18--70 tuổi; thuộc tính nhạy cảm dùng kiểm toán công bằng \\
+    3  & \texttt{occupation\_status}      & Phân loại & Đầu vào   & 3 nhóm (\texttt{Employed}, \texttt{Self-Employed}, \texttt{Student}) \\
+    4  & \texttt{years\_employed}         & Số thực  & Đầu vào   & 0,0--39,9 năm; thâm niên làm việc hiện tại \\
+    5  & \texttt{annual\_income}          & Số nguyên & Đầu vào   & 15.000--250.000 USD; tổng thu nhập hằng năm \\
+    6  & \texttt{credit\_score}           & Số nguyên & Đầu vào   & 348--850 điểm; xếp hạng tín dụng FICO \\
+    7  & \texttt{credit\_history\_years}  & Số thực  & Đầu vào   & 0,0--30,0 năm; thâm niên lịch sử tín dụng \\
+    8  & \texttt{savings\_assets}         & Số nguyên & Đầu vào   & 0--300.000 USD; giá trị tài sản thanh khoản và tiết kiệm \\
+    9  & \texttt{current\_debt}           & Số nguyên & Đầu vào   & 60--163.344 USD; tổng dư nợ hiện hành \\
+    10 & \texttt{defaults\_on\_file}      & Nhị phân & Đầu vào   & $0$ (không), $1$ (từng vỡ nợ / nợ xấu trong hồ sơ) \\
+    11 & \texttt{delinquencies\_last\_2yrs} & Số nguyên & Đầu vào & 0--9 lần; số lần trả chậm trong 2 năm gần nhất \\
+    12 & \texttt{derogatory\_marks}       & Số nguyên & Đầu vào   & 0--4 lần; số ghi chú bất lợi nghiêm trọng \\
+    13 & \texttt{product\_type}           & Phân loại & Đầu vào   & 3 gói (\texttt{Credit Card}, \texttt{Personal Loan}, \texttt{Line of Credit}) \\
+    14 & \texttt{loan\_intent}            & Phân loại & Đầu vào   & 6 mục đích (\texttt{Business}, \texttt{Education}, \texttt{Medical}, \dots) \\
+    15 & \texttt{loan\_amount}            & Số nguyên & Đầu vào   & 500--100.000 USD; số tiền gốc đề nghị vay \\
+    16 & \texttt{interest\_rate}          & Số thực  & Đầu vào   & 6,0\%--23,0\%; lãi suất danh nghĩa khoản vay \\
+    17 & \texttt{debt\_to\_income\_ratio} & Số thực  & Đầu vào   & 0,002--0,800; tỷ lệ tổng nợ trên thu nhập (DTI) \\
+    18 & \texttt{loan\_to\_income\_ratio} & Số thực  & Đầu vào   & 0,008--2,001; tỷ lệ số tiền vay trên thu nhập năm (LTI) \\
+    19 & \texttt{payment\_to\_income\_ratio} & Số thực & Đầu vào & 0,003--0,667; tỷ lệ thanh toán định kỳ trên thu nhập (PTI) \\
+    20 & \texttt{loan\_status}            & Nhị phân & Nhãn đích & $0$: Từ chối (\EdaRejected\ mẫu); $1$: Phê duyệt (\EdaApproved\ mẫu) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Khảo sát và phân tích dữ liệu}
+
+\subsection{Thống kê mô tả và phân bố dữ liệu}
+
+Khảo sát thống kê trên toàn bộ \EdaTotal\ hồ sơ cho thấy: độ tuổi trung bình
+của người vay là \EdaAgeMean\ tuổi ($\pm \EdaAgeStd$), điểm tín dụng FICO
+trung bình đạt \EdaCreditMean\ điểm ($\pm \EdaCreditStd$), thu nhập hằng năm
+phân bố lệch phải mạnh với trung bình \EdaIncomeMean\ USD nhưng trung vị chỉ
+\EdaIncomeMedian\ USD, và tỷ lệ nợ trên thu nhập (DTI) có trung bình
+\EdaDtiMean\ (trung vị \EdaDtiMedian). Hình~\ref{fig:eda} trực quan hóa phân
+bố nhãn mục tiêu và ba đặc trưng tài chính chi phối quyết định phê duyệt.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig01_eda_overview.png}
+  \caption{Khảo sát phân bố nhãn mục tiêu và các đặc trưng tài chính cốt lõi trên 50.000 hồ sơ}
+  \label{fig:eda}
+\end{figure}
+
+\textit{Nhận xét:} Từ Hình~\ref{fig:eda}, nhóm rút ra bốn quan sát định lượng:
+(i) nhãn mục tiêu có tỷ lệ \EdaApprovedPct\ phê duyệt (\EdaApproved\ mẫu) so
+với \EdaRejectedPct\ từ chối (\EdaRejected\ mẫu) -- tương đối cân bằng (tỷ lệ
+$1{,}22:1$), song vẫn cần lấy mẫu phân tầng để giữ nguyên phân bố qua các tập;
+(ii) phân bố mật độ \texttt{credit\_score} tách biệt rõ giữa hai lớp, với hồ
+sơ duyệt tập trung từ $650$ điểm trở lên còn hồ sơ từ chối chiếm ưu thế dưới
+$600$ điểm; (iii) tiền sử nợ xấu \texttt{defaults\_on\_file = 1}
+(\EdaDefaultOneCount\ hồ sơ) có tỷ lệ duyệt đúng bằng \EdaDefaultOneRate\ so
+với \EdaDefaultZeroRate\ ở nhóm không nợ xấu -- đây là quy tắc phủ quyết phi
+tuyến rất mạnh; (iv) trên mặt phẳng DTI -- lãi suất, vùng DTI $> 0{,}50$ hầu
+như bị từ chối tuyệt đối bất kể lãi suất, báo hiệu sự tồn tại của ngưỡng cắt
+phi tuyến.
+
+\subsection{Quan hệ giữa các đặc trưng và biến mục tiêu}
+
+Hình~\ref{fig:corr} trình bày ma trận hệ số tương quan Pearson giữa 12 biến
+số chính và nhãn mục tiêu \texttt{loan\_status}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig02_correlation_heatmap.png}
+  \caption{Ma trận tương quan Pearson giữa các đặc trưng số chính và biến mục tiêu}
+  \label{fig:corr}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:corr} bộc lộ bốn phát hiện quan trọng trực
+tiếp định hướng quá trình mô hình hóa, diễn giải và kiểm toán công bằng:
+\begin{enumerate}
+  \item \textbf{Đặc trưng liên kết mạnh nhất với nhãn:} \texttt{credit\_score}
+        tương quan thuận cao nhất ($r = +0{,}50$), tiếp đến là
+        \texttt{delinquencies\_last\_2yrs} ($r = -0{,}32$),
+        \texttt{debt\_to\_income\_ratio} ($r = -0{,}32$), \texttt{age}
+        ($r = +0{,}31$) và \texttt{credit\_history\_years} ($r = +0{,}28$).
+  \item \textbf{Đa cộng tuyến gần như tuyệt đối giữa LTI và PTI:}
+        \texttt{loan\_to\_income\_ratio} và \texttt{payment\_to\_income\_ratio}
+        có hệ số tương quan $r = \EdaLtiPtiCorr$ (do $\text{PTI} \approx \text{LTI}/3$).
+        Hiện tượng này giải thích trực tiếp vì sao trọng số riêng lẻ của hai
+        biến bị phân tách trong Logistic Regression và khiến thuật toán hạ
+        độ dốc bậc một hội tụ chậm dọc theo thung lũng elip dẹt (Bài 5).
+  \item \textbf{Tương quan ngược giữa điểm tín dụng và lãi suất:}
+        \texttt{credit\_score} và \texttt{interest\_rate} tương quan âm mạnh
+        ($r = -0{,}49$), vì khách hàng điểm thấp thường bị áp lãi suất cao;
+        điều này dễ gây hiện tượng ``chia sẻ tầm quan trọng'' giữa hai biến
+        khi mô hình tuyến tính ước lượng hệ số.
+  \item \textbf{Cảnh báo sớm biến đại diện (Proxy Bias) cho thuộc tính nhạy
+        cảm \texttt{age}:} Độ tuổi tương quan rất mạnh với
+        \texttt{credit\_history\_years} ($r = +\EdaAgeHistCorr$),
+        \texttt{years\_employed} ($r = +\EdaAgeEmpCorr$) và
+        \texttt{credit\_score} ($r = +0{,}37$). Do đó, ngay cả khi loại bỏ
+        cột \texttt{age}, thông tin tuổi tác vẫn có thể rò rỉ gián tiếp qua
+        các biến lịch sử tín dụng và thâm niên làm việc.
+\end{enumerate}
+
+\section{Phát hiện và xử lý vấn đề chất lượng dữ liệu}
+
+Kết quả kiểm toán định lượng các vấn đề chất lượng dữ liệu được tổng hợp
+trong Bảng~\ref{tab:chatluong} và chi tiết ngoại lai theo quy tắc
+$1{,}5 \times \text{IQR}$ ở Bảng~\ref{tab:outliers}.
+
+\begin{table}[H]
+  \caption{Thống kê định lượng vấn đề chất lượng dữ liệu và giải pháp xử lý}
+  \label{tab:chatluong}
+  \begin{tabularx}{\textwidth}{p{3.3cm} >{\centering\arraybackslash}p{2.9cm} X}
+    \toprule
+    \textbf{Vấn đề chất lượng} & \textbf{Số lượng (tỷ lệ)} & \textbf{Cách xử lý và lý do kỹ thuật} \\
+    \midrule
+    Giá trị thiếu (Missing) & $0$ ($0{,}00\%$) & Không cần điền khuyết; vẫn kiểm tra tự động trong hàm nạp dữ liệu. \\
+    Bản ghi trùng lặp & $0$ ($0{,}00\%$) & Kiểm tra cả \texttt{customer\_id} và toàn bộ 19 cột còn lại đều có $0$ bản ghi trùng. \\
+    Cột định danh & 1 cột (\texttt{customer\_id}) & Loại bỏ trước khi huấn luyện để triệt tiêu nguy cơ học vẹt theo mã hồ sơ. \\
+    Ngoại lai phân bố lệch & Xem Bảng~\ref{tab:outliers} (cao nhất 13,02\% ở tài sản) & \textbf{Giữ nguyên} vì đây là khách hàng thu nhập/tài sản cao hợp lệ theo nghiệp vụ; dùng \texttt{StandardScaler} cho tuyến tính/MLP và phân giỏ histogram của HGB (kháng ngoại lai tự nhiên). \\
+    Mất cân bằng lớp & $55{,}05\% / 44{,}95\%$ & Lệch nhẹ; dùng chia tầng \texttt{stratify=y} và đánh giá thêm F1-Macro, ROC-AUC, Specificity. \\
+    Nguy cơ rò rỉ dữ liệu & Tiềm ẩn ở bước chuẩn hóa/FE & Chia 70/15/15 trước; đóng gói 5 đặc trưng (tính độc lập từng hàng), \texttt{StandardScaler} và \texttt{OneHotEncoder} trong \texttt{Pipeline}, chỉ \texttt{fit} trên Train từng fold. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \caption{Định lượng giá trị ngoại lai theo quy tắc $1{,}5 \times \text{IQR}$ trên 6 đặc trưng tài chính}
+  \label{tab:outliers}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    \textbf{Đặc trưng} & \textbf{$Q_1$} & \textbf{Trung vị} & \textbf{$Q_3$} & \textbf{Số ngoại lai} & \textbf{Tỷ lệ} \\
+    \midrule
+    \TableOutliersRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Chuẩn bị dữ liệu và thiết kế đặc trưng cho mô hình}
+
+Tập dữ liệu \EdaTotal\ mẫu được chia phân tầng cố định (\texttt{random\_state = 42})
+như Bảng~\ref{tab:kichthuoc}, bảo toàn tỷ lệ lớp duyệt đồng đều quanh mức
+\EdaApprovedPct\ ở cả ba phân hoạch.
+
+\begin{table}[H]
+  \caption{Kích thước và tỷ lệ lớp dương của các phân hoạch dữ liệu}
+  \label{tab:kichthuoc}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Phân hoạch} & \textbf{Số hồ sơ} & \textbf{Tỷ trọng} & \textbf{Số đặc trưng (gốc / +FE)} & \textbf{Tỷ lệ duyệt ($y=1$)} \\
+    \midrule
+    Huấn luyện (Train)      & 35.000 & 70,0\% & 18 / 23 & 55,05\% \\
+    Kiểm định (Validation)  & 7.500  & 15,0\% & 18 / 23 & 55,05\% \\
+    Kiểm tra (Test)         & 7.500  & 15,0\% & 18 / 23 & 55,04\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Dựa trên phân tích lỗi mô hình tuyến tính (từ KT2 sang KT3), nhóm bổ sung
+5 đặc trưng tương tác tài chính tính độc lập trên từng hồ sơ (không dùng
+thống kê toàn cục hay nhãn, nên hoàn toàn không gây rò rỉ dữ liệu):
+\begin{enumerate}
+  \item \texttt{debt\_service\_ratio} $= (\texttt{current\_debt} + \texttt{loan\_amount}) / (\texttt{annual\_income} + 1)$:
+        đo tổng gánh nặng nợ sau giải ngân so với thu nhập năm.
+  \item \texttt{savings\_to\_loan\_ratio} $= \texttt{savings\_assets} / (\texttt{loan\_amount} + 1)$:
+        đo mức đệm tài sản thanh khoản bảo vệ khoản vay.
+  \item \texttt{credit\_risk\_score} $= 3 \times \texttt{defaults\_on\_file} + 1{,}5 \times \texttt{delinquencies\_last\_2yrs} + \texttt{derogatory\_marks}$:
+        tổng hợp các dấu hiệu vi phạm lịch sử tín dụng theo mức độ nghiêm trọng.
+  \item \texttt{dti\_interest\_burden} $= \texttt{debt\_to\_income\_ratio} \times \texttt{interest\_rate}$:
+        biểu diễn tương tác nhân giữa áp lực đòn bẩy nợ và chi phí lãi vay.
+  \item \texttt{employment\_stability} $= \texttt{years\_employed} / \max(\texttt{age} - 18,\ 1)$:
+        đo độ ổn định nghề nghiệp chuẩn hóa theo số năm trong độ tuổi lao động.
+\end{enumerate}
+
+Sau bước \texttt{ColumnTransformer} (\texttt{StandardScaler} cho biến số và
+\texttt{OneHotEncoder(drop="first")} cho 3 biến phân loại), không gian đặc
+trưng sau mã hóa có kích thước $d' = 24$ chiều (bản 18 biến gốc) và $d' = 29$
+chiều (bản 23 biến có thiết kế đặc trưng).
+
+\section{Môi trường thực nghiệm và kiểm chứng phép toán ma trận NumPy}
+
+Toàn bộ thực nghiệm được thực thi bằng Python~\EnvPython, \texttt{NumPy}~\EnvNumpy,
+\texttt{Pandas}~\EnvPandas, \texttt{Scikit-learn}~\EnvSklearn~\cite{pedregosa2011},
+\texttt{SHAP}~\EnvShap\ và \texttt{Streamlit}~\EnvStreamlit\ với hạt giống
+cố định \texttt{SEED = 42} (hướng dẫn chạy lại chi tiết xem Phụ lục~\ref{pl:huongdan}).
+
+Trước khi so sánh 15 mô hình bằng thư viện, nhóm tự cài đặt trực tiếp thuật
+toán Hồi quy Logistic theo công thức ma trận~\eqref{eq:crossentropy}--\eqref{eq:gd_update}
+(\texttt{LogisticRegressionMatrixGD}) và một bước lan truyền xuôi/ngược
+mạng nơ-ron hai lớp theo~\eqref{eq:mlp_forward}--\eqref{eq:bp_grad} bằng
+\texttt{NumPy} thuần túy để kiểm chứng tính đúng đắn toán học. Đoạn mã~\ref{lst:matrix}
+trích phần tính hàm mất mát và gradient ma trận cốt lõi.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}[caption={Tính hàm mất mát và gradient Hồi quy Logistic bằng nhân ma trận NumPy},label={lst:matrix}]
+def compute_loss(self, w, X_bar, y):
+    a = np.clip(sigmoid(X_bar @ w), 1e-15, 1.0 - 1e-15)
+    ce = -np.mean(y * np.log(a) + (1.0 - y) * np.log(1.0 - a))
+    reg = (self.reg_lambda / (2.0 * len(y))) * np.sum(w[1:] ** 2)
+    return float(ce + reg)
+
+def compute_gradient(self, w, X_bar, y):
+    a = sigmoid(X_bar @ w)
+    grad = (X_bar.T @ (a - y)) / len(y)   # (1/N) X_bar^T (a - y)
+    reg_grad = np.zeros_like(w)
+    reg_grad[1:] = (self.reg_lambda / len(y)) * w[1:]
+    return grad + reg_grad
+\end{lstlisting}
+
+Kết quả kiểm chứng trên ma trận huấn luyện $\bar{\mathbf{X}} \in \mathbb{R}^{35.000 \times 25}$
+được minh họa trong Hình~\ref{fig:matrix_gd}:
+\begin{itemize}
+  \item \textbf{Kiểm tra đạo hàm số (Bài 5):} sai lệch cực đại giữa gradient
+        giải tích bằng nhân ma trận và xấp xỉ sai phân trung tâm ($\varepsilon = 10^{-6}$)
+        đạt \MatGradDiff\ (Logistic) và \MlpGradDiff\ (lan truyền ngược MLP
+        \MlpParams\ tham số; mất mát giảm ngay từ \MlpLossBefore\ xuống
+        \MlpLossAfter\ sau 1 bước cập nhật).
+  \item \textbf{Hội tụ và đối chiếu với Scikit-learn:} bắt đầu từ
+        $\mathbf{w}_0 = \mathbf{0}$ với mất mát khởi tạo đúng bằng
+        $\ln 2 = \MatLossInit$, sau \MatIters\ vòng lặp Batch GD
+        ($\eta = \MatEta, \lambda = \MatLambda$), hàm mất mát hội tụ về
+        \MatLossFinal; ROC-AUC trên Validation đạt \MatValAucGD\ (khớp
+        \MatValAucSK\ của \texttt{LogisticRegression} L-BFGS), sai số tuyệt
+        đối trung bình xác suất chỉ \MatProbaMae\ và tỷ lệ trùng nhãn đạt
+        \MatPredAgree.
+  \item \textbf{Lý giải chênh lệch cực đại từng trọng số (\MatWeightDiff):}
+        dù xác suất đầu ra khớp tới $0{,}0009$, trọng số riêng lẻ giữa L-BFGS
+        và GD bậc một vẫn lệch nhẹ ở cặp biến đa cộng tuyến
+        \texttt{loan\_to\_income\_ratio} -- \texttt{payment\_to\_income\_ratio}
+        ($r = \EdaLtiPtiCorr$), minh họa trực quan hiện tượng đường đồng mức
+        elip dẹt trong Bài 5 khiến GD bậc một di chuyển chậm dọc đáy thung
+        lũng phẳng trong khi bộ giải bậc hai L-BFGS điều chỉnh trực tiếp
+        theo độ cong Hessian.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig03_matrix_gd_convergence.png}
+  \caption{Hội tụ hàm mất mát $\mathcal{L}(\mathbf{w})$ của Logistic NumPy GD và đối chiếu xác suất với Scikit-learn}
+  \label{fig:matrix_gd}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:matrix_gd} xác nhận phép cài đặt đại số
+tuyến tính bằng NumPy khớp chính xác với lý thuyết Bài 4--5 và tạo ra xác
+suất dự đoán nằm trọn trên đường đồng nhất $y = x$ so với thư viện chuẩn.
+
+\section{Kết quả huấn luyện và so sánh 15 mô hình trên kiểm định chéo}
+
+Toàn bộ 15 cấu hình thuộc 5 nhóm thuật toán được đánh giá trên cùng 5 fold
+của tập Train ($N = 35.000$). Bảng~\ref{tab:cv15} và Hình~\ref{fig:cv15}
+trình bày kết quả trung bình $\pm$ độ lệch chuẩn cùng thời gian huấn luyện.
+
+\begin{table}[H]
+  \caption{So sánh kết quả kiểm định chéo 5-fold của 15 mô hình trên tập Train ($N = 35.000$)}
+  \label{tab:cv15}
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Mô hình} & \textbf{Train AUC} & \textbf{CV ROC-AUC ($\pm$ std)} & \textbf{CV Acc.} & \textbf{CV F1} & \textbf{Thời gian (s)} \\
+    \midrule
+    \TableCVRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig04_cv_15_models.png}
+  \caption{So sánh 14 mô hình học theo ROC-AUC, Accuracy và F1-Macro trên 5-fold CV}
+  \label{fig:cv15}
+\end{figure}
+
+\textit{Nhận xét phân tích sự khác biệt giữa 5 nhóm thuật toán:}
+\begin{enumerate}
+  \item \textbf{Từ Dummy sang tuyến tính xác suất:} Mọi mô hình học đều vượt
+        xa mốc \texttt{Dummy} ($0{,}5000$). Trong họ tuyến tính,
+        \texttt{Logistic KT2} (\BaseCVAUC) và \texttt{SGD Log-loss}
+        ($0{,}94484$) vượt rõ \texttt{Perceptron (PLA)} ($0{,}91363 \pm 0{,}01146$)
+        vì hàm mất mát cross-entropy tối ưu biên xác suất trơn thay vì chỉ
+        cập nhật rời rạc trên các điểm sai khiến PLA dao động mạnh qua các fold.
+  \item \textbf{Giới hạn của cây đơn và SVM tuyến tính:} \texttt{CART}
+        đạt Accuracy ($87{,}47\%$) cao hơn Logistic ($86{,}67\%$) nhờ bắt
+        được quy tắc rẽ nhánh, nhưng ROC-AUC lại thấp hơn ($0{,}94068$) do
+        ước lượng xác suất ở các nút lá bị rời rạc hóa theo số lá hữu hạn.
+  \item \textbf{Bước nhảy của Mạng nơ-ron MLP (bổ sung Bài 9.1):}
+        \texttt{MLP (64, 32)} đạt CV ROC-AUC \MlpCVAUC\ chỉ trong $3{,}51\text{ s}$,
+        vượt cả Logistic (+0,02674 AUC) lẫn \texttt{Random Forest} (\RfCVAUC,
+        $8{,}64\text{ s}$). Điều này khẳng định các lớp ẩn ReLU nắm bắt tốt
+        tương tác phi tuyến trơn giữa các tỷ lệ tài chính, song vẫn thấp hơn
+        các mô hình Boosting khoảng $0{,}010$ AUC do bản chất ranh giới bậc
+        thang sắc nét của quy tắc tín dụng dạng bảng.
+  \item \textbf{Ưu thế vượt trội của họ Boosting và HistGradientBoosting:}
+        \texttt{AdaBoost} đạt \AdaCVAUC\ (độ ổn định cao nhất với độ lệch
+        chuẩn chỉ $0{,}00082$), \texttt{GradientBoosting} chuẩn đạt \GbdtCVAUC\
+        nhưng mất tới $28{,}26\text{ s}$, trong khi \texttt{HistGradientBoosting}
+        nhờ cơ chế gom giỏ histogram vừa nhanh hơn gần $9\text{--}10$ lần
+        ($2{,}89\text{--}4{,}36\text{ s}$) vừa dẫn đầu bảng với
+        \textbf{\FinalModelName} đạt \textbf{\FinalCVAUC\ $\pm$ \FinalCVStd}.
+  \item \textbf{Vì sao Stacking 4 họ không vượt HGB tối ưu:} \texttt{Stacking}
+        (RF + HGB + MLP + Logistic) tốn $58{,}25\text{ s}$ nhưng CV ROC-AUC
+        chỉ đạt \StackCVAUC\ (kém HGB tối ưu $0{,}00097$). Khi một mô hình
+        cơ sở (HGB) đã áp đảo rõ rệt các mô hình còn lại trên cùng không
+        gian đặc trưng, việc phối trộn thêm các bộ dự đoán yếu hơn làm tăng
+        độ phức tạp mà không giảm thêm sai số khái quát hóa -- hoàn toàn
+        khớp với nhận định lý thuyết ở Bài 9.2~\cite{course_ml}.
+\end{enumerate}
+
+\section{Phân tích lỗi, tối ưu hóa và cải tiến mô hình}
+
+\subsection{Phân tích hạn chế của mô hình cơ sở (Logistic KT2)}
+
+Bảng~\ref{tab:error_profile} thống kê trung vị các đặc trưng tài chính của
+nhóm dự đoán sai FP và FN từ \texttt{Logistic KT2} trên tập Validation
+($N = 7.500$). Nhóm FP (503 hồ sơ duyệt nhầm) có điểm tín dụng trung vị
+$653{,}0$ và DTI thấp $0{,}190$ -- bề ngoài ``tốt'' hơn cả trung vị toàn tập
+($644{,}0$ và $0{,}265$) nên tổng điểm tuyến tính $\bar{\mathbf{x}}^T\mathbf{w}$
+vẫn đẩy xác suất vượt $0{,}50$ bất chấp các điểm nghẽn cục bộ. Ngược lại,
+nhóm FN (470 hồ sơ từ chối nhầm) có DTI cao hơn ($0{,}314$) nhưng lãi suất
+hợp lý ($14{,}55\%$). Kết hợp với đường cong học tập đi ngang gần như phẳng
+của Logistic ở Hình~\ref{fig:curves}(a), có đủ bằng chứng khẳng định mô hình
+tuyến tính bị \textit{thiên lệch cao} (underfitting ranh giới phi tuyến),
+không thể khắc phục chỉ bằng việc thu thập thêm mẫu dữ liệu.
+
+\begin{table}[H]
+  \caption{Hồ sơ dự đoán sai (FP và FN) của Logistic Regression trên Validation ($N = 7.500$)}
+  \label{tab:error_profile}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    \textbf{Nhóm hồ sơ} & \textbf{Số hồ sơ} & \textbf{Điểm tín dụng} & \textbf{DTI} & \textbf{Thu nhập (USD)} & \textbf{Lãi suất} \\
+    \midrule
+    \TableErrorProfileRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Tối ưu siêu tham số và độ nhạy mô hình}
+
+Nhóm dùng \texttt{GridSearchCV} (5-fold CV trên Train, tiêu chí ROC-AUC)
+khảo sát không gian 24 tổ hợp cho HGB: tốc độ học $\{0{,}05; 0{,}08; 0{,}12\}$,
+độ sâu $\{6; 8\}$, số vòng lặp $\{150; 200\}$ và điều chuẩn $L_2$ $\{0{,}0; 0{,}5\}$.
+Năm cấu hình dẫn đầu được ghi ở Bảng~\ref{tab:grid}; cấu hình tối ưu là
+\texttt{learning\_rate = \BestRate}, \texttt{max\_depth = \BestDepth},
+\texttt{max\_iter = \BestIter}, \texttt{l2\_regularization = \BestLTwo}.
+
+\begin{table}[H]
+  \caption{Năm cấu hình dẫn đầu của GridSearchCV (24 tổ hợp) trên tập Train}
+  \label{tab:grid}
+  \begin{tabular}{cccccc}
+    \toprule
+    \textbf{Hạng} & \textbf{Tốc độ học ($\nu$)} & \textbf{Độ sâu tối đa} & \textbf{Số vòng lặp} & \textbf{Phạt $L_2$} & \textbf{CV ROC-AUC ($\pm$ std)} \\
+    \midrule
+    \TableGridTopRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig06_learning_validation_curves.png}
+  \caption{Đường cong học tập (Logistic vs HGB tối ưu) và đường cong kiểm định siêu tham số HGB}
+  \label{fig:curves}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:curves}(a)--(b) cho thấy đường kiểm định
+của Logistic nhanh chóng bão hòa quanh $0{,}946$, còn HGB tiếp tục cải thiện
+ổn định tới $0{,}9834$ khi lượng dữ liệu huấn luyện mỗi fold tăng từ $2.800$
+lên $28.000$ mẫu. Hình~\ref{fig:curves}(c)--(d) xác nhận chọn $\nu = 0{,}08$
+đạt đỉnh CV ROC-AUC (tăng lên $0{,}16$ bắt đầu làm giảm CV do quá khớp),
+còn độ sâu $4$--$8$ cho CV ổn định trong khi Train AUC tăng mạnh khi mở rộng
+tới độ sâu $10$.
+
+\subsection{Nghiên cứu bóc tách (Ablation Study)}
+
+Bảng~\ref{tab:ablation} và Hình~\ref{fig:ablation} định lượng mức đóng góp
+của từng thay đổi độc lập trên cùng 5-fold CV.
+
+\begin{table}[H]
+  \caption{Nghiên cứu bóc tách (Ablation Study) theo 10 cặp đối chứng trên cùng 5-fold CV}
+  \label{tab:ablation}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r}
+    \toprule
+    \textbf{Bước thay đổi} & \textbf{AUC trước} & \textbf{AUC sau} & \textbf{$\Delta$ AUC} & \textbf{$\Delta$ Acc. (\%)} & \textbf{$\Delta$ F1} \\
+    \midrule
+    \TableAblationRows
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig05_ablation_study.png}
+  \caption{Mức tăng giảm ROC-AUC và Accuracy theo từng bước cải tiến trong nghiên cứu bóc tách}
+  \label{fig:ablation}
+\end{figure}
+
+\textit{Nhận xét:} Hai yếu tố tạo bước nhảy lớn nhất là chuyển từ mô hình
+tuyến tính sang phi tuyến (\texttt{MLP}: $+0{,}02674$ AUC; \texttt{CART}
+$\rightarrow$ \texttt{RF}: $+0{,}02779$ AUC) và chuyển từ Bagging sang
+Boosting (\texttt{RF} $\rightarrow$ \texttt{GradientBoosting}: $+0{,}01405$
+AUC). Đáng chú ý và trung thực về mặt khoa học: 5 đặc trưng thiết kế mới
+giúp mô hình tuyến tính cải thiện nhẹ ($+0{,}00094$ AUC, $+0{,}19$ điểm \%
+Accuracy), nhưng với \texttt{HGB} mặc định lại thay đổi rất nhỏ ($-0{,}00023$
+AUC) vì cây tăng cường đã tự học được phần lớn các tỷ lệ và tương tác trực
+tiếp từ 18 biến gốc; khi kết hợp thêm tối ưu siêu tham số (phạt $L_2 = 0{,}50$),
+\texttt{HGB + FE, tối ưu} vươn lên đứng đầu bảng (\FinalCVAUC) đồng thời
+giữ nguyên giá trị diễn giải trực quan của các chỉ số tổng hợp như
+\texttt{credit\_risk\_score} trong phân tích XAI.
+
+\subsection{Cải tiến hiệu chuẩn xác suất và tối ưu ngưỡng chi phí tín dụng}
+
+Để nâng cao tính ứng dụng thực tế vượt qua KT3, nhóm kiểm định chất lượng
+hiệu chuẩn xác suất (Bảng~\ref{tab:calib}) và tối ưu ngưỡng quyết định dưới
+hàm tổn thất bất đối xứng~\eqref{eq:brier_cost} trên tập Validation
+(Bảng~\ref{tab:cost_sens} và Hình~\ref{fig:calib_cost}).
+
+\begin{table}[H]
+  \caption{So sánh hiệu chuẩn xác suất của HGB tối ưu trên tập Validation ($N = 7.500$)}
+  \label{tab:calib}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Phương pháp} & \textbf{Val ROC-AUC} & \textbf{Brier Score} & \textbf{Log-Loss} \\
+    \midrule
+    \TableCalibrationRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \caption{Độ nhạy ngưỡng tối ưu $\tau^*$ theo tỷ lệ chi phí $c_{\text{FP}} : c_{\text{FN}}$ trên Validation}
+  \label{tab:cost_sens}
+  \begin{tabular}{cccccc}
+    \toprule
+    \textbf{Tỷ lệ $c_{\text{FP}}:c_{\text{FN}}$} & \textbf{Ngưỡng $\tau^*$} & \textbf{FP ($0{,}50 \rightarrow \tau^*$)} & \textbf{FN ($0{,}50 \rightarrow \tau^*$)} & \textbf{Chi phí ($0{,}50 \rightarrow \tau^*$)} & \textbf{Mức giảm} \\
+    \midrule
+    \TableCostSensitivityRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig08_calibration_and_cost.png}
+  \caption{Đường cong hiệu chuẩn xác suất (a) và tối ưu ngưỡng theo chi phí tín dụng 5:1 (b) trên Validation}
+  \label{fig:calib_cost}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:calib_cost}(a) và Bảng~\ref{tab:calib} cho
+thấy \texttt{HGB tối ưu (gốc)} đã được hiệu chuẩn rất tốt ngay từ đầu với
+Brier Score $= \CalRawBrier$ (thấp gần một nửa so với Logistic $0{,}0911$),
+nhờ trực tiếp tối ưu hàm mất mát cross-entropy nhị phân; hiệu chuẩn hậu kiểm
+Platt Sigmoid (\CalSigBrier) và Isotonic (\CalIsoBrier) chỉ cải thiện vi mô
+($\sim 0{,}0003$), nên giữ nguyên xác suất gốc của HGB là lựa chọn gọn và
+bảo toàn trực tiếp giải thích TreeSHAP. Nhờ xác suất hiệu chuẩn tốt, khi áp
+dụng tỷ lệ chi phí ngân hàng $c_{\text{FP}}:c_{\text{FN}} = 5:1$, ngưỡng tối
+ưu thực nghiệm trên Validation là $\tau^* = \OptTau$ -- khớp sát ngưỡng lý
+thuyết Bayes $\frac{5}{5+1} = 0{,}833$. Khi mang đúng ngưỡng $\tau^* = \OptTau$
+này kiểm chứng trên tập Test độc lập, số hồ sơ duyệt nhầm (FP) giảm mạnh từ
+\FinalTestFP\ xuống chỉ còn \textbf{\OptTestFP\ hồ sơ} (Specificity tăng từ
+\FinalTestSpec\ lên \textbf{\OptTestSpec}), kéo tổng chi phí sai lầm giảm từ
+\CostTestDefault\ xuống \CostTestOpt\ (tiết kiệm \textbf{\CostTestRedPct}
+tổn thất dự kiến, dù chấp nhận FN tăng lên \OptTestFN).
+
+\section{Khả năng tổng quát hóa trên tập Test và lựa chọn mô hình cuối}
+
+Bảng~\ref{tab:test_final} và Hình~\ref{fig:test_eval} báo cáo đánh giá độc
+lập một lần duy nhất trên $7.500$ hồ sơ tập Test cho các đại diện tiêu biểu
+của 5 họ thuật toán.
+
+\begin{table}[H]
+  \caption{Đánh giá tổng quát hóa độc lập trên tập Test ($N = 7.500$, ngưỡng $\tau = 0{,}50$)}
+  \label{tab:test_final}
+  \begin{tabular}{lccccccc}
+    \toprule
+    \textbf{Mô hình} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Acc.} & \textbf{F1-Macro} & \textbf{Spec.} & \textbf{FP} & \textbf{FN} \\
+    \midrule
+    \TableTestRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig07_test_roc_pr_cm.png}
+  \caption{Đường ROC, Precision--Recall và ma trận nhầm lẫn trên tập Test ($N = 7.500$)}
+  \label{fig:test_eval}
+\end{figure}
+
+\textit{Nhận xét:} Trên tập Test chưa từng tham gia huấn luyện,
+\textbf{\FinalModelName} đạt ROC-AUC \textbf{\FinalTestAUC}, PR-AUC
+\textbf{\FinalTestPR}, Accuracy \textbf{\FinalTestAcc}, F1-Macro
+\textbf{\FinalTestF1}, Specificity \textbf{\FinalTestSpec} và Brier Score
+\textbf{\FinalTestBrier} -- vượt xa tất cả KPI đã đề ra ở Bảng~\ref{tab:muctieu}.
+So với mô hình đối chứng \texttt{Logistic KT2} (ROC-AUC \BaseTestAUC,
+\BaseTestErrors\ lỗi), HGB tối ưu giảm được \textbf{\ErrorsReduced\ hồ sơ
+lỗi} (\ErrorsReducedPct), trong đó giảm đồng thời FP từ \BaseTestFP\ xuống
+\FinalTestFP\ và FN từ \BaseTestFN\ xuống \FinalTestFN. Chênh lệch tuyệt đối
+giữa CV (\FinalCVAUC) và Test (\FinalTestAUC) chỉ là \CVTestGap\ (độ lệch
+chuẩn 5 fold là \FinalCVStd), chứng minh khả năng tổng quát hóa ổn định và
+không bị quá khớp nặng dù khoảng cách Train--Test là \TrainTestGap.
+
+Bảng~\ref{tab:tradeoff} tổng hợp sự đánh đổi đa tiêu chí làm căn cứ lựa chọn
+mô hình cuối cùng. Nhóm chốt \textbf{cặp mô hình song hành}:
+\textbf{HistGradientBoosting tối ưu} làm mô hình dự đoán chính (hiệu năng
+cao nhất, tốc độ suy luận \FinalLatency\ ms/1.000 mẫu, hỗ trợ TreeSHAP chính
+xác tức thì) và \textbf{Logistic Regression} làm mô hình đối chứng minh bạch
+để kiểm chéo cơ chế diễn giải ở Mục~\ref{sec:xai}.
+
+\begin{table}[H]
+  \caption{Đánh đổi giữa độ chính xác, độ ổn định, tốc độ và khả năng diễn giải}
+  \label{tab:tradeoff}
+  \begin{tabularx}{\textwidth}{l c c c >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Mô hình} & \textbf{AUC CV} & \textbf{Std CV} & \textbf{ms/1.000 mẫu} & \textbf{Khả năng diễn giải} \\
+    \midrule
+    \TableTradeoffRows
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Phân tích khả năng diễn giải mô hình (XAI)}
+\label{sec:xai}
+
+\subsection{Diễn giải ở mức toàn cục: Permutation Importance, PDP/ICE và SHAP}
+
+\textbf{1) Độ quan trọng hoán vị (Permutation Importance).}
+Hình~\ref{fig:pi} đối chiếu mức sụt giảm ROC-AUC (10 lần hoán vị độc lập
+trên Validation) giữa \texttt{Logistic + FE} và \texttt{HGB tối ưu}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig09_permutation_importance.png}
+  \caption{So sánh Permutation Importance giữa Logistic Regression + FE và HistGradientBoosting tối ưu}
+  \label{fig:pi}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:pi} cho thấy một phát hiện rất đáng chú ý:
+trong \texttt{HGB tối ưu}, \TopOneHgbPI\ đứng đầu tuyệt đối ($\Delta\text{AUC} = \TopOneHgbPIVal$),
+theo sau là \texttt{debt\_to\_income\_ratio} ($0{,}1102$), biến thiết kế
+\texttt{credit\_risk\_score} ($0{,}0382$), \texttt{loan\_intent} ($0{,}0378$)
+và \texttt{credit\_history\_years} ($0{,}0262$). Ngược lại, trong
+\texttt{Logistic + FE}, \texttt{interest\_rate} ($0{,}1398$) và
+\texttt{product\_type} ($0{,}1146$) mới đứng đầu, còn \texttt{credit\_score}
+chỉ xếp hạng 9 ($0{,}0187$). Nguyên nhân sâu xa nằm ở cấu trúc phi tuyến bậc
+thang của điểm tín dụng (thể hiện rõ ở PDP/ICE bên dưới) kết hợp với tương
+quan âm giữa \texttt{credit\_score} và \texttt{interest\_rate} ($r = -0{,}49$),
+buộc mô hình tuyến tính phải ``mượn'' tín hiệu từ lãi suất và loại sản phẩm.
+
+\textbf{2) Biểu đồ phụ thuộc một phần (PDP) và Kỳ vọng cá nhân (ICE).}
+Hình~\ref{fig:pdp_ice} vẽ đồng thời 120 đường ICE cá nhân (màu xanh lam),
+đường PDP trung bình của HGB tối ưu (đường cam nét liền) và đường PDP của
+Logistic + FE (đường xanh lục nét đứt) cho bốn đặc trưng liên tục hàng đầu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig10_pdp_ice_comparison.png}
+  \caption{Đối chiếu biểu đồ PDP và 120 đường ICE giữa HistGradientBoosting tối ưu và Logistic + FE}
+  \label{fig:pdp_ice}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:pdp_ice} cung cấp bằng chứng trực quan rõ
+ràng nhất giải thích vì sao HGB vượt trội Logistic tới $+0{,}0394$ ROC-AUC:
+\begin{itemize}
+  \item Trên \texttt{credit\_score}, đường PDP của HGB có cấu trúc \textbf{bậc
+        thang sắc nét} tại đúng các mốc phân hạng FICO kinh điển ($600$,
+        $650$, $700$ và $750$ điểm), làm xác suất duyệt trung bình tăng từ
+        $0{,}23$ lên $0{,}81$; trong khi Logistic chỉ khớp được một đường
+        cong thoải, đánh giá thấp sự nhảy vọt ở mốc $600$ điểm.
+  \item Trên \texttt{debt\_to\_income\_ratio}, HGB giữ xác suất gần như đi
+        ngang ($0{,}66$) khi $\text{DTI} \le 0{,}36$, giảm bậc tại $0{,}43$
+        và $0{,}50$ rồi rơi thẳng về $0{,}00$ khi $\text{DTI} > 0{,}55$;
+        ngược lại Logistic giảm tuyến tính đều và vẫn gán xác suất duyệt
+        $\approx 0{,}20$ cho hồ sơ có DTI tới $0{,}65$.
+  \item Trên \texttt{credit\_risk\_score}, HGB phát hiện ``vách đá'' phủ
+        quyết tại ngưỡng $4{,}0$ (xác suất tụt mạnh từ $0{,}43$ xuống $0{,}12$).
+  \item Các đường \textbf{ICE cá nhân} phân tách thành hai luồng rõ rệt (nhiều
+        đường nằm bệt ở mức $0{,}0$ dù \texttt{credit\_score} tăng lên $750$
+        khi hồ sơ có nợ xấu hoặc DTI vượt ngưỡng), chứng minh tương tác phi
+        tuyến mạnh giữa các đặc trưng mà chỉ nhìn trung bình PDP sẽ bỏ sót.
+\end{itemize}
+
+\textbf{3) Phân tích SHAP toàn cục (Bar và Beeswarm).}
+Hình~\ref{fig:shap_global} thể hiện độ lớn trung bình $\operatorname{Mean}|\text{SHAP}|$
+và biểu đồ phân tán Beeswarm trên 2.000 hồ sơ Validation từ \texttt{TreeExplainer}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig11_shap_global_hgb.png}
+  \caption{Độ quan trọng Mean $|\text{SHAP}|$ (a) và biểu đồ phân tán Beeswarm (b) cho HGB tối ưu}
+  \label{fig:shap_global}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:shap_global} xác nhận cả \textbf{mức độ}
+lẫn \textbf{chiều hướng ảnh hưởng} hoàn toàn hợp lý với lý thuyết quản trị
+rủi ro tín dụng:
+\begin{itemize}
+  \item Ba đặc trưng chi phối lớn nhất là \TopOneHgbShap\
+        ($\operatorname{Mean}|\text{SHAP}| = \TopOneHgbShapVal$),
+        \TopTwoHgbShap\ (\TopTwoHgbShapVal) và \TopThreeHgbShap\ (\TopThreeHgbShapVal),
+        theo sát là \texttt{credit\_risk\_score} ($0{,}949$) và
+        \texttt{credit\_history\_years} ($0{,}918$).
+  \item Về chiều hướng trên biểu đồ Beeswarm: điểm tín dụng cao (chấm đỏ)
+        đẩy mạnh sang phải ($+2$ đến $+4{,}5$ log-odds), trong khi DTI cao
+        (đỏ) kéo cực mạnh sang trái tới $-9{,}5$ log-odds; \texttt{credit\_risk\_score}
+        và \texttt{defaults\_on\_file = 1} tạo cụm đỏ lệch hẳn về phía âm
+        ($-4$ đến $-6$ log-odds), đóng vai trò cơ chế phủ quyết rủi ro rõ rệt.
+\end{itemize}
+
+\subsection{Diễn giải ở mức cục bộ từng hồ sơ vay bằng SHAP}
+
+Để chứng minh khả năng giải trình cá nhân hóa (\textit{Right to Explanation}),
+nhóm trích xuất 4 hồ sơ thực tế trên tập Test đại diện đủ bốn ô của ma trận
+nhầm lẫn (TP, TN, FP, FN) và phân rã đóng góp cộng tính từ giá trị cơ sở
+$\phi_0 = \HgbBaseLogOdds$ log-odds (Bảng~\ref{tab:shap_local} và
+Hình~\ref{fig:shap_local}).
+
+\begin{table}[H]
+  \caption{Bốn hồ sơ điển hình trên tập Test được giải thích cục bộ bằng TreeSHAP}
+  \label{tab:shap_local}
+  \begin{tabularx}{\textwidth}{c l c c c c >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Loại} & \textbf{Mã KH} & \textbf{Thật/Dự đoán} & \textbf{$P(\text{Duyệt})$} & \textbf{FICO} & \textbf{DTI} & \textbf{Đặc trưng SHAP lớn nhất} \\
+    \midrule
+    \TableShapLocalRows
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig12_shap_local_cases.png}
+  \caption{Phân rã đóng góp SHAP cục bộ (Top-8 đặc trưng) cho 4 hồ sơ TP, TN, FP, FN trên tập Test}
+  \label{fig:shap_local}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:shap_local} minh họa giá trị thực tiễn của
+SHAP trong thẩm định và kiểm soát sai số:
+\begin{itemize}
+  \item \textbf{Hồ sơ TP (\CaseTPId, $P = \CaseTPProb$):} dù mục đích vay
+        \texttt{Debt Consolidation} kéo giảm mạnh ($-2{,}50$), nhưng lịch sử
+        tín dụng lâu năm ($24{,}8$ năm, $+1{,}38$), DTI an toàn ($0{,}278$,
+        $+1{,}26$), không có vi phạm (\texttt{credit\_risk\_score = 0}, $+0{,}98$)
+        và thâm niên làm việc $12{,}8$ năm ($+0{,}42$) đã bù đắp hoàn toàn,
+        đưa tổng log-odds lên $+3{,}12$.
+  \item \textbf{Hồ sơ TN (\CaseTNId, $P = \CaseTNProb$):} dù DTI thấp ($0{,}062$,
+        $+0{,}92$), nhưng lịch sử tín dụng quá mỏng ($0{,}7$ năm, $-1{,}66$),
+        khoản vay đề nghị vượt $1{,}33$ lần thu nhập năm ($-0{,}76$), điểm
+        FICO thấp ($605$, $-0{,}75$) và PTI cao ($0{,}444$, $-0{,}46$) đã đẩy
+        xác suất xuống $5{,}42\%$.
+  \item \textbf{Hồ sơ FP -- duyệt nhầm (\CaseFPId, nhãn thật 0, $P = \CaseFPProb$):}
+        SHAP chỉ rõ nguyên nhân mô hình bị đánh lừa: mục đích vay
+        \texttt{Education} ($+2{,}07$) và DTI thấp ($0{,}114$, $+1{,}02$) đã
+        lấn át cảnh báo rủi ro từ \texttt{credit\_risk\_score = 3,0} ($-1{,}35$),
+        lịch sử tín dụng ngắn ($3{,}6$ năm, $-0{,}71$) và FICO thấp ($606$, $-0{,}35$).
+        Đáng chú ý, nếu áp dụng ngưỡng tối ưu chi phí $\tau^* = \OptTau$, hồ
+        sơ FP này lập tức được chặn lại chính xác!
+  \item \textbf{Hồ sơ FN -- từ chối nhầm (\CaseFNId, nhãn thật 1, $P = \CaseFNProb$):}
+        hồ sơ có DTI tốt ($0{,}121$, $+0{,}84$) và mục đích \texttt{Personal}
+        ($+0{,}66$), nhưng bị trừ điểm nặng bởi \texttt{credit\_risk\_score = 3,0}
+        ($-1{,}56$) và lịch sử tín dụng chỉ $1{,}1$ năm ($-1{,}36$). Từ phân
+        rã này, ngân hàng có thể tư vấn rõ cho khách hàng lộ trình cải thiện
+        hồ sơ (duy trì trả đúng hạn để xóa điểm trễ hạn và tích lũy thêm thâm
+        niên tín dụng).
+\end{itemize}
+
+\subsection{So sánh mức độ nhất quán giữa các phương pháp diễn giải}
+
+Nhóm đo tương quan hạng Spearman $\rho$, Kendall $\tau$ và độ trùng lặp
+Top-$k$ trên cả 23 đặc trưng giữa 5 phương pháp diễn giải: trọng số chuẩn hóa
+\texttt{LR $|w|$}, \texttt{LR Perm. Imp.}, \texttt{LR Mean |SHAP|},
+\texttt{HGB Perm. Imp.} và \texttt{HGB Mean |SHAP|} (Bảng~\ref{tab:xai_rank}
+và Hình~\ref{fig:xai_cons}).
+
+\begin{table}[H]
+  \caption{Đối chiếu thứ hạng Top-10 đặc trưng của HGB SHAP qua 5 phương pháp diễn giải}
+  \label{tab:xai_rank}
+  \scriptsize
+  \begin{tabular}{lccccccc}
+    \toprule
+    \textbf{Đặc trưng} & \textbf{HGB SHAP} & \textbf{HGB PI} & \textbf{LR SHAP} & \textbf{LR PI} & \textbf{LR $|w|$} & \textbf{Mean $|$SHAP$|$} & \textbf{HGB PI} \\
+    \midrule
+    \TableXaiRankRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig13_xai_consistency.png}
+  \caption{Ma trận tương quan hạng Spearman (a) và đối chiếu tầm quan trọng chuẩn hóa Top-10 (b)}
+  \label{fig:xai_cons}
+\end{figure}
+
+\textit{Nhận xét:} Hình~\ref{fig:xai_cons} và Bảng~\ref{tab:xai_rank} làm
+nổi bật hai quy luật quan trọng về tính nhất quán XAI:
+\begin{enumerate}
+  \item \textbf{Nhất quán rất cao trong cùng một họ mô hình:} Bên trong
+        \texttt{HGB tối ưu}, Permutation Importance và Mean $|\text{SHAP}|$
+        đạt tương quan Spearman $\rho = \SpearmanHgbShapPI$ (Kendall $\tau = \KendallHgbShapPI$),
+        trùng khít \textbf{\TopFiveOverlapHgbShapPI/5 đặc trưng đứng đầu} và
+        \textbf{\TopTenOverlapHgbShapPI/10 đặc trưng Top-10}. Bên trong
+        \texttt{Logistic + FE}, sự đồng thuận còn cao hơn nữa:
+        $\rho(\text{LR PI}, \text{LR SHAP}) = \SpearmanLrShapPI$ và
+        $\rho(\text{LR }|w|, \text{LR SHAP}) = 0{,}9575$.
+  \item \textbf{Phân kỳ rõ rệt giữa mô hình tuyến tính và phi tuyến:}
+        Tương quan hạng giữa \texttt{LR Mean |SHAP|} và \texttt{HGB Mean |SHAP|}
+        chỉ đạt $\rho = \SpearmanLrShapHgbShap$ (và với \texttt{LR $|w|$} là
+        $\SpearmanLrWHgbShap$, chỉ trùng \TopFiveOverlapLrHgbShap/5 ở Top-5).
+        Sự phân kỳ này \textbf{không phải lỗi của công cụ XAI}, mà phản ánh
+        đúng bản chất toán học khác nhau của hai mô hình: Logistic phân bổ
+        trọng số lớn cho \texttt{interest\_rate} (\#2 SHAP) và
+        \texttt{defaults\_on\_file} (\#3) vì ranh giới siêu phẳng không tách
+        được các bậc ngưỡng sắc nét của \texttt{credit\_score} (\#10 ở LR
+        nhưng \#1 ở HGB). Do đó, khi diễn giải cho quyết định tín dụng, cần
+        luôn gắn kết giải thích với mô hình có độ khớp thực tế cao nhất và
+        kiểm chứng chéo bằng ít nhất hai công cụ độc lập (SHAP + PI/PDP).
+\end{enumerate}
+
+\section{Kiểm toán công bằng thuật toán (Fairness) và hiệu ứng biến đại diện}
+
+Để đáp ứng yêu cầu 4 của đề tài, nhóm kiểm toán tính công bằng trên toàn bộ
+$7.500$ hồ sơ tập Test theo hai thuộc tính nhạy cảm: \textbf{Độ tuổi}
+(\texttt{age}, chia 4 nhóm $18\text{--}25$, $26\text{--}35$, $36\text{--}50$,
+$>50$) và \textbf{Tình trạng nghề nghiệp} (\texttt{occupation\_status}).
+Đồng thời, nhóm thực hiện thí nghiệm đối chứng \textit{``Công bằng bằng cách
+làm ngơ''} (\textit{Fairness Through Unawareness}) bằng cách huấn luyện lại
+\texttt{HGB tối ưu} sau khi xóa bỏ hoàn toàn cột \texttt{age} và đặc trưng
+phái sinh \texttt{employment\_stability}. Kết quả được tổng hợp tại
+Bảng~\ref{tab:fair_age}, Bảng~\ref{tab:fair_occ} và Hình~\ref{fig:fairness}.
+
+\begin{table}[H]
+  \caption{Kiểm toán công bằng theo nhóm độ tuổi (\texttt{age}) trên tập Test ($N = 7.500$)}
+  \label{tab:fair_age}
+  \scriptsize
+  \begin{tabular}{lccccccc}
+    \toprule
+    \textbf{Nhóm tuổi} & \textbf{Số mẫu} & \textbf{Thực tế} & \textbf{LR duyệt} & \textbf{HGB đủ} & \textbf{HGB bỏ \texttt{age}} & \textbf{TPR (HGB)} & \textbf{FPR (HGB)} \\
+    \midrule
+    \TableFairnessAgeRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \caption{Kiểm toán công bằng theo tình trạng nghề nghiệp (\texttt{occupation\_status}) trên tập Test}
+  \label{tab:fair_occ}
+  \scriptsize
+  \begin{tabular}{lccccccc}
+    \toprule
+    \textbf{Nghề nghiệp} & \textbf{Số mẫu} & \textbf{Thực tế} & \textbf{LR duyệt} & \textbf{HGB duyệt} & \textbf{TPR (HGB)} & \textbf{FPR (HGB)} & \textbf{ROC-AUC} \\
+    \midrule
+    \TableFairnessOccRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig14_fairness_audit.png}
+  \caption{Kiểm toán công bằng theo độ tuổi, nghề nghiệp và minh chứng biến đại diện (Proxy Bias)}
+  \label{fig:fairness}
+\end{figure}
+
+\textit{Nhận xét và thảo luận chuyên sâu về vấn đề công bằng:}
+\begin{enumerate}
+  \item \textbf{Công bằng rất cao theo tình trạng nghề nghiệp:} Với
+        \texttt{occupation\_status} (Bảng~\ref{tab:fair_occ},
+        Hình~\ref{fig:fairness}(c)), HGB đạt $\operatorname{DIR} = \OccDirHgbFull$
+        (vượt xa ngưỡng an toàn $0{,}80$) và chênh lệch cơ hội
+        $\operatorname{EOD} = \OccEodHgbFull$ ($0{,}5\%$), cho thấy sinh viên,
+        lao động tự do và người đi làm hưởng lương được đối xử đồng đều khi
+        có cùng năng lực tài chính.
+  \item \textbf{Chênh lệch cấu trúc lớn theo độ tuổi (\texttt{age}):}
+        Trên Bảng~\ref{tab:fair_age}, tỷ lệ phê duyệt thực tế trong dữ liệu
+        tăng mạnh theo tuổi từ $32{,}35\%$ ($18\text{--}25$ tuổi) lên
+        $76{,}12\%$ ($>50$ tuổi). Mô hình \texttt{HGB đủ biến} đạt
+        $\operatorname{DIR} = \AgeDirHgbFull$ (thấp hơn ngưỡng $0{,}80$),
+        $\operatorname{DPD} = \AgeDpdHgbFull$ và $\operatorname{EOD} = \AgeEodHgbFull$.
+        So với \texttt{Logistic KT2} ($\operatorname{DIR} = \AgeDirLR$,
+        $\operatorname{EOD} = 0{,}139$, chênh lệch FPR lên tới $0{,}304$ vì
+        nhóm $>50$ tuổi bị duyệt nhầm tới $40{,}00\%$), HGB đã \textbf{giảm
+        gần 3 lần chênh lệch tỷ lệ lỗi FPR} (xuống còn \AgeFprGapHgbFull),
+        tức ít khuếch đại thiên vị lỗi hơn mô hình tuyến tính.
+  \item \textbf{Minh chứng thực nghiệm về hiệu ứng biến đại diện (Proxy Bias):}
+        Khi xóa bỏ hoàn toàn \texttt{age} và \texttt{employment\_stability}
+        khỏi đầu vào, ROC-AUC tập Test của HGB hầu như không đổi
+        (\NoAgeTestAUC, chênh \NoAgeAucDelta), nhưng \textbf{công bằng không
+        hề được cải thiện}: chỉ số DIR thậm chí giảm nhẹ từ \AgeDirHgbFull\
+        xuống \AgeDirHgbNoAge, còn chênh lệch cơ hội EOD tăng từ
+        \AgeEodHgbFull\ lên \AgeEodHgbNoAge\ (hai đường TPR/FPR ở
+        Hình~\ref{fig:fairness}(b) gần như trùng khít). Nguyên nhân được chứng
+        minh ở Hình~\ref{fig:fairness}(d): độ tuổi được mã hóa gián tiếp rất
+        mạnh trong các biến tài chính hợp lệ như \texttt{credit\_history\_years}
+        ($r = +\EdaAgeHistCorr$), \texttt{years\_employed} ($r = +\EdaAgeEmpCorr$)
+        và \texttt{credit\_score} ($r = +0{,}369$).
+  \item \textbf{Hàm ý quản trị rủi ro tín dụng:} Kết quả chứng minh rằng
+        ``làm ngơ trước thuộc tính nhạy cảm'' là giải pháp không hiệu quả
+        trong thực tế. Thay vào đó, tổ chức tài chính cần duy trì kiểm toán
+        định kỳ theo nhóm (DIR, EOD, FPR), phân biệt giữa chênh lệch do năng
+        lực tích lũy hợp pháp (lịch sử trả nợ) với định kiến phi lý, thiết kế
+        gói sản phẩm riêng cho nhóm khách hàng trẻ có lịch sử tín dụng mỏng
+        (\textit{thin-file}) và cân nhắc hiệu chỉnh ngưỡng quyết định theo
+        tiêu chí công bằng khi có yêu cầu pháp lý cụ thể.
+\end{enumerate}
+
+\section{Kết luận chương 3}
+
+Chương 3 đã báo cáo đầy đủ kết quả thực nghiệm tái lập trên \EdaTotal\ hồ
+sơ, từ kiểm chứng phép toán ma trận NumPy, so sánh 15 mô hình xuyên suốt 5
+họ thuật toán, tối ưu siêu tham số, nghiên cứu bóc tách, cải tiến hiệu chuẩn
+-- ngưỡng chi phí, đến phân tích XAI đa tầng (PI, PDP/ICE, SHAP toàn cục và
+cục bộ), đo độ nhất quán và kiểm toán công bằng kèm thí nghiệm biến đại diện.
+
+% =====================================================================
+%  KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% =====================================================================
+\unnumberedchapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\section*{1. Kết quả đạt được}
+Báo cáo đã hoàn thiện trọn vẹn đề tài ``\textit{\tendetai}'' đáp ứng đầy đủ
+cả 4 nhiệm vụ chuyên môn và bộ tiêu chí đánh giá Bài thi kết thúc -- Tuần 9:
+\begin{itemize}
+  \item \textbf{Khắc phục triệt để các tồn tại của 3 mốc kiểm tra trước:}
+        hợp nhất thành một quyển báo cáo chuẩn mẫu ICTU không còn đoạn hướng
+        dẫn giữ chỗ, thống nhất hoàn toàn ký hiệu hàm mất mát
+        $\mathcal{L}(\mathbf{w})$ và công thức toán học theo giáo trình học
+        phần, tự động hóa sinh toàn bộ 144 macro số liệu và 13 bảng từ JSON.
+  \item \textbf{Hiệu năng dự đoán và cải tiến vận hành:} mở rộng đối chiếu
+        15 mô hình (bổ sung kiểm chứng ma trận NumPy cho Logistic/MLP, mạng
+        nơ-ron MLP, AdaBoost và GradientBoosting chuẩn). Mô hình chọn cuối
+        \textbf{\FinalModelName} đạt ROC-AUC \textbf{\FinalTestAUC}, Accuracy
+        \textbf{\FinalTestAcc}, F1-Macro \textbf{\FinalTestF1} và Brier Score
+        \textbf{\FinalTestBrier} trên $7.500$ hồ sơ Test (giảm
+        \ErrorsReducedPct\ số lỗi so với Logistic KT2). Cải tiến tối ưu ngưỡng
+        chi phí $\tau^* = \OptTau$ giúp cắt giảm \textbf{\CostTestRedPct} tổn
+        thất tín dụng dự kiến ở tỷ lệ chi phí $5:1$.
+  \item \textbf{Minh bạch hóa (XAI) và kiểm toán công bằng:} thực hiện trọn
+        vẹn Permutation Importance, PDP/ICE, SHAP toàn cục và cục bộ cho 4
+        hồ sơ thật TP/TN/FP/FN; chứng minh độ nhất quán cao trong nội bộ HGB
+        ($\rho = \SpearmanHgbShapPI$) nhưng phân kỳ với Logistic
+        ($\rho = \SpearmanLrShapHgbShap$) do cấu trúc bậc thang phi tuyến;
+        kiểm toán công bằng theo \texttt{age} và \texttt{occupation\_status}
+        kèm bằng chứng thực nghiệm về hiệu ứng biến đại diện (\textit{proxy bias}).
+  \item \textbf{Khả năng chạy lại và trình diễn thực tế:} đóng gói kho mã
+        nguồn hoàn chỉnh có \texttt{README.md}, \texttt{requirements.txt}, 5
+        notebook chạy sạch từ đầu đến cuối và ứng dụng demo tương tác
+        Streamlit (\texttt{app.py}) phục vụ bảo vệ trực tiếp.
+\end{itemize}
+
+\section*{2. Hạn chế}
+\begin{itemize}
+  \item \textbf{Đặc thù dữ liệu mô phỏng:} \texttt{Loan\_approval\_data\_2025.csv}
+        là bộ dữ liệu mô phỏng bối cảnh tín dụng Bắc Mỹ với các ngưỡng cắt
+        khá sắc nét và không chứa giá trị thiếu; khi áp dụng vào dữ liệu
+        ngân hàng thực tế tại Việt Nam cần kiểm định lại phân phối, xử lý dữ
+        liệu khuyết và trượt phân phối theo thời gian (\textit{concept drift}).
+  \item \textbf{Ý nghĩa nhãn mục tiêu:} nhãn \texttt{loan\_status} phản ánh
+        quyết định phê duyệt lịch sử chứ chưa phản ánh trực tiếp tỷ lệ vỡ nợ
+        thực tế sau 12--24 tháng giải ngân.
+  \item \textbf{Phạm vi kiểm toán công bằng:} tập dữ liệu hiện có không chứa
+        thuộc tính giới tính hay khu vực địa lý, nên kiểm toán mới tập trung
+        vào độ tuổi (\texttt{age}) và tình trạng nghề nghiệp
+        (\texttt{occupation\_status}).
+\end{itemize}
+
+\section*{3. Hướng phát triển}
+\begin{itemize}
+  \item Kiểm chứng khả năng tổng quát hóa chéo trên bộ dữ liệu tín dụng thực
+        tế có theo dõi vỡ nợ sau giải ngân (như German Credit UCI hoặc dữ
+        liệu tín dụng nội bộ ngân hàng) kết hợp đánh giá theo trục thời gian
+        (\texttt{TimeSeriesSplit}).
+  \item Bổ sung cơ chế gợi ý phản thực tế (\textit{Counterfactual Explanations})
+        trong ứng dụng demo để tự động tính toán thay đổi nhỏ nhất (về DTI,
+        số tiền vay hoặc kỳ hạn) giúp hồ sơ bị từ chối đạt điều kiện phê duyệt.
+  \item Tích hợp thuật toán hậu xử lý giảm thiên vị (như tối ưu ngưỡng có
+        ràng buộc \textit{Equalized Odds} theo nhóm tuổi) gắn với khung pháp
+        lý bảo vệ người tiêu dùng tài chính.
+\end{itemize}
+
+% =====================================================================
+%  TÀI LIỆU THAM KHẢO
+%  Quy ước ICTU: tiếng Việt trước, tiếng Anh sau; xếp theo ABC của tên
+%  (tiếng Việt) hoặc họ (tiếng nước ngoài) tác giả.
+% =====================================================================
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{course_ml}
+Bộ môn Khoa học Máy tính -- Khoa Công nghệ Thông tin, Trường Đại học Công
+nghệ Thông tin và Truyền thông (2026), \textit{Bài giảng và Giáo trình Học
+phần Học máy (Bài 1 -- Bài 9)}, Thái Nguyên.
+
+\bibitem{breiman1984}
+L.~Breiman, J.~H.~Friedman, R.~A.~Olshen, C.~J.~Stone (1984),
+\textit{Classification and Regression Trees}, Wadsworth, Belmont, CA.
+
+\bibitem{breiman2001}
+L.~Breiman (2001), ``Random forests'', \textit{Machine Learning}, vol.~45,
+no.~1, pp.~5--32.
+
+\bibitem{cox1958}
+D.~R.~Cox (1958), ``The regression analysis of binary sequences'',
+\textit{Journal of the Royal Statistical Society: Series B (Methodological)},
+vol.~20, no.~2, pp.~215--242.
+
+\bibitem{feldman2015}
+M.~Feldman, S.~A.~Friedler, J.~Moeller, C.~Scheidegger, S.~Venkatasubramanian
+(2015), ``Certifying and removing disparate impact'', in \textit{Proceedings
+of the 21st ACM SIGKDD International Conference on Knowledge Discovery and
+Data Mining}, pp.~259--268.
+
+\bibitem{freund1997}
+Y.~Freund, R.~E.~Schapire (1997), ``A decision-theoretic generalization of
+on-line learning and an application to boosting'', \textit{Journal of
+Computer and System Sciences}, vol.~55, no.~1, pp.~119--139.
+
+\bibitem{friedman2001}
+J.~H.~Friedman (2001), ``Greedy function approximation: A gradient boosting
+machine'', \textit{The Annals of Statistics}, vol.~29, no.~5, pp.~1189--1232.
+
+\bibitem{goldstein2015}
+A.~Goldstein, A.~Kapelner, J.~Bleich, E.~Pitkin (2015), ``Peeking inside
+the black box: Visualizing statistical learning with plots of individual
+conditional expectation'', \textit{Journal of Computational and Graphical
+Statistics}, vol.~24, no.~1, pp.~44--65.
+
+\bibitem{hardt2016}
+M.~Hardt, E.~Price, N.~Srebro (2016), ``Equality of opportunity in supervised
+learning'', in \textit{Advances in Neural Information Processing Systems
+(NeurIPS)}, vol.~29, pp.~3315--3323.
+
+\bibitem{lundberg2017}
+S.~M.~Lundberg, S.-I.~Lee (2017), ``A unified approach to interpreting model
+predictions'', in \textit{Advances in Neural Information Processing Systems
+(NeurIPS)}, vol.~30, pp.~4765--4774.
+
+\bibitem{lundberg2020}
+S.~M.~Lundberg, G.~Erion, H.~Chen \textit{et al.} (2020), ``From local
+explanations to global understanding with explainable AI for trees'',
+\textit{Nature Machine Intelligence}, vol.~2, no.~1, pp.~56--67.
+
+\bibitem{molnar2022}
+C.~Molnar (2022), \textit{Interpretable Machine Learning: A Guide for Making
+Black Box Models Explainable}, 2nd ed., \url{https://christophm.github.io/interpretable-ml-book/}.
+
+\bibitem{kaggle2025}
+Parth Patel2130 (2025), \textit{Realistic Loan Approval Dataset | US \& Canada},
+Kaggle, tệp \texttt{Loan\_approval\_data\_2025.csv}, giấy phép CC BY-NC 4.0,
+\url{https://www.kaggle.com/datasets/parthpatel2130/realistic-loan-approval-dataset-us-and-canada}.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa, G.~Varoquaux, A.~Gramfort \textit{et al.} (2011),
+``Scikit-learn: Machine learning in Python'', \textit{Journal of Machine
+Learning Research}, vol.~12, pp.~2825--2830.
+
+\bibitem{rosenblatt1958}
+F.~Rosenblatt (1958), ``The perceptron: A probabilistic model for information
+storage and organization in the brain'', \textit{Psychological Review},
+vol.~65, no.~6, pp.~386--408.
+
+\bibitem{wolpert1992}
+D.~H.~Wolpert (1992), ``Stacked generalization'', \textit{Neural Networks},
+vol.~5, no.~2, pp.~241--259.
+
+\end{thebibliography}
+
+% =====================================================================
+%  PHỤ LỤC
+% =====================================================================
+\appendix
+\renewcommand{\bmchapname}{Phụ lục}
+\addtocontents{toc}{\protect\renewcommand{\protect\tocchapname}{\appendixname}}
+
+\chapter{Hướng dẫn cài đặt, chạy lại thực nghiệm và trình diễn demo}
+\label{pl:huongdan}
+
+\section{Yêu cầu môi trường và cấu trúc kho mã nguồn}
+\begin{itemize}
+  \item \textbf{Môi trường kiểm chứng:} Python \EnvPython\ (khuyến nghị Python $\ge 3{,}10$),
+        các thư viện và phiên bản tối thiểu được khai báo đầy đủ trong tệp
+        \texttt{requirements.txt} ở thư mục gốc dự án.
+  \item \textbf{Kho mã nguồn GitHub:} \url{https://github.com/luongchiconghash/HocMay}.
+  \item \textbf{Cấu trúc thư mục chính của Bài thi kết thúc (\texttt{BaiThiKetThuc/}):}
+        \begin{itemize}
+          \item \texttt{data/Loan\_approval\_data\_2025.csv}: dữ liệu gốc 50.000 hồ sơ.
+          \item \texttt{code/workflow\_final.py}: mô-đun chia tập 70/15/15, cài đặt ma trận NumPy (Logistic GD, MLP backprop), thiết kế 5 đặc trưng và 15 pipeline.
+          \item \texttt{code/run\_experiments\_final.py}: tái lập toàn bộ 5-fold CV, GridSearchCV, hiệu chuẩn, tối ưu ngưỡng chi phí và đánh giá Test.
+          \item \texttt{code/run\_xai\_fairness.py}: tái lập Permutation Importance, PDP/ICE, SHAP toàn cục/cục bộ, kiểm định nhất quán, kiểm toán công bằng và xuất 14 biểu đồ vào \texttt{images/}.
+          \item \texttt{code/generate\_report\_macros.py} và \texttt{code/check\_report.py}: tự động sinh \texttt{results.tex} và kiểm tra toàn vẹn tệp báo cáo LaTeX.
+          \item \texttt{code/01\_*.ipynb} -- \texttt{05\_*.ipynb}: 5 sổ tay Jupyter đã thực thi sạch từ đầu đến cuối.
+          \item \texttt{code/app.py}: ứng dụng web demo tương tác bằng Streamlit.
+          \item \texttt{models/}: các pipeline đã huấn luyện (\texttt{.joblib}) và hai tệp JSON kết quả.
+          \item \texttt{Nhom13\_bao\_cao\_cuoi\_ky/}: mã nguồn LaTeX báo cáo cuối kỳ (\texttt{Nhom13\_bao\_cao\_cuoi\_ky.tex}, \texttt{results.tex}, \texttt{logo.png}).
+        \end{itemize}
+\end{itemize}
+
+\section{Các bước tái lập thực nghiệm và chạy demo bảo vệ}
+
+Từ cửa sổ dòng lệnh tại thư mục gốc của kho mã nguồn sau khi tải về từ GitHub,
+thực thi tuần tự các lệnh trong Đoạn mã~\ref{lst:run_all}:
+
+\needspace{12\baselineskip}
+\begin{lstlisting}[language=bash,numbers=none,caption={Cài đặt thư viện, tái lập toàn bộ kết quả và khởi chạy ứng dụng demo Streamlit},label={lst:run_all}]
+# 1. Tai kho ma nguon va cai dat thu vien
+git clone https://github.com/luongchiconghash/HocMay.git
+cd HocMay
+pip install -r requirements.txt
+
+# 2. Tai lap toan bo 15 mo hinh, toi uu sieu tham so, hieu chuan va danh gia Test
+python BaiThiKetThuc/code/run_experiments_final.py --jobs 4
+
+# 3. Tai lap phan tich XAI (PI, PDP/ICE, SHAP), Fairness va 14 bieu do PNG
+python BaiThiKetThuc/code/run_xai_fairness.py
+
+# 4. Cap nhat macro so lieu LaTeX va chay lai bo 5 notebook
+python BaiThiKetThuc/code/generate_report_macros.py
+python BaiThiKetThuc/code/generate_notebooks_final.py
+
+# 5. Khoi chay ung dung demo truc tiep tren trinh duyet (buoi bao ve)
+streamlit run BaiThiKetThuc/code/app.py
+\end{lstlisting}
+
+Để biên dịch báo cáo LaTeX ra PDF trên Overleaf: tải lên tệp
+\texttt{Nhom13\_bao\_cao\_cuoi\_ky.tex}, \texttt{results.tex},
+\texttt{logo.png} và toàn bộ 14 ảnh trong \texttt{BaiThiKetThuc/images/}
+(đặt trong thư mục con \texttt{images/} cùng cấp tệp \texttt{.tex}), sau đó
+chọn \texttt{Menu $\rightarrow$ Compiler $\rightarrow$ XeLaTeX} và biên dịch.
+
+\chapter{Nhật ký đóng góp của các thành viên (Tuần 1 -- Tuần 9)}
+\label{pl:nhatky}
+
+Bảng~\ref{tab:nhatky} tổng hợp nhật ký công việc xuyên suốt 9 tuần của hai
+thành viên \nhom, đồng bộ với lịch sử commit trên kho GitHub của nhóm.
+
+\begin{table}[H]
+  \caption{Nhật ký công việc và đóng góp theo từng tuần của Nhóm 13}
+  \label{tab:nhatky}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.2cm} >{\centering\arraybackslash}p{2.3cm} p{2.8cm} X}
+    \toprule
+    \textbf{Tuần} & \textbf{Giai đoạn} & \textbf{Thành viên} & \textbf{Công việc và sản phẩm chính} \\
+    \midrule
+    1--2 & Khởi động \& dữ liệu & \svAten, \svBten & Nhận đề tài, lựa chọn bộ dữ liệu \texttt{Loan\_approval\_data\_2025.csv} (50.000 mẫu), phát biểu bài toán và lập từ điển dữ liệu 20 cột. \\
+    3--4 & Kiểm tra 1 & \svAten & Viết notebook EDA (\texttt{01}--\texttt{02}), thống kê mô tả, vẽ biểu đồ phân bố, kiểm định giá trị khuyết, bản ghi trùng và ngoại lai IQR. \\
+    4 & Kiểm tra 1 & \svBten & Xây dựng notebook tiền xử lý (\texttt{03}--\texttt{04}), hoàn thiện báo cáo KT1 (\texttt{Kiemtra1/}). \\
+    5 & Kiểm tra 2 & \svAten & Thiết lập phân hoạch tầng 70/15/15 cố định \texttt{seed=42}, đóng gói \texttt{ColumnTransformer} + \texttt{Pipeline} chống rò rỉ dữ liệu, chạy 5-fold CV cho 5 mô hình tuyến tính. \\
+    6 & Kiểm tra 2 & \svBten & Đánh giá Test độc lập, phân tích lỗi FP/FN, trích xuất trọng số $\mathbf{w}$, hoàn thiện \texttt{run\_experiments.py} và báo cáo KT2 (\texttt{Kiemtra2/}). \\
+    7 & Kiểm tra 3 & \svBten & Thiết kế 5 đặc trưng tài chính mới, thử nghiệm CART, SVM tuyến tính, Random Forest, HistGradientBoosting và Stacking; tối ưu 24 cấu hình GridSearchCV. \\
+    8 & Kiểm tra 3 & \svAten, \svBten & Thực hiện Ablation Study, vẽ đường cong học tập/kiểm định, Permutation Importance, tự động sinh \texttt{results.tex} và hoàn thiện báo cáo KT3 (\texttt{Kiemtra3/}). \\
+    9 & Bài thi kết thúc & \svAten & Cài đặt kiểm chứng phép toán ma trận NumPy (Logistic GD, MLP backprop), thực hiện phân tích PDP/ICE, kiểm toán công bằng (Fairness \& Proxy Bias theo \texttt{age}, nghề nghiệp), biên soạn Chương 1--2 và Mục 3.1--3.5, 3.10. \\
+    9 & Bài thi kết thúc & \svBten & Mở rộng 15 mô hình (bổ sung MLP, AdaBoost, GBDT chuẩn), hiệu chuẩn xác suất và tối ưu ngưỡng chi phí $\tau^*$, tính SHAP toàn cục/cục bộ và nhất quán XAI, xây dựng ứng dụng demo Streamlit (\texttt{app.py}), bộ 5 notebook tái lập, biên soạn Mục 3.6--3.9, Kết luận, Phụ lục và đẩy hoàn thiện lên GitHub. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\end{document}
