@@ -1,0 +1,27 @@
+﻿column,beta
+num__age,0.0028003016387292004
+num__years_employed,0.36895566047563577
+num__annual_income,-1.5609800267742056
+num__credit_score,0.7455384854189652
+num__credit_history_years,0.7147035400054488
+num__savings_assets,0.33899556508746553
+num__current_debt,2.812490556112151
+num__defaults_on_file,-3.2224034770618437
+num__delinquencies_last_2yrs,-0.8415424426218386
+num__derogatory_marks,-0.5383044115474933
+num__loan_amount,-0.4190391312184738
+num__interest_rate,-2.3955426482861
+num__debt_to_income_ratio,-3.836097989107902
+num__loan_to_income_ratio,-0.6842314783875121
+cat__occupation_status_Employed,-0.2930779402937321
+cat__occupation_status_Self-Employed,-0.20177918911963885
+cat__occupation_status_Student,-0.11033497584076205
+cat__product_type_Credit Card,3.2700173708936178
+cat__product_type_Line of Credit,-2.626727351591266
+cat__product_type_Personal Loan,-1.2484821245565012
+cat__loan_intent_Business,-1.079311742613756
+cat__loan_intent_Debt Consolidation,-2.020338587865225
+cat__loan_intent_Education,1.786729519500498
+cat__loan_intent_Home Improvement,-0.11607603394667458
+cat__loan_intent_Medical,-0.08447619084426967
+cat__loan_intent_Personal,0.9082809305152779
