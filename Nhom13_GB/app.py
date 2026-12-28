@@ -17,7 +17,7 @@ tau=st.sidebar.slider('Ngưỡng duyệt',.01,.99,.50,.01)
 st.sidebar.write('Validation chọn 0,77 nếu mỗi FP bị phạt 5 điểm và mỗi FN bị phạt 1 điểm.')
 examples=['CUST126834','CUST143012','CUST133839','CUST109265','CUST115083']
 cid=st.sidebar.selectbox('Mã hồ sơ Test',examples+sorted(set(x.index)-set(examples)))
-sample,overall,models,plots=st.tabs(['Hồ sơ và SHAP','Ngưỡng và công bằng','So sánh mô hình','Biểu đồ'])
+sample,overall,models,plots=st.tabs(['Hồ sơ và SHAP','Ngưỡng và công bằng','So sánh mô hình','Giải thích toàn cục'])
 with sample:
     left,right=st.columns([1,2])
     d=x.loc[[cid]].copy()
@@ -75,10 +75,18 @@ with overall:
         st.write(f"DIR {s['DIR']:.3f} • DPD {s['DPD']:.3f} • EOD {s['EOD']:.3f}")
 with models:
     r=pd.read_csv(RES/'metrics.csv')
-    st.write('Trung bình ba phần trên Train')
-    st.dataframe(r.query("split=='CV'").groupby('model')[['AUC','Acc','Macro']].mean().sort_values('AUC',ascending=False))
-    st.write('Test tại ngưỡng mặc định, SVM dùng điểm quyết định tại 0')
-    st.dataframe(r.query("split=='Test'").sort_values('AUC',ascending=False),hide_index=True)
+    mode=st.radio('Bảng kết quả',['Kết quả chính','Toàn bộ Test','CV trên Train'],horizontal=True)
+    if mode=='CV trên Train':
+        st.caption('Trung bình trên 3 phần phân tầng của Train')
+        st.dataframe(r.query("split=='CV'").groupby('model')[['AUC','Acc','Macro']].mean().sort_values('AUC',ascending=False))
+    else:
+        results=r.query("split=='Test'").copy()
+        if mode=='Kết quả chính':
+            results=results[results.model.isin(['GB','HGB-FE','GB-base','LR','LR-plus'])]
+        results['Tổng lỗi']=results.FP+results.FN
+        st.caption('Ngưỡng cố định 0,50 cho xác suất. SVM dùng điểm quyết định tại 0.')
+        st.dataframe(results[['model','AUC','Acc','Macro','FP','FN','Tổng lỗi']].sort_values('AUC',ascending=False),hide_index=True)
 with plots:
-    st.image(str(FIG/st.selectbox('Hình theo thứ tự trong chương dữ liệu và thực nghiệm',[f.name for f in sorted(FIG.glob('*.png'))])))
-
+    charts={'PI và SHAP của GB':6,'PDP và ICE':8,'Điểm tín dụng và DTI':10,'Chiều tác động SHAP':11}
+    choice=st.radio('Biểu đồ',list(charts),horizontal=True)
+    st.image(str(FIG/f'{charts[choice]:02}.png'))

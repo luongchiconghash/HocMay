@@ -1,44 +1,38 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hồ sơ vay · Học máy | Nhóm 13</title>
 <style>
 :root{--ink:#112e3e;--teal:#007761;--green:#097966;--neg:#bc492b;--dim:#506675;--line:#d8e1e5;--bg:#f0f4f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}header{background:#102e40;color:white}header>div,.wrap{max-width:1380px;margin:auto;padding:0 3.2%}.row,.between,nav,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}.symbol{display:grid;place-items:center;width:36px;height:36px;color:#0b3540;background:#82e1c7;border-radius:10px}.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:var(--teal)}header .between{padding:16px 0}header small{color:#c8dbe8}nav{gap:26px;flex-wrap:nowrap;overflow:auto}button,input,select{font:inherit;color:inherit;border:1px solid #cbd7dd;border-radius:8px;background:white;padding:8px 12px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--teal);background:#f0fffa}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none!important;color:#c0d5dd;padding:10px 1px 13px;white-space:nowrap}nav .on{color:white;border-color:#79e1c7}button.on:not(nav button),.primary{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover{background:#005e50}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.75px;line-height:1.24}h2{font-size:20px;letter-spacing:-.35px}h3{font-size:16px}small,.muted,footer{font-size:14px;color:var(--dim)}.title{margin:22px 0 18px}.title h1{margin:3px 0}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 2px 5px #132f4110;min-width:0}.grid{display:grid;gap:18px;align-items:start;grid-template-columns:minmax(312px, .85fr) 1.95fr}.stack{display:grid;gap:16px;min-width:0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}.field{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.field input,.field select{width:100%;padding:7px 9px;font-weight:500}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.field.wide{grid-column:1/-1}.form{margin:12px 0}.form input{flex:1;width:120px;text-transform:uppercase}.buttons{gap:6px}.buttons button{padding:5px 11px;font-size:14px}.rule{border-top:1px solid var(--line);margin:14px 0}details summary{cursor:pointer;color:var(--teal);font-weight:600}details p{margin:10px 0}input[type=range]{padding:0;width:100%;accent-color:var(--teal);cursor:pointer}.score{background:#113a49;color:#fff;border:none;padding:18px 22px}.score small,.score .muted{color:#c2dce0}.number{font-size:38px;letter-spacing:-1px;line-height:1.2;font-weight:700}.score .number{color:#81e5ce}.score .verdict{font-size:25px;font-weight:650}.metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin:0 0 16px;align-items:center}.score .metrics>div+div{border-left:1px solid #ffffff36;padding-left:20px}.track{height:9px;border-radius:9px;background:#ffffff33;position:relative;margin:13px 2px}.track b{display:block;background:#79dbc5;height:100%;border-radius:10px}.track i{position:absolute;top:-6px;height:21px;border-left:3px solid #ffca77}.tag{display:inline-block;font-size:13px;font-weight:650;color:#075b51;background:#e4f5ef;border-radius:7px;padding:4px 9px}.tag.red{color:#a03720;background:#ffede7}.callout{background:#eef6f8;padding:13px 15px;border-radius:10px;margin-top:14px;color:#243f52}.chartrow{display:grid;align-items:center;grid-template-columns:minmax(155px,1fr) minmax(45px,.46fr) minmax(120px,1.55fr) 64px;gap:8px;font-size:14px;min-height:32px}.chartrow+.chartrow{border-top:1px solid #edf2f5}.chartrow .muted{font-size:13px;overflow-wrap:anywhere}.bar{position:relative;height:16px;background:linear-gradient(90deg,transparent 49.8%,#9aadb8 49.8%,#9aadb8 50.2%,transparent 50.2%)}.bar b{display:block;height:13px;position:absolute;top:1px;border-radius:3px}.pos{color:var(--green)}.neg{color:var(--neg)}.shap{margin:13px 0 9px}.end{text-align:right}.keys{font-size:13px;font-weight:650}.mt{margin-top:15px}footer{padding:18px 0 26px}[hidden],dialog:not([open]){display:none}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #e0e7eb;padding:9px 10px}td:first-child,th:first-child{text-align:left}th{background:#f1f6f8;color:var(--dim)}tr.best{font-weight:700;color:#006552;background:#ebfaf4}tbody tr:hover{background:#ebfaf4}.gallery{display:grid;grid-template-columns:255px 1fr;gap:18px}.gallery button{text-align:left;font-size:14px}.gallery .stack{gap:6px}.gallery img{width:100%;max-height:63vh;object-fit:contain;cursor:zoom-in}dialog{max-width:96vw;width:96vw;height:96vh;max-height:96vh;border:0;border-radius:12px}dialog::backdrop{background:#081b2ae0}dialog img{width:100%;height:calc(100% - 48px);object-fit:contain}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.matrix div{padding:12px;background:#e5f5ed;border-radius:10px}.matrix .bad{background:#fceee9}.matrix b{display:block;font-size:25px}.center{max-width:890px;margin:12px auto}.answer{border-left:4px solid var(--teal);background:#edf8f6;margin:16px 0;padding:18px;line-height:1.7;font-size:17px}.feedback{color:#b83d22;font-weight:600;font-size:14px}#quiz h2{font-size:24px;margin:22px 0}#quiz{padding:32px}.smallnote{font-size:13px;color:var(--dim)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7bdfba;margin-right:6px}#tau{max-width:240px;min-width:110px;flex:1}#tshow{font-size:20px;color:var(--teal)}.sub{margin:8px 0 15px;color:var(--dim)}#err:empty{display:none}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #409ece;outline-offset:2px}.choice{max-width:100%}.pill{border-radius:100px;padding:6px 12px;background:#ffffff12;font-size:13px}.tabhead{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}header{background:#102e40;color:white}header>div,.wrap{max-width:1380px;margin:auto;padding:0 3.2%}.row,.between,nav,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}.symbol{display:grid;place-items:center;width:36px;height:36px;color:#0b3540;background:#82e1c7;border-radius:10px}.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:var(--teal)}header .between{padding:16px 0}header small{color:#c8dbe8}nav{gap:26px;flex-wrap:nowrap;overflow:auto}button,input,select{font:inherit;color:inherit;border:1px solid #cbd7dd;border-radius:8px;background:white;padding:8px 12px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--teal);background:#f0fffa}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none!important;color:#c0d5dd;padding:10px 1px 13px;white-space:nowrap}nav .on{color:white;border-color:#79e1c7}button.on:not(nav button),.primary{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover{background:#005e50}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.75px;line-height:1.24}h2{font-size:20px;letter-spacing:-.35px}h3{font-size:16px}small,.muted,footer{font-size:14px;color:var(--dim)}.title{margin:22px 0 18px}.title h1{margin:3px 0}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 2px 5px #132f4110;min-width:0}.grid{display:grid;gap:18px;align-items:start;grid-template-columns:minmax(312px, .85fr) 1.95fr}.stack{display:grid;gap:16px;min-width:0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}.field{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.field input,.field select{width:100%;padding:7px 9px;font-weight:500}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.field.wide{grid-column:1/-1}.form{margin:12px 0}.form input{flex:1;width:120px;text-transform:uppercase}.buttons{gap:6px}.buttons button{padding:5px 11px;font-size:14px}.rule{border-top:1px solid var(--line);margin:14px 0}details summary{cursor:pointer;color:var(--teal);font-weight:600}details p{margin:10px 0}input[type=range]{padding:0;width:100%;accent-color:var(--teal);cursor:pointer}.score{background:#113a49;color:#fff;border:none;padding:18px 22px}.score small,.score .muted{color:#c2dce0}.number{font-size:38px;letter-spacing:-1px;line-height:1.2;font-weight:700}.score .number{color:#81e5ce}.score .verdict{font-size:25px;font-weight:650}.metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin:0 0 16px;align-items:center}.score .metrics>div+div{border-left:1px solid #ffffff36;padding-left:20px}.track{height:9px;border-radius:9px;background:#ffffff33;position:relative;margin:13px 2px}.track b{display:block;background:#79dbc5;height:100%;border-radius:10px}.track i{position:absolute;top:-6px;height:21px;border-left:3px solid #ffca77}.tag{display:inline-block;font-size:13px;font-weight:650;color:#075b51;background:#e4f5ef;border-radius:7px;padding:4px 9px}.tag.red{color:#a03720;background:#ffede7}.callout{background:#eef6f8;padding:13px 15px;border-radius:10px;margin-top:14px;color:#243f52}.chartrow{display:grid;align-items:center;grid-template-columns:minmax(155px,1fr) minmax(45px,.46fr) minmax(120px,1.55fr) 64px;gap:8px;font-size:14px;min-height:32px}.chartrow+.chartrow{border-top:1px solid #edf2f5}.chartrow .muted{font-size:13px;overflow-wrap:anywhere}.bar{position:relative;height:16px;background:linear-gradient(90deg,transparent 49.8%,#9aadb8 49.8%,#9aadb8 50.2%,transparent 50.2%)}.bar b{display:block;height:13px;position:absolute;top:1px;border-radius:3px}.pos{color:var(--green)}.neg{color:var(--neg)}.shap{margin:13px 0 9px}.end{text-align:right}.keys{font-size:13px;font-weight:650}.mt{margin-top:15px}footer{padding:18px 0 26px}[hidden],dialog:not([open]){display:none}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #e0e7eb;padding:9px 10px}td:first-child,th:first-child{text-align:left}th{background:#f1f6f8;color:var(--dim)}tr.best{font-weight:700;color:#006552;background:#ebfaf4}tbody tr:hover{background:#ebfaf4}.gallery{display:grid;grid-template-columns:255px 1fr;gap:18px}.gallery button{text-align:left;font-size:14px}.gallery .stack{gap:6px}.gallery img{width:100%;max-height:63vh;object-fit:contain;cursor:zoom-in}dialog{max-width:96vw;width:96vw;height:96vh;max-height:96vh;border:0;border-radius:12px}dialog::backdrop{background:#081b2ae0}dialog img{width:100%;height:calc(100% - 48px);object-fit:contain}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.matrix div{padding:12px;background:#e5f5ed;border-radius:10px}.matrix .bad{background:#fceee9}.matrix b{display:block;font-size:25px}.feedback{color:#b83d22;font-weight:600;font-size:14px}.smallnote{font-size:13px;color:var(--dim)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7bdfba;margin-right:6px}#tau{max-width:240px;min-width:110px;flex:1}#tshow{font-size:20px;color:var(--teal)}.sub{margin:8px 0 15px;color:var(--dim)}#err:empty{display:none}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #409ece;outline-offset:2px}.choice{max-width:100%}.pill{border-radius:100px;padding:6px 12px;background:#ffffff12;font-size:13px}.tabhead{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:970px){.grid{grid-template-columns:310px minmax(0,1fr)}.chartrow{grid-template-columns:1fr 1fr 54px;font-size:13px}.chartrow .muted{display:none}.score .verdict{font-size:21px}.metrics{gap:9px}.score .metrics>div+div{padding-left:10px}.number{font-size:30px}.gallery{grid-template-columns:210px 1fr}.twocol{grid-template-columns:1fr}.wrap{padding:0 2%}.card{padding:16px}nav{gap:17px}}
 @media(max-width:760px){.grid,.gallery{grid-template-columns:1fr}.gallery .stack{max-height:180px;overflow:auto}.card{padding:14px}.title{margin:18px 0 12px}.buttons button{font-size:13px}.brand{font-size:16px}.pill{display:none}.score .verdict{font-size:18px}.number{font-size:26px}.metrics small{font-size:12px}.chartrow{grid-template-columns:1.1fr 1fr 50px}.title .row{width:100%}.title .card{width:100%}.gallery img{max-height:none}.score .metrics>div+div{padding-left:7px}.title h1{font-size:24px}nav{font-size:14px}.chartrow{min-height:37px}}
-#kaggle .twocol{grid-template-columns:repeat(2,minmax(0,1fr))}#kaggle article{min-width:0}#kaggle a{font-weight:600;color:var(--teal)}#kaggle h2{line-height:1.3}#kaggle p{margin:11px 0}#kaggle td,#kaggle th{padding:9px 10px}#kaggle .knum{font-size:32px;font-weight:720}#kaggle .callout{padding:16px}#kfoot{font-size:13px;padding:4px 10px}#kaggle .meter{min-width:96px;display:block;background:#e7eef0;border-radius:6px}#kaggle .meter i{background:#068977;display:block;height:8px;border-radius:6px}@media(max-width:900px){#kaggle .twocol{grid-template-columns:minmax(0,1fr)}}
+#figs{align-content:start}#figs button{padding:13px;font-size:15px}
+footer a{color:var(--teal);font-weight:600}
+.field input:read-only{background:#f3f6f8;color:#506675}
+#kopen{padding:6px 10px;font-size:14px}.source{font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
+@media(max-width:760px){#figs{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}#figs button{padding:8px;font-size:13px}nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}nav button{padding:7px 0}header .between{padding:10px 0}}
+@media(min-width:971px) and (max-height:820px){header .between{padding:8px 0}nav button{padding:6px 1px 9px}.title{margin:10px 0}.card{padding:14px 17px}.stack{gap:10px}.chartrow{min-height:26px}.metrics{margin:0}.fields{gap:7px}.shap{margin:6px 0}.callout{margin-top:9px;padding:9px 12px}}
 </style></head><body>
-<header><div><div class="between"><div class="brand"><span class="symbol"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V13m8 7V6m8 14V10"/></svg></span> Phê duyệt khoản vay <small> / Nhóm 13</small></div><div class="row"><small>Học máy · CNTT K22H</small><span class="pill"><i class="dot"></i>Chạy tại máy</span></div></div><nav id="tabs"></nav></div></header>
+<header><div><div class="between"><div class="brand"><span class="symbol"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V13m8 7V6m8 14V10"/></svg></span> Phê duyệt khoản vay <small> / Nhóm 13</small></div><div class="row"><small>Gradient Boosting · 300 cây</small><span class="pill"><i class="dot"></i>Chạy tại máy</span></div></div><nav id="tabs"></nav></div></header>
 <div class="wrap">
 <div class="between title"><div><div class="eyebrow" id="over"></div><h1 id="title"></h1></div><div id="control" class="card row" style="padding:11px 16px"><label for="tau"><b>Ngưỡng duyệt</b></label><b id="tshow"></b><input id="tau" type="range" min="1" max="99" value="50" aria-label="Ngưỡng duyệt theo phần trăm"><div class="buttons"><button data-t="50">0,50</button><button data-t="77">0,77</button></div></div></div>
 <section class="grid">
 <aside class="card">
 <div class="between"><h2 id="caseTitle">Hồ sơ Test</h2><button id="reset" style="font-size:13px;padding:5px 9px">Khôi phục</button></div>
 <form class="row form" id="lookup"><input id="cid" aria-label="Mã khách hàng" placeholder="CUST126834" maxlength="12"><button class="primary">Tra cứu</button></form>
-<div class="buttons" id="examples"></div><p class="smallnote" style="margin-top:6px">Bốn ví dụ trong báo cáo ở ngưỡng 0,50</p><div class="rule"></div>
+<div class="buttons" id="examples"></div><p class="smallnote" style="margin-top:6px">Phân loại hồ sơ mẫu ở ngưỡng 0,50</p><div class="rule"></div>
 <div class="between"><h3>Thông tin đầu vào</h3><span id="status" class="tag"></span></div>
 <div id="fields" class="fields"></div>
 <details><summary>11 thuộc tính còn lại</summary><div class="fields" id="more"></div><p class="smallnote">DTI, LTI và PTI tự cập nhật khi thay đổi khoản vay, thu nhập hoặc dư nợ. Các tỷ lệ được làm tròn độc lập tới ba chữ số thập phân.</p></details>
-<p class="feedback mt" id="err" role="alert"></p><button id="new" class="mt" style="width:100%">Tạo bản thử từ hồ sơ này</button>
+<p class="feedback mt" id="err" role="alert"></p><details class="source"><summary>Đối chiếu dữ liệu gốc</summary>
+<p id="dtiNote"></p><button id="kopen">Mở hồ sơ CUST115083</button></details>
 </aside>
 <div class="stack" id="results"><div class="card score" aria-live="polite" id="score"></div><div class="card"><div class="between"><h2>Vì sao mô hình cho điểm này?</h2><span class="keys"><span class="neg">← Giảm</span> &nbsp; <span class="pos">Tăng →</span></span></div><p class="muted">SHAP của Gradient Boosting · Đơn vị log-odds</p><div id="bars" class="shap"></div>
 <div class="between"><button id="all" style="padding:5px 10px;font-size:13px">Xem đủ 18 biến</button><small id="sum"></small></div><div id="explanation" class="callout"></div></div>
 <details class="card"><summary>Kiểm chứng phép tính của hai mô hình</summary><div id="math"></div></details></div></section>
 <section hidden><div class="twocol"><div class="stack"><div class="card" id="cm"></div><div id="cost" class="card"></div></div><div class="card"><div class="between"><h2>Chênh lệch theo nhóm</h2><select id="axis" aria-label="Nhóm kiểm tra"><option>Độ tuổi</option><option>Nghề nghiệp</option></select></div><div id="fair"></div></div></div></section>
-<section hidden><div class="card"><div class="between"><h2 id="modelHeading"></h2><div class="buttons" id="cvbuttons"><button class="on">CV trên Train</button><button>Đối chiếu Test</button></div></div><p class="sub" id="modelNote"></p><div class="table" id="models"></div><div class="callout" id="mnote"></div></div></section>
+<section hidden><div class="card"><div class="between"><h2 id="modelHeading"></h2><div class="buttons" id="cvbuttons"><button data-set="main">Kết quả chính</button><button data-set="test">Toàn bộ Test</button><button data-set="cv">CV trên Train</button></div></div><p class="sub" id="modelNote"></p><div class="table" id="models"></div><div class="callout" id="mnote"></div></div></section>
 <section hidden><div class="gallery"><div class="stack" id="figs"></div><article class="card"><div class="between"><h2 id="figName"></h2><button id="zoom">Phóng to</button></div><img id="figure" alt="Biểu đồ thực nghiệm"><div class="callout" id="reading"></div></article></div></section>
-<section hidden><div id="quiz" class="card center"></div></section>
-<section hidden id="kaggle">
-<div class="twocol">
-<div class="stack">
-<article class="card"><div class="between"><h2>Đọc dữ liệu gốc</h2><span class="tag" id="hash"></span></div>
-<p><a target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/datasets/parthpatel2130/realistic-loan-approval-dataset-us-and-canada">Realistic Loan Approval Dataset | US &amp; Canada ↗</a><br><small>Parth Patel2130 · Kaggle · 50.000 hồ sơ mô phỏng · 20 cột</small></p>
-<p>Tác giả mô tả hai trường hợp bị từ chối tự động. Bảng dưới đếm trực tiếp nhãn duyệt trong CSV. Một hồ sơ có thể thuộc cả hai nhóm.</p><div class="table" id="kraw"></div>
-<div class="callout"><b>Một ngoại lệ trong tập Test</b><p id="kcase"></p><button class="primary" id="kopen">Mở hồ sơ CUST115083 →</button></div></article>
-</div>
-<article class="card"><div class="eyebrow">7.500 hồ sơ Test</div><h2>Thử áp điều kiện từ chối</h2><p>Giữ nguyên xác suất GB. Nếu DTI lớn hơn 0,50, chuyển kết quả sang từ chối. Đổi ngưỡng duyệt phía trên để so sánh.</p><div id="kcompare"></div><p class="smallnote">FP là duyệt nhầm, FN là từ chối nhầm. Ở đây điểm phạt cố định bằng 5 × FP + FN. Đây là thí nghiệm mô phỏng, không áp dụng vào tab Hồ sơ vay.</p></article>
-</div>
-<article class="card mt"><div class="between"><h2>Tỷ lệ duyệt trong dữ liệu</h2><div class="buttons"><button class="on" id="kprod">Sản phẩm</button><button id="kintent">Mục đích vay</button></div></div><div class="table" id="kgroups"></div><p class="smallnote">Các tỷ lệ được tính từ toàn bộ CSV. Chúng mô tả nhãn gốc và không phụ thuộc ngưỡng dự đoán.</p></article>
-</section>
-<footer class="between"><span>Dữ liệu mô phỏng · Dự đoán nhãn duyệt, không dự báo vỡ nợ</span><span><button id="kfoot">Xem nguồn Kaggle ↗</button></span></footer>
+<footer class="between"><span>Dữ liệu mô phỏng · Dự đoán nhãn duyệt, không dự báo vỡ nợ</span>
+<a href="https://www.kaggle.com/datasets/parthpatel2130/realistic-loan-approval-dataset-us-and-canada" target="_blank" rel="noopener noreferrer">Nguồn dữ liệu Kaggle ↗</a></footer>
 </div><dialog id="modal"><div class="between"><b id="ztitle"></b><button id="close">Đóng ×</button></div><img id="big" alt="Biểu đồ phóng to"></dialog>
 <script>
 /*INJECT*/
@@ -46,13 +40,15 @@ const $=id=>document.getElementById(id), fmt=(v,k=2)=>v.toLocaleString('vi-VN',{
 const categories={'Education':'Học tập','Business':'Kinh doanh','Debt Consolidation':'Gộp nợ','Home Improvement':'Sửa nhà','Personal':'Cá nhân','Medical':'Y tế','Student':'Sinh viên','Employed':'Làm công','Self-Employed':'Tự làm','Credit Card':'Thẻ tín dụng','Personal Loan':'Vay cá nhân','Line of Credit':'Hạn mức tín dụng'};
 const vn=['Tuổi','Thâm niên làm việc','Thu nhập năm (USD)','Điểm tín dụng','Lịch sử tín dụng (năm)','Tiết kiệm (USD)','Dư nợ (USD)','Từng vỡ nợ (0/1)','Số lần trễ hạn','Dấu bất lợi','Khoản vay (USD)','Lãi suất (%)','Nợ / thu nhập (DTI)','Vay / thu nhập (LTI)','Trả nợ / thu nhập (PTI)','Nghề nghiệp','Sản phẩm','Mục đích vay','Gánh nợ sau vay','Tiết kiệm / khoản vay','Điểm rủi ro tổng hợp','DTI × lãi suất','Ổn định việc làm'];
 const example=[['FP','CUST126834'],['FN','CUST143012'],['TP','CUST133839'],['TN','CUST109265']];
-const names=['Hồ sơ vay','Ngưỡng & công bằng','So sánh mô hình','14 biểu đồ','Luyện vấn đáp','Đối chiếu Kaggle'],heads=['Dự đoán và giải thích','Đổi ngưỡng, điều gì thay đổi?','Từ Logistic đến cây tăng cường','Đọc kết quả thực nghiệm','Thầy hỏi, Công trả lời','DTI trên 50% có luôn bị từ chối?'],sub=['01 / Một hồ sơ','02 / 7.500 hồ sơ Test','03 / 23 cấu hình','04 / Phân tích toàn cục và cục bộ','05 / Ôn bảo vệ cá nhân','06 / Kiểm chứng dữ liệu nguồn'];
-let tau=.50,tab=0,row,active,s,sv,expanded=false,custom=false,question=0;
+const names=['Hồ sơ vay','Ngưỡng & công bằng','So sánh mô hình','Giải thích toàn cục'];
+const heads=['Dự đoán và giải thích','Ảnh hưởng của ngưỡng duyệt','So sánh hiệu quả mô hình','Các yếu tố ảnh hưởng đến dự đoán'];
+const sub=['01 / Một hồ sơ','02 / 7.500 hồ sơ Test','03 / Gradient Boosting và các đối chứng','04 / Permutation Importance · SHAP · PDP · ICE'];
+let tau=.50,tab=0,row,active,s,sv,expanded=false,custom=false;
 const table=(columns,rows,highlight=-1)=>'<table><thead><tr>'+columns.map(v=>`<th>${v}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${i===highlight?'best':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
 function nav(i){
  tab=i;document.querySelectorAll('section').forEach((x,j)=>x.hidden=i!==j);
- [...$('tabs').children].forEach((e,j)=>e.classList.toggle('on',j===i));$('over').textContent=sub[i];$('title').textContent=heads[i];$('control').style.display=(i<2||i===5)?'flex':'none';
- if(i===5)sourceView();if(i===1)overall();if(i===3&&!$('figure').hasAttribute('src'))figure(8);
+ [...$('tabs').children].forEach((e,j)=>e.classList.toggle('on',j===i));$('over').textContent=sub[i];$('title').textContent=heads[i];$('control').style.display=(i<2)?'flex':'none';
+ if(i===1)overall();if(i===3&&!$('figure').hasAttribute('src'))figure(0);
 }
 names.forEach((k,i)=>{const el=document.createElement('button');el.textContent=k;el.onclick=()=>nav(i);$('tabs').append(el)});
 const limits=[[18,70,1],[0,39.9,.1],[15000,250000,1],[348,850,1],[0,30,.1],[0,300000,1],[60,163344,1],[0,1,1],[0,9,1],[0,4,1],[500,100000,1],[6,23,.01],[.002,.8,.001],[.008,2.001,.001],[.003,.667,.001]];
@@ -77,7 +73,7 @@ function loadCase(id){
  for(let i=0;i<18;i++)$('f'+i).value=r[i];
  compute()
 }
-$('reset').onclick=()=>loadCase(row[18]);$('new').onclick=()=>{custom=true;compute();$('f3').focus();$('f3').select()};
+$('reset').onclick=()=>loadCase(row[18]);
 $('lookup').onsubmit=e=>{e.preventDefault();loadCase($('cid').value.trim().toUpperCase().replace(/^(\d{6})$/,'CUST$1'))};
 function compute(){
  $('err').textContent='';active=[];
@@ -90,7 +86,7 @@ function compute(){
 }
 function drawScore(){
  const approve=s.p>=tau,actual=!!row[19],kind=approve?(actual?'TP':'FP'):(actual?'FN':'TN');
- $('score').innerHTML=`<div class="metrics"><div><small>GB · Xác suất duyệt</small><div class="number">${pct(s.p)}</div></div><div><small>Dự đoán GB</small><div class="verdict">${approve?'Duyệt':'Từ chối'}</div></div><div><small>LR-plus</small><div class="verdict">${pct(s.lr)}</div><small>${s.lr>=tau?'Duyệt':'Từ chối'}</small></div></div><div class="track"><b style="width:${s.p*100}%"></b><i style="left:${tau*100}%"></i></div><div class="between"><small>Vạch vàng · ngưỡng ${fmt(tau)}</small><span>${custom?'Bản thử · không có nhãn thật':row[18]+' · Nhãn gốc: '+(actual?'Duyệt':'Từ chối')+' &nbsp; <span class="tag '+(actual===approve?'':'red')+'">'+kind+'</span>'}</span></div>`
+ $('score').innerHTML=`<div class="metrics"><div><small>GB · Xác suất duyệt</small><div class="number">${pct(s.p)}</div></div><div><small>Dự đoán GB</small><div class="verdict">${approve?'Duyệt':'Từ chối'}</div></div><div><small>Logistic cải tiến</small><div class="verdict">${pct(s.lr)}</div><small>${s.lr>=tau?'Duyệt':'Từ chối'}</small></div></div><div class="track"><b style="width:${s.p*100}%"></b><i style="left:${tau*100}%"></i></div><div class="between"><small>Vạch vàng · ngưỡng ${fmt(tau)}</small><span>${custom?'Bản thử · không có nhãn thật':row[18]+' · Nhãn gốc: '+(actual?'Duyệt':'Từ chối')+' &nbsp; <span class="tag '+(actual===approve?'':'red')+'">'+kind+'</span>'}</span></div>`
 }
 function bars(){
  const items=sv.map((v,i)=>({v,i})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)),max=Math.abs(items[0].v)||1;
@@ -101,7 +97,7 @@ function bars(){
  $('explanation').innerHTML=(up?`<b>${vn[up.i]}</b> nâng điểm nhiều nhất (${sign(up.v)}). `:'')+(down?`<b>${vn[down.i]}</b> kéo điểm xuống nhiều nhất (${sign(down.v)}). `:'')+'Đổi ngưỡng chỉ đổi cách gán nhãn. Sửa một thuộc tính sẽ tính lại cả xác suất và SHAP.'
 }
 $('all').onclick=()=>{expanded=!expanded;bars()};
-function changeTau(v){tau=Number(v)/100;$('tau').value=v;$('tshow').textContent=fmt(tau);document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('on',Number(e.dataset.t)===Number(v)));drawScore();if(tab===1)overall();if(tab===5)sourceView()}
+function changeTau(v){tau=Number(v)/100;$('tau').value=v;$('tshow').textContent=fmt(tau);document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('on',Number(e.dataset.t)===Number(v)));drawScore();if(tab===1)overall()}
 $('tau').oninput=e=>changeTau(e.target.value);document.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>changeTau(e.dataset.t));
 function counts(rows,cut){
  const c=[0,0,0,0];rows.forEach(r=>c[2*r[19]+Number(r[20]>=cut)]++);const [tn,fp,fn,tp]=c;
@@ -122,83 +118,31 @@ function overall(){
  $('fair').innerHTML=`<p class="sub">Các nhóm dùng cùng ngưỡng. Hồ sơ thử tự nhập không ảnh hưởng bảng Test.</p><div class="table">${table(['Nhóm','Số mẫu','Duyệt','TPR','FPR'],g.rows.map(([k,x])=>[k,fmt(x.n,0),pct(x.rate),pct(x.tpr),pct(x.fpr)]))}</div><div class="mt table">${table(['So sánh','Mốc 0,50','Đang xem'],[['DIR',fmt(g0.dir,3),fmt(g.dir,3)],['EOD',fmt(g0.eod,3),fmt(g.eod,3)]])}</div><p class="mt"><b>DIR</b> so sánh tỷ lệ được dự đoán duyệt thấp nhất với cao nhất. Giá trị gần 1 cho thấy hai tỷ lệ gần nhau.</p><p class="mt"><b>EOD</b> là chênh lệch TPR cao nhất và thấp nhất. TPR là tỷ lệ dự đoán duyệt trong nhóm có nhãn duyệt. FPR là tỷ lệ duyệt nhầm trong nhóm có nhãn từ chối.</p><div class="callout">${useAge?'Khi bỏ cả tuổi và nghề rồi học lại, DIR theo tuổi tại 0,50 vẫn chỉ là 0,361. Các biến liên quan đến tuổi có thể còn mang thông tin tương tự.':'Chênh lệch nhỏ theo nghề nghiệp chưa chứng minh mọi cá nhân được đối xử công bằng.'} Đây là thống kê theo nhóm, chưa xác định nguyên nhân.</div>`;
 }
 $('axis').onchange=overall;
-function models(test){
- const data=[...(test?D.test:D.cv)].sort((a,b)=>b.AUC-a.AUC);
- $('modelHeading').textContent=test?'14 cấu hình trên Test':'23 cấu hình · CV 3 phần';
- $('modelNote').textContent=test?'Ngưỡng 0,50 cho xác suất. SVM dùng điểm quyết định tại 0. GB là mô hình chính.':'Trung bình trên 3 phần phân tầng của Train. Cột cuối là độ lệch chuẩn ROC-AUC.';
- $('models').innerHTML=table(['Cấu hình','ROC-AUC','Accuracy','F1 macro',...(test?['AP','FP','FN']:['Độ lệch chuẩn'])],data.map(v=>[v.model,fmt(v.AUC,6),pct(v.Acc),fmt(v.Macro,4),...(test?[fmt(v.AP,4),v.FP,v.FN]:[fmt(v.sd,6)])]),data.findIndex(v=>v.model==='GB'));
- $('mnote').textContent=test?'GB sửa 555 lỗi của LR-plus và tạo 173 lỗi mới. So với HGB-FE, số lỗi giảm ròng 7.':'GB-d3 đứng đầu CV. GB sâu 4 được ấn định để phân tích. FE thêm 5 biến, drop bỏ PTI, early bỏ lãi suất, blind bỏ tuổi và nghề.';
- [...$('cvbuttons').children].forEach((e,i)=>e.classList.toggle('on',i===Number(test)))
+function models(mode){
+ const main=mode==='main',test=mode!=='cv';
+ const labels={'GB':'Gradient Boosting (GB)','GB-base':'GB mặc định','LR':'Logistic gốc','LR-plus':'Logistic cải tiến','HGB-FE':'HGB + 5 biến mới'};
+ const data=(test?D.test:D.cv).filter(v=>!main||Object.hasOwn(labels,v.model)).sort((a,b)=>b.AUC-a.AUC);
+ $('modelHeading').textContent=main?'5 cấu hình trên cùng 7.500 hồ sơ':test?'14 cấu hình trên Test':'23 cấu hình · CV 3 phần';
+ $('modelNote').textContent=main?'Ngưỡng cố định 0,50. Dòng xanh là mô hình dùng để dự đoán trên web.':test?'Ngưỡng 0,50 cho xác suất. SVM dùng điểm quyết định tại 0.':'Trung bình trên 3 phần phân tầng của Train. Cột cuối là độ lệch chuẩn ROC-AUC.';
+ $('models').innerHTML=table(['Cấu hình','ROC-AUC','Accuracy','F1 macro',...(test?['FP','FN','Tổng lỗi']:['Độ lệch chuẩn'])],data.map(v=>[main?labels[v.model]:v.model,fmt(v.AUC,main?5:6),pct(v.Acc),fmt(v.Macro,4),...(test?[v.FP,v.FN,v.FP+v.FN]:[fmt(v.sd,6)])]),data.findIndex(v=>v.model==='GB'));
+ $('mnote').textContent=test?'So với Logistic cải tiến, GB sửa 555 lỗi và phát sinh 173 lỗi, giảm ròng 382 lỗi. So với HGB có 5 biến mới, GB giảm 7 lỗi.':'GB sâu 3 đứng đầu CV. Mô hình trình diễn dùng độ sâu 4 theo cấu hình đã chọn trước.';
+ [...$('cvbuttons').children].forEach(e=>e.classList.toggle('on',e.dataset.set===mode));
 }
-[...$('cvbuttons').children].forEach((e,i)=>e.onclick=()=>models(!!i));
+[...$('cvbuttons').children].forEach(e=>e.onclick=()=>models(e.dataset.set));
 const gallery=[
-['Phân bố dữ liệu','Nhãn có 27.523 duyệt và 22.477 từ chối. Thu nhập lệch phải nên thử log1p ở Logistic.'],
-['Tương quan','LTI và PTI gần trùng thông tin. Điểm tín dụng có tương quan khoảng +0,50 với nhãn.'],
-['Ma trận và ROC','Xem đường mất mát của Logistic tự cài, sau đó so ROC trên cùng Test.'],
-['Dự đoán và sai số','GB còn 528 lỗi. Biến thể bỏ lãi suất ít hơn 10 lỗi, mức chênh lệch rất nhỏ.'],
-['Xác suất và ngưỡng','Đường đứt đoạn bên phải đánh dấu cực tiểu điểm phạt 5 trên 1 ở Validation.'],
-['PI và SHAP của GB','PI ưu tiên DTI, còn SHAP ưu tiên điểm tín dụng. Hai cách đo thống nhất 4 trong 5 biến đầu.'],
-['PI và SHAP của Logistic','LR-plus nhạy với DTI và sản phẩm. Biến tương quan có thể tạo tổ hợp bất thường khi hoán vị.'],
-['PDP và ICE','Đường mảnh là 35 ICE trong 800 hồ sơ. Đường đậm là trung bình trên cả 800 hồ sơ.'],
-['Lịch sử và trễ hạn','Xác suất trung bình giảm khi tăng số lần trễ hạn từ 0 lên 3.'],
-['PDP hai chiều','Điểm tín dụng 750 cho trung bình 88% khi DTI bằng 0,15 và 43% khi DTI bằng 0,55.'],
-['Chiều đóng góp','Mỗi chấm đại diện cho một hồ sơ Test. Độ phân tán cho thấy cùng giá trị có thể nhận mức đóng góp khác nhau.'],
-['Hai dự đoán sai','Một hồ sơ bị duyệt nhầm và một hồ sơ bị từ chối nhầm. Thanh cuối gộp đủ 12 biến còn lại.'],
-['Hai dự đoán đúng','Một biến riêng lẻ có thể đi ngược kết quả cuối. Cộng đủ 18 đóng góp với điểm nền rồi áp dụng sigmoid.'],
-['Công bằng','Đưa tỷ lệ duyệt các nhóm về gần nhau có thể làm chênh lệch TPR tăng. Ngưỡng theo tuổi chỉ là thử nghiệm.']
+ ['PI và SHAP của GB','Hoán vị DTI làm ROC-AUC giảm 0,1293. SHAP xếp điểm tín dụng đầu tiên. Hai phương pháp có 4 biến chung trong 5 vị trí đầu.'],
+ ['PDP và ICE','Đường mảnh biểu diễn 35 hồ sơ riêng lẻ. Đường trung bình của GB trên 800 hồ sơ tăng từ 21,48% lên 78,12% khi điểm tín dụng tăng từ 550 lên 750.'],
+ ['Điểm tín dụng và DTI','Ở cùng mức 750 điểm tín dụng, xác suất duyệt trung bình là 87,96% với DTI 0,15 và 43,13% với DTI 0,55.'],
+ ['Chiều tác động SHAP','Mỗi chấm là một hồ sơ Test. Điểm tín dụng cao thường nâng điểm dự đoán. DTI cao thường kéo điểm xuống. Đây là quan hệ trong mô hình, chưa xác định nguyên nhân.']
 ];
 function figure(i){
  $('figName').textContent=gallery[i][0];$('reading').textContent=gallery[i][1];$('figure').src=pics[i];$('figure').alt=gallery[i][0];[...$('figs').children].forEach((b,j)=>b.classList.toggle('on',i===j))
 }
 gallery.forEach(([k],i)=>{let b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+'  '+k;b.onclick=()=>figure(i);$('figs').append(b)});
 $('zoom').onclick=$('figure').onclick=()=>{$('big').src=$('figure').src;$('ztitle').textContent=$('figure').alt;$('modal').showModal()};$('close').onclick=()=>$('modal').close();
-const questions=[
-['Công, em đang dự đoán điều gì?','Nhãn phê duyệt trong dữ liệu mô phỏng, không có thông tin trả nợ sau giải ngân.'],
-['Có bao nhiêu mô hình trên web?','GB là mô hình chính, LR-plus để đối chiếu. Bảng CV có 23 cấu hình, gồm các biến thể của cùng thuật toán.'],
-['Vì sao giữ 18 biến?','Bỏ mã và nhãn. 15 cột số cộng 12 cột giả tạo 27 đầu vào GB. LR-plus bỏ PTI, còn 26.'],
-['Dữ liệu đi qua ba tập như thế nào?','35.000 dòng huấn luyện và CV. 7.500 dòng Validation để chọn ngưỡng, thử hiệu chuẩn. 7.500 Test để đánh giá và phân tích.'],
-['K ở đây là gì?','K bằng 3 trong kiểm định chéo phân tầng. Ba lần mỗi lần giữ lại một phần của Train để đo, học trên hai phần còn lại.'],
-['GB học 300 cây thế nào?','Mỗi cây bổ sung thông tin theo hướng giảm mất mát. Học với tốc độ 0,1, sâu tối đa 4, lấy 80% dòng mỗi vòng và tối thiểu 60 mẫu mỗi lá.'],
-['Tại sao dùng GB sâu 4 khi sâu 3 có CV cao hơn?','Độ sâu 4 là cấu hình định trước để nghiên cứu. Chênh AUC CV chỉ khoảng 0,00019. Không khẳng định tối ưu tuyệt đối.'],
-['Logistic dùng ma trận thế nào?','Thêm cột 1 vào 27 cột đã mã hóa. Nhân ma trận 35.000 × 28 với 28 trọng số. Sigmoid, trừ nhãn, nhân chuyển vị, lấy trung bình, thêm điều chuẩn rồi cập nhật.'],
-['Bỏ PTI có ích không?','PTI gần bằng LTI chia 3. Bỏ PTI đơn lẻ ít thay đổi AUC, cải thiện lớn của Logistic đến từ log1p bốn biến tiền.'],
-['SVM có xác suất trên bảng không?','SVM RBF dùng điểm quyết định và ngưỡng 0. AUC chỉ cần thứ hạng.'],
-['GB có thắng HGB rõ ràng?','GB sửa 82 lỗi và tạo 75 lỗi khác. Chênh 7 ca, kiểm định McNemar p khoảng 0,632.'],
-['0,98432 có phải Accuracy?','Đó là ROC-AUC. Accuracy tại 0,50 là 92,96%.'],
-['Vì sao nâng ngưỡng có thể giảm phạt?','Từ 0,50 lên 0,77 giảm 181 FP và thêm 355 FN. Khi mỗi FP bị phạt 5 điểm thì giảm ròng 550 điểm.'],
-['Ngưỡng có làm thay đổi SHAP?','Điểm mô hình giữ nguyên. Chỉ quyết định tại điểm cắt thay đổi.'],
-['PI và SHAP khác gì nhau?','PI đo mất mát AUC sau hoán vị. SHAP phân bổ chênh lệch log-odds so với điểm nền cho từng hồ sơ.'],
-['PDP và ICE có giống nhau?','Mỗi ICE mô tả một hồ sơ khi thay một biến. PDP lấy trung bình tại từng vị trí.'],
-['SHAP +2 có nghĩa tăng 200% không?','Đơn vị là log-odds. Cần cộng nền và mọi đóng góp rồi dùng sigmoid.'],
-['CUST126834 có gì đặc biệt?','GB cho 57,79%, nhãn 0. Mục đích học tập và DTI thấp kéo lên, trễ hạn kéo xuống.'],
-['Vì sao bỏ tuổi vẫn còn chênh lệch?','Các biến khác còn thông tin liên quan đến tuổi. Dự đoán tuổi bằng 16 biến còn lại đạt R² khoảng 0,691.'],
-['Khi nào phải bỏ lãi suất?','Nếu tại lúc chấm hồ sơ chưa biết lãi suất, cần loại biến rồi huấn luyện lại. GB-early mô phỏng trường hợp đó.'],
-['Tại sao không tự động từ chối khi DTI cao?','CSV có 375 nhãn duyệt trong 5.524 hồ sơ DTI trên 50%. Ở ngưỡng 0,50, ép từ chối sửa 9 FP và tạo 37 FN.'],
-['Có thể dùng ngay ở ngân hàng không?','Chưa. Nhãn mô phỏng, thời điểm các biến chưa được xác minh và thiếu kiểm định độc lập trên nguồn mới.']
-];
-function quiz(){
- const [q,a]=questions[question];$('quiz').innerHTML=`<div class="between"><span class="eyebrow">Câu ${question+1} / ${questions.length}</span><button id="random">Hỏi ngẫu nhiên</button></div><h2>${q}</h2><p class="muted">Nói thành tiếng trong 30 giây, sau đó đối chiếu.</p><div class="answer" hidden id="ans">${a}</div><div class="between mt"><button id="prev">← Câu trước</button><button class="primary" id="reveal">Xem gợi ý</button><button id="next">Câu tiếp →</button></div>`;
- $('reveal').onclick=()=>{$('ans').hidden=!$('ans').hidden;$('reveal').textContent=$('ans').hidden?'Xem gợi ý':'Ẩn gợi ý'};
- const move=k=>{question=(question+k+questions.length)%questions.length;quiz()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('random').onclick=()=>move(1+Math.floor(Math.random()*(questions.length-1)))
-}
-function sourceView(){
- const d=D.source, num=x=>fmt(x,0), cell=([n,y])=>[num(n),num(y),n?pct(y/n):'—'];
- $('hash').textContent=d.matches?'Khớp bản Kaggle v1':'Tệp đã thay đổi';
- $('kraw').innerHTML=table(['Nhóm','Hồ sơ','Duyệt','Tỷ lệ'],[['Từng vỡ nợ',...cell(d.default)],['DTI > 50%',...cell(d.dti)],['Toàn bộ CSV',...cell(d.total)]],1);
- const r=D.rows.find(x=>x[18]==='CUST115083');
- $('kcase').textContent='Hồ sơ có DTI '+fmt(r[12]*100,1)+'%, điểm tín dụng '+r[3]+' và nhãn duyệt. GB dự đoán xác suất duyệt '+pct(r[20])+'.';
- const a=counts(D.rows,tau),high=counts(D.rows.filter(x=>x[12]>.50),tau),fp=a.fp-high.fp,fn=a.fn+high.tp,penalty=5*fp+fn,old=5*a.fp+a.fn;
- $('kcompare').innerHTML='<span class="tag">Ngưỡng '+fmt(tau)+'</span><div class="table">'+table(['Phương án','FP','FN','Lỗi','Điểm phạt'],[['GB',a.fp,a.fn,a.fp+a.fn,num(old)],['GB + DTI',fp,fn,fp+fn,num(penalty)]],1)+'</div><div class="callout"><div class="between"><div><div class="knum pos">'+high.fp+'</div>Ca sửa đúng</div><div><div class="knum neg">'+high.tp+'</div>Ca sai thêm</div></div><p>Trong '+high.n+' hồ sơ Test có DTI trên 50%, GB dự đoán duyệt '+(high.fp+high.tp)+' hồ sơ. Quy tắc loại cả '+high.fp+' lượt duyệt nhầm và '+high.tp+' lượt duyệt đúng.</p><b>Điểm phạt '+(penalty===old?'không đổi':(penalty>old?'tăng ':'giảm ')+num(Math.abs(penalty-old))+' điểm')+'.</b></div>';
-}
-function sourceGroups(key){
- const prod=key==='products';
- $('kprod').classList.toggle('on',prod);$('kintent').classList.toggle('on',!prod);
- const data=Object.entries(D.source[key]).sort((a,b)=>b[1][1]/b[1][0]-a[1][1]/a[1][0]);
- $('kgroups').innerHTML=table([prod?'Sản phẩm':'Mục đích','Số hồ sơ','Nhãn duyệt','Tỷ lệ','Phân bố'],data.map(([name,[n,y]])=>[categories[name],fmt(n,0),fmt(y,0),pct(y/n),'<span class="meter"><i style="width:'+100*y/n+'%"></i></span>']))
-}
-$('kprod').onclick=()=>sourceGroups('products');$('kintent').onclick=()=>sourceGroups('intents');sourceGroups('products');
-$('kopen').onclick=()=>{loadCase('CUST115083');nav(0);scrollTo(0,0)};
-$('kfoot').onclick=()=>{nav(5);scrollTo(0,0)};
-loadCase('CUST126834');changeTau(50);models(false);quiz();nav(0)
+const [highCount,approvedCount]=D.dti;
+$('dtiNote').textContent='Trong '+fmt(highCount,0)+' hồ sơ có DTI trên 50%, vẫn có '+fmt(approvedCount,0)+' hồ sơ mang nhãn duyệt.';
+$('kopen').onclick=()=>{loadCase('CUST115083');scrollTo(0,0)};
+loadCase('CUST126834');changeTau(50);models('main');nav(0);
 </script></body></html>
 

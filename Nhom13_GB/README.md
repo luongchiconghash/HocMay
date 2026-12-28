@@ -2,6 +2,8 @@
 
 Mở **Demo_Nhom13.html** bằng Chrome hoặc Edge. Không cần cài đặt, không cần mạng, không gửi dữ liệu ra ngoài. Hồ sơ CUST126834 có nhãn từ chối, GB cho 57,79%. Đổi ngưỡng 0,50 sang 0,77 rồi xem thẻ Ngưỡng & công bằng. Quay về 0,50 và thử sửa điểm tín dụng 606 thành 735. Hồ sơ đã sửa không còn nhãn quan sát.
 
+Web có bốn thẻ gồm Hồ sơ vay, Ngưỡng & công bằng, So sánh mô hình và Giải thích toàn cục. Bảng so sánh mặc định có năm cấu hình. Có thể mở toàn bộ kết quả Test và CV khi cần. Bốn biểu đồ phục vụ trình diễn được chọn từ 14 hình của báo cáo.
+
 ## Tái lập trên Windows
 
 Chạy từ thư mục chứa **core.py**. Đã thử với Python 3.13.12 trên Windows, scikit-learn 1.9.1. Chỉ nạp các tệp joblib từ nguồn tin cậy.
